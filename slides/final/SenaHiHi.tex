@@ -1,0 +1,168 @@
+% !TEX program = xelatex % (can also use "lualatex") 
+\documentclass[t,aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\usepackage{booktabs}
+\usepackage{array}
+\def\slideContentLeftMargin{0.77cm}
+\def\slideContentRightMargin{0.77cm}
+\def\hustHeaderHeight{1.37cm}
+\usepackage[blue,169]{beamerthemeHUST}
+\definecolor{navy}{HTML}{07325A}
+\definecolor{ink}{HTML}{172F46}
+\definecolor{muted}{HTML}{486176}
+\definecolor{soft}{HTML}{EAF3F9}
+\definecolor{accent}{HTML}{007286}
+\definecolor{validation}{HTML}{B64D2B}
+\definecolor{greybar}{HTML}{A9BDD0}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=west,inner sep=0pt,xshift=0.77cm,yshift=-0.43cm,text=white]
+      at (current page.north west) {\usebeamerfont{frametitle}\insertframetitle};
+  \end{tikzpicture}%
+}
+\newcommand{\lead}[1]{{\color{muted}\large #1\par}\vspace{0.37cm}}
+\newcommand{\heading}[1]{{\color{navy}\large\bfseries #1\par}\vspace{0.10cm}}
+\newcommand{\metric}[1]{{\color{navy}\LARGE\bfseries #1\par}\vspace{0.08cm}}
+\newcommand{\gap}{\par\vspace{0.27cm}}
+\newcommand{\mini}[2]{\textbf{#1}\par #2\par\vspace{0.20cm}}
+\newcommand{\callout}[1]{%
+  \par\smallskip\noindent
+  \begingroup\setlength{\fboxsep}{0.17cm}%
+  \colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{navy}#1\end{minipage}}%
+  \endgroup\par}
+\newcommand{\band}[2]{\textcolor{#1}{\rule{#2cm}{3pt}}}
+\newcommand{\figureleft}[2]{\includegraphics[width=\linewidth,height=#1,keepaspectratio]{figures/#2}}
+\graphicspath{{images/}{figures/}}
+\title{SenaHiHi}
+\author{Team SenaHiHi}
+\hypersetup{pdftitle={SenaHiHi | Can Bà Tư trust her balance?},pdfauthor={Team SenaHiHi}}
+\newcommand{\screenshot}[2]{\includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}}
+\begin{document}
+% 0:00--0:45
+{
+\setbeamertemplate{background}{\includegraphics[width=\paperwidth,height=\paperheight]{\hustbg{title}}}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,align=left,inner sep=0pt,text width=10.7cm,xshift=.82cm,yshift=-2.05cm]
+at(current page.north west){
+{\Huge\bfseries\color{navy} SenaHiHi\par}
+\vspace{.20cm}
+{\Large\color{ink} Can Bà Tư trust her balance?\par}
+\vspace{.28cm}
+{\color{ink} At shift changes, helpers could lose track of which payments had been recorded.\par}
+\vspace{.18cm}
+{\color{navy}\bfseries Our prototype shows each payment and the balance it leaves on the customer’s account.\par}
+\vspace{.48cm}
+{\small Team SenaHiHi\\IT4441E · Human Computer Interaction\par}
+};
+\end{tikzpicture}
+\end{frame}
+}
+\useStyleHustFull\useThinBar\showPageNumber
+% 0:45--1:40
+\begin{frame}{Two customers answer to Bà Tư}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.47\textwidth}
+\screenshot{5.48cm}{customers.png}
+\end{column}
+\begin{column}{.48\textwidth}
+\heading{Which account is hers?}
+One Bà Tư carries a red basket. The other is associated with stall 12.
+\gap
+A familiar detail gives the helper something to check with the customer. Both balances stay hidden during the search.
+\end{column}
+\end{columns}
+\end{frame}
+% 1:40--3:10. Play Demo.mp4 with the music muted.
+\begin{frame}{A sale, a repayment and a correction}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.29\textwidth}
+\heading{Credit sale}
+Bà Tư buys another 100,000 đồng on credit.
+\end{column}
+\begin{column}{.29\textwidth}
+\heading{Repayment}
+She later pays 50,000 đồng. Can she see it in her history?
+\end{column}
+\begin{column}{.30\textwidth}
+\heading{Separate account}
+Hiếu spots an extra 50,000 đồng on Chị Hai’s entry.
+\end{column}
+\end{columns}
+\vspace{.85cm}
+\href{run:Demo.mp4}{\colorbox{navy}{\strut\enspace\textcolor{white}{\bfseries Play demo \enspace · \enspace 90 seconds}\enspace}}
+\end{frame}
+% 3:10--4:10
+\begin{frame}{What changes when the helper saves?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+\heading{Before saving}
+The preview shows the effect of the sale.\\[.15cm]
+\centering\screenshot{3.78cm}{preview.png}
+\end{column}
+\begin{column}{.47\textwidth}
+\heading{After saving}
+The receipt confirms a save on this phone.\\[.15cm]
+\centering\screenshot{3.78cm}{receipt.png}
+\end{column}
+\end{columns}
+\vspace{.20cm}
+\callout{On a weak signal, the sale is saved locally and sync stays pending.}
+\end{frame}
+% 4:10--5:10
+\begin{frame}{Who can change a past sale?}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.40\textwidth}
+\centering\screenshot{6.14cm}{correction.png}
+\end{column}
+\begin{column}{.55\textwidth}
+\heading{Hiếu explains the mistake}
+He entered 150,000 đồng for a 100,000 đồng sale. His request leaves the balance unchanged.
+\gap
+\heading{Chị Thảo reviews both amounts}
+Approval records a 50,000 đồng reduction. The original entry stays in the history, so the next shift can explain the change.
+\end{column}
+\end{columns}
+\end{frame}
+% 5:10--6:10
+\begin{frame}{What did the evaluation establish?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.46\textwidth}
+\metric{18 of 18}
+\heading{Worked examples}
+The reference rules produced the expected balances and transaction states.
+\end{column}
+\begin{column}{.47\textwidth}
+\metric{29 of 29}
+\heading{Prototype checks}
+Automated checks passed, including blocking helper approval and applying an approved adjustment only once.
+\end{column}
+\end{columns}
+\vspace{.45cm}
+\callout{\textbf{Still to measure with stall operators}\quad Can an entry take under five seconds? Time the full search-and-entry task and the entry with the account already open.}
+\end{frame}
+% 6:10--6:40; allow 20 seconds of margin.
+\begin{frame}{“Did you count my payment?”}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.39\textwidth}
+\centering\screenshot{5.95cm}{history.png}
+\end{column}
+\begin{column}{.56\textwidth}
+\heading{Bà Tư’s account}
+\begin{tabular}{@{}l@{\hspace{.42cm}}r@{}}
+Opening balance & 200,000 đồng\\
+Credit sale & +100,000 đồng\\
+Payment received & $-$50,000 đồng\\\midrule
+\bfseries Still owed & \bfseries 250,000 đồng
+\end{tabular}
+\gap
+Next, can a stall operator find and explain this payment without help?
+\end{column}
+\end{columns}
+\end{frame}
+\end{document}
