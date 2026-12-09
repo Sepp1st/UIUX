@@ -1,0 +1,73 @@
+{
+  "provider": "html.to.design",
+  "server": "https://mcp.to.design",
+  "name": "SenaHiHi · 22 màn hình · Khôi phục",
+  "source": "figma-all.html",
+  "payload": "mcp/import.html",
+  "payload_bytes": 191012,
+  "sha256": "b55447b274b94f9bf5bda6c09e8268316cad2f08636bcdb0924d74871c86145b",
+  "started_at": "2026-12-01T14:46:22.992705+00:00",
+  "status": "imported",
+  "finished_at": "2026-12-01T14:46:48.536525+00:00",
+  "oauth": "authenticated",
+  "attempts": 5,
+  "transports_tested": [
+    "streamable-http",
+    "official-python-mcp-sdk"
+  ],
+  "last_result": "html-to-design-restore-result.json",
+  "screen_count": 22,
+  "figma_top_level_nodes_created": 1,
+  "figma_node": {
+    "id": "7:1840",
+    "name": "SenaHiHi · 22 màn hình · Khôi phục by html.to.design ❤️ FREE version - 01/12/2026, 21:46:39 GMT+7",
+    "type": "SECTION",
+    "images": []
+  },
+  "prototype_repair": {
+    "status": "native_rebuild_v2_4_prepared_after_self_navigation_rejection",
+    "entry": "NOI-NUT-FIGMA.html?v=6",
+    "script": "figma-prototype/scripter-rewire.js",
+    "native_frames": 22,
+    "navigation_hotspots": 114,
+    "checks": "11 native groups incl actual same-frame rejection, legacy-config migration and exact rewire script; clipboard/mobile check",
+    "method": "native_nodes_from_browser_measured_html",
+    "source_frame_reported_blank": true,
+    "section_name": "SenaHiHi · Prototype đã sửa",
+    "editable_text_runs": 505,
+    "vector_icons": 264,
+    "name_type_bug_fixed": true,
+    "execution_progress": true,
+    "async_timeout_ms": 15000,
+    "yield_every_nodes": 24,
+    "unique_svg_parses": 76,
+    "first_screen_shown_early": true,
+    "actual_figma_success_confirmed": false,
+    "reaction_compatibility": [
+      "sync-modern",
+      "sync-legacy",
+      "async-modern",
+      "async-legacy"
+    ],
+    "reaction_readback_verified_in_tests": true,
+    "preserve_rendered_ui_on_wiring_error": true,
+    "resumable_wiring": true,
+    "error_values_preserved": true,
+    "full_build_script": "figma-prototype/scripter.js",
+    "excluded_same_screen_links": 5,
+    "rewire_only": true
+  },
+  "import_history": [
+    {
+      "node": {
+        "id": "1:2306",
+        "name": "SenaHiHi · 22 màn hình · Câu chữ rút gọn by html.to.design ❤️ FREE version - 01/12/2026, 21:20:34 GMT+7",
+        "type": "SECTION",
+        "images": []
+      },
+      "result": "html-to-design-result-sdk.json",
+      "status": "user_reported_deleted"
+    }
+  ],
+  "operation": "restore_deleted_design"
+}

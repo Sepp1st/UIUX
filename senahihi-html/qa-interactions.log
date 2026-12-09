@@ -1,0 +1,30 @@
+PASS 22 inert templates and initial visible screen
+PASS Alias search ignores Vietnamese diacritics
+PASS Distinctive notes distinguish duplicate aliases
+PASS Customer lookup leaves balance unchanged and hidden
+PASS Debt 100000 posts once, attributed to owner
+PASS Zero, negative and malformed VND never post
+PASS Whole VND formatting is accepted
+PASS Back retains a draft without posting
+PASS Custom keypad replaces quick default and supports delete
+PASS Partial payment 50000 leaves 250000
+PASS Excess payment is blocked
+PASS Full payment settles without deleting history
+PASS Optional details must reconcile, paid-now stored once
+PASS Reveal hides on exit and private review creates no event
+PASS Correction requires reason and remains pending
+PASS Helper cannot reach owner approval
+PASS Wrong PIN preserves operator; correct PIN changes role
+PASS Owner approval applies minus 50000 exactly once
+PASS Rejection preserves original balance and reason
+PASS Equal real sales both survive a keep-both decision
+PASS Confirmed duplicate preserves one intended sale
+PASS Repeated simulated sync changes no amount or event ID
+PASS Seafood handover uses Hậu, never cross-stall Hiếu
+PASS Offline reminder and reconnection never send
+PASS Send button honestly reports no connected transport
+PASS Restore needs a selected file and changes nothing without it
+PASS Customer creation accepts no phone and posts no debt
+PASS Unresolved conflict blocks settlement
+PASS Failed local save retains exact draft and retries same ID
+29/29 passed

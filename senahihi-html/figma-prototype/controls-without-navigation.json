@@ -1,0 +1,434 @@
+[
+  {
+    "screen": "w01",
+    "action": "filter:all",
+    "label": "Tất cả 4",
+    "x": 20,
+    "y": 255.59,
+    "width": 90.11,
+    "height": 44
+  },
+  {
+    "screen": "w01",
+    "action": "filter:recent",
+    "label": "Gần đây",
+    "x": 118.11,
+    "y": 255.59,
+    "width": 88.13,
+    "height": 44
+  },
+  {
+    "screen": "w01",
+    "action": "filter:due",
+    "label": "Đến hẹn",
+    "x": 214.23,
+    "y": 255.59,
+    "width": 85.92,
+    "height": 44
+  },
+  {
+    "screen": "w01",
+    "action": "customer:tu12",
+    "label": "TưBà TưSạp 12 · Khách khác",
+    "x": 20,
+    "y": 423.59,
+    "width": 350,
+    "height": 76
+  },
+  {
+    "screen": "w01",
+    "action": "customer:hai",
+    "label": "HaiChị HaiÁo xanh · Lấy hàng buổi sáng",
+    "x": 20,
+    "y": 499.59,
+    "width": 350,
+    "height": 76
+  },
+  {
+    "screen": "w01",
+    "action": "customer:mai",
+    "label": "MaiCô MaiGiỏ tre · Quán bún đầu chợ",
+    "x": 20,
+    "y": 575.59,
+    "width": 350,
+    "height": 76
+  },
+  {
+    "screen": "w02",
+    "action": "reveal",
+    "label": "Hiện số tiền",
+    "x": 318,
+    "y": 311.59,
+    "width": 40,
+    "height": 40
+  },
+  {
+    "screen": "w03",
+    "action": "amount:50.000",
+    "label": "50.000",
+    "x": 63.86,
+    "y": 358.19,
+    "width": 77.11,
+    "height": 40
+  },
+  {
+    "screen": "w03",
+    "action": "amount:100.000",
+    "label": "100.000",
+    "x": 148.97,
+    "y": 358.19,
+    "width": 82.72,
+    "height": 40
+  },
+  {
+    "screen": "w03",
+    "action": "amount:200.000",
+    "label": "200.000",
+    "x": 239.69,
+    "y": 358.19,
+    "width": 86.45,
+    "height": 40
+  },
+  {
+    "screen": "w03",
+    "action": "key:1",
+    "label": "1",
+    "x": 20,
+    "y": 533.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w03",
+    "action": "key:2",
+    "label": "2",
+    "x": 138,
+    "y": 533.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w03",
+    "action": "key:3",
+    "label": "3",
+    "x": 256,
+    "y": 533.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w03",
+    "action": "key:4",
+    "label": "4",
+    "x": 20,
+    "y": 585.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w03",
+    "action": "key:5",
+    "label": "5",
+    "x": 138,
+    "y": 585.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w03",
+    "action": "key:6",
+    "label": "6",
+    "x": 256,
+    "y": 585.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w03",
+    "action": "key:7",
+    "label": "7",
+    "x": 20,
+    "y": 637.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w03",
+    "action": "key:8",
+    "label": "8",
+    "x": 138,
+    "y": 637.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w03",
+    "action": "key:9",
+    "label": "9",
+    "x": 256,
+    "y": 637.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w03",
+    "action": "key:000",
+    "label": "000",
+    "x": 20,
+    "y": 689.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w03",
+    "action": "key:0",
+    "label": "0",
+    "x": 138,
+    "y": 689.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w03",
+    "action": "key:delete",
+    "label": "Xóa chữ số cuối",
+    "x": 256,
+    "y": 689.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w07",
+    "action": "amount:50.000",
+    "label": "50.000",
+    "x": 69.75,
+    "y": 358.19,
+    "width": 77.11,
+    "height": 40
+  },
+  {
+    "screen": "w07",
+    "action": "amount:100.000",
+    "label": "100.000",
+    "x": 154.86,
+    "y": 358.19,
+    "width": 82.72,
+    "height": 40
+  },
+  {
+    "screen": "w07",
+    "action": "amount:all",
+    "label": "Trả hết",
+    "x": 245.58,
+    "y": 358.19,
+    "width": 74.66,
+    "height": 40
+  },
+  {
+    "screen": "w07",
+    "action": "key:1",
+    "label": "1",
+    "x": 20,
+    "y": 489.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w07",
+    "action": "key:2",
+    "label": "2",
+    "x": 138,
+    "y": 489.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w07",
+    "action": "key:3",
+    "label": "3",
+    "x": 256,
+    "y": 489.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w07",
+    "action": "key:4",
+    "label": "4",
+    "x": 20,
+    "y": 541.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w07",
+    "action": "key:5",
+    "label": "5",
+    "x": 138,
+    "y": 541.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w07",
+    "action": "key:6",
+    "label": "6",
+    "x": 256,
+    "y": 541.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w07",
+    "action": "key:7",
+    "label": "7",
+    "x": 20,
+    "y": 593.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w07",
+    "action": "key:8",
+    "label": "8",
+    "x": 138,
+    "y": 593.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w07",
+    "action": "key:9",
+    "label": "9",
+    "x": 256,
+    "y": 593.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w07",
+    "action": "key:000",
+    "label": "000",
+    "x": 20,
+    "y": 645.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w07",
+    "action": "key:0",
+    "label": "0",
+    "x": 138,
+    "y": 645.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w07",
+    "action": "key:delete",
+    "label": "Xóa chữ số cuối",
+    "x": 256,
+    "y": 645.69,
+    "width": 114,
+    "height": 48
+  },
+  {
+    "screen": "w08",
+    "action": "dispute",
+    "label": "Kiểm tra khoản ghi",
+    "x": 20,
+    "y": 667.28,
+    "width": 350,
+    "height": 48
+  },
+  {
+    "screen": "w11",
+    "action": "select-operator:hieu",
+    "label": "HHiếuPhụ bán",
+    "x": 20,
+    "y": 293.98,
+    "width": 350,
+    "height": 80
+  },
+  {
+    "screen": "w11",
+    "action": "select-operator:thao",
+    "label": "ThChị ThảoChủ sạp",
+    "x": 20,
+    "y": 385.98,
+    "width": 350,
+    "height": 80
+  },
+  {
+    "screen": "w12",
+    "action": "sync",
+    "label": "Đồng bộ lại",
+    "x": 20,
+    "y": 696,
+    "width": 350,
+    "height": 52
+  },
+  {
+    "screen": "w16",
+    "action": "summary-entries",
+    "label": "Xem giao dịch",
+    "x": 20,
+    "y": 672.09,
+    "width": 350,
+    "height": 48
+  },
+  {
+    "screen": "w17",
+    "action": "export-backup",
+    "label": "Tạo bản sao",
+    "x": 20,
+    "y": 712,
+    "width": 350,
+    "height": 52
+  },
+  {
+    "screen": "w18",
+    "action": "restore-backup",
+    "label": "Khôi phục",
+    "x": 20,
+    "y": 716,
+    "width": 350,
+    "height": 52
+  },
+  {
+    "screen": "w20",
+    "action": "privacy:list",
+    "label": "Ẩn tiền ở danh sách",
+    "x": 318,
+    "y": 255.59,
+    "width": 52,
+    "height": 44
+  },
+  {
+    "screen": "w20",
+    "action": "privacy:exit",
+    "label": "Ẩn tiền khi rời sổ",
+    "x": 318,
+    "y": 332.59,
+    "width": 52,
+    "height": 44
+  },
+  {
+    "screen": "w20",
+    "action": "privacy:notifications",
+    "label": "Ẩn nội dung thông báo",
+    "x": 318,
+    "y": 409.59,
+    "width": 52,
+    "height": 44
+  },
+  {
+    "screen": "w22",
+    "action": "send-reminder",
+    "label": "Gửi tin nhắn",
+    "x": 20,
+    "y": 716,
+    "width": 350,
+    "height": 52
+  }
+]

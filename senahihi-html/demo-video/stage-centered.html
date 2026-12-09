@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-type="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SenaHiHi · Product demo</title><link rel="stylesheet" href="../fonts.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden}body{font-family:'Be Vietnam Pro',sans-serif;background:#f4f7f5;color:#172e32}button,iframe{font:inherit}.brand{position:absolute;left:100px;top:64px;display:flex;gap:15px;align-items:center;font-size:27px;font-weight:650;letter-spacing:-.9px}.brand-mark{display:grid;place-items:center;width:47px;height:47px;background:#06525c;border-radius:13px}.brand-mark img{width:27px;height:27px;filter:brightness(0) invert(1)}.edition{position:absolute;right:100px;top:38px;font-size:13px;letter-spacing:1.8px;color:#40585c;text-transform:uppercase}.copy{position:absolute;left:100px;top:259px;width:855px}.copy-inner{transition:opacity .23s,transform .23s}.copy-inner.changing{opacity:0;transform:translateY(12px)}.eyebrow{font-size:18px;letter-spacing:2.2px;text-transform:uppercase;font-weight:600;color:#2f737d;margin:0 0 24px}.headline{font-size:66px;line-height:1.16;font-weight:600;letter-spacing:-2.7px;margin:0;max-width:850px;color:#06525c}.explanation{font-size:28px;line-height:1.55;letter-spacing:-.5px;color:#40585c;max-width:800px;margin:29px 0 0}.proof{margin-top:36px;padding:3px 0 3px 22px;border-left:3px solid #81aaa4;color:#06525c;font-size:22px;line-height:1.55;max-width:790px;min-height:42px}.proof:empty{visibility:hidden}.device{position:absolute;left:1240px;top:72px;width:429px;height:928.4px;border-radius:27px;background:white;overflow:hidden;box-shadow:0 25px 70px #0b3d4720,0 0 0 1px #b9ceca}.device iframe{width:390px;height:844px;border:0;display:block;transform:scale(1.1);transform-origin:top left;background:white}.chapters{position:absolute;left:100px;bottom:110px;display:flex;gap:25px;color:#687e7f;font-size:16px;align-items:center}.chapters span{padding:10px 0;border-top:2px solid #d8e4df;transition:color .25s,border-color .25s}.chapters span.active{color:#06525c;border-color:#06525c}.chapters b{font-weight:500;margin-right:7px;opacity:.7}.timeline{position:absolute;left:100px;bottom:78px;width:855px;height:3px;background:#dce7e1;overflow:hidden}.timeline div{height:100%;background:#06525c;transform-origin:left;transform:scaleX(0)}.foot{position:absolute;left:100px;bottom:41px;font-size:13px;color:#607778;letter-spacing:.2px}.pointer{position:absolute;left:0;top:0;width:27px;height:34px;z-index:30;pointer-events:none;filter:drop-shadow(0 2px 2px #0004);opacity:0;transition:transform .34s cubic-bezier(.22,.61,.36,1),opacity .2s}.pointer.visible{opacity:1}.pointer svg{display:block;width:100%;height:100%}.tap{position:absolute;width:58px;height:58px;border:3px solid #0c7a87;border-radius:50%;z-index:29;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.65)}.tap.go{animation:tap .55s ease-out}.focus{position:absolute;z-index:25;pointer-events:none;border:2.5px solid #2b8791;border-radius:13px;box-shadow:0 0 0 6px #2b879116;opacity:0;transition:opacity .18s}.focus.visible{opacity:1}.wipe{position:absolute;inset:0;background:#f4f7f5;z-index:40;opacity:0;pointer-events:none;transition:opacity .22s}.wipe.on{opacity:1}.slate{position:absolute;inset:0;background:#06525c;z-index:100;display:grid;place-items:center;color:#f7f9f8;font-size:52px;letter-spacing:-1px}.slate.hidden{display:none}@keyframes tap{0%{opacity:.65;transform:translate(-50%,-50%) scale(.65)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
+</style></head><body>
+<div class="brand"><span class="brand-mark"><img src="../assets/icons/ui-book-open.svg" alt=""></span>SenaHiHi</div><div class="edition">HTML prototype / product demo</div>
+<main class="copy"><div class="copy-inner" id="copy"><p class="eyebrow" id="eyebrow">A DEBT LEDGER FOR MARKET STALLS</p><h1 class="headline" id="headline">SenaHiHi<br>at the counter.</h1><p class="explanation" id="explanation">Find the right customer, record a transaction and review a correction.</p><div class="proof" id="proof">A short demo of three interface decisions.</div></div></main>
+<div class="device"><iframe id="app-frame" src="../prototype.html#w01" title="Interactive SenaHiHi HTML prototype"></iframe></div>
+<div class="chapters"><span id="c1"><b>01</b>Recognise customers</span><span id="c2"><b>02</b>Check amounts</span><span id="c3"><b>03</b>Review changes</span></div><div class="timeline"><div id="progress"></div></div><div class="foot">HTML prototype · fictional data · operator sign-in and sync are simulated</div>
+<div class="focus" id="focus"></div><div class="pointer" id="pointer"><svg viewBox="0 0 27 34"><path d="M3 2v26l6.6-6.2 5.4 10 5-2.8-5.4-9.3H24Z" fill="#fff" stroke="#173c40" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div class="tap" id="tap"></div><div class="wipe" id="wipe"></div><div class="slate" id="slate">SenaHiHi</div>
+<script>
+window.demo={
+ start(){document.querySelector('#slate').classList.add('hidden');this.started=performance.now();const tick=()=>{document.querySelector('#progress').style.transform='scaleX('+Math.min(1,(performance.now()-this.started)/90000)+')';requestAnimationFrame(tick)};tick();},
+ async text({chapter,eyebrow,headline,body,proof}){const box=document.querySelector('#copy');box.classList.add('changing');await new Promise(r=>setTimeout(r,230));document.querySelector('#eyebrow').textContent=eyebrow;document.querySelector('#headline').innerHTML=headline;document.querySelector('#explanation').textContent=body;document.querySelector('#proof').textContent=proof||'';for(let i=1;i<=3;i++)document.querySelector('#c'+i).classList.toggle('active',chapter===i);box.classList.remove('changing');},
+ move(x,y){const p=document.querySelector('#pointer');p.style.transform='translate('+x+'px,'+y+'px)';p.classList.add('visible');},
+ hidePointer(){document.querySelector('#pointer').classList.remove('visible');},
+ tap(x,y){const p=document.querySelector('#tap');p.style.left=x+'px';p.style.top=y+'px';p.classList.remove('go');void p.offsetWidth;p.classList.add('go');},
+ focus(box){const f=document.querySelector('#focus');if(!box){f.classList.remove('visible');return;}Object.assign(f.style,{left:(box.x-3)+'px',top:(box.y-3)+'px',width:(box.width+6)+'px',height:(box.height+6)+'px'});f.classList.add('visible');},
+ async cover(on){document.querySelector('#wipe').classList.toggle('on',on);await new Promise(r=>setTimeout(r,240));}
+};
+</script>
+<style>
+.device{transform-origin:center;transition:transform .7s cubic-bezier(.2,.75,.25,1);will-change:transform}
+.edition{transition:opacity .35s}.copy-inner{will-change:transform,opacity}.headline .title-line{display:block}
+.copy-inner.enter .eyebrow{animation:wordIn .6s both}.copy-inner.enter .title-line{animation:wordIn .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.08s)}
+.copy-inner.enter .explanation{animation:wordIn .65s .12s both}.copy-inner.enter .proof{animation:wordIn .65s .2s both}
+.film-started .brand{animation:brandIn .75s both}.film-started .device{animation:phoneIn .9s cubic-bezier(.16,1,.3,1) both}
+.focus.visible{animation:focusPulse 1.8s ease-in-out infinite}.proof{border-left-width:4px}.chapters span.active{transition:color .2s,border-color .2s;box-shadow:0 -1px 0 #06525c}
+.chapterfx{position:absolute;inset:0;z-index:70;pointer-events:none;display:none;background:#06525c;color:#f7f9f8;overflow:hidden}
+.chapterfx.active{display:flex;align-items:center;animation-duration:.92s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+.chapterfx:after{content:'';position:absolute;right:-80px;top:-40px;width:180px;height:1200px;background:#81b5ad;transform:skew(-16deg);opacity:.6}
+.chapterfx .fx-number{font-size:190px;font-weight:500;letter-spacing:-8px;margin-left:150px;line-height:1;opacity:.42}
+.chapterfx .fx-label{font-size:62px;line-height:1.2;font-weight:500;letter-spacing:-1.8px;max-width:850px;margin-left:85px}
+.chapterfx.swipe{animation-name:panelSwipe}.chapterfx.diagonal{animation-name:panelDiagonal}.chapterfx.circle{animation-name:panelCircle}.chapterfx.close{animation-name:panelClose}
+@keyframes wordIn{from{opacity:0;transform:translateY(23px)}to{opacity:1;transform:translateY(0)}}
+@keyframes brandIn{from{opacity:.4;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes phoneIn{from{opacity:.4;translate:40px 20px}to{opacity:1;translate:0 0}}
+@keyframes focusPulse{0%,100%{box-shadow:0 0 0 5px #2b87910b}50%{box-shadow:0 0 0 10px #2b879124}}
+@keyframes panelSwipe{0%{transform:translateX(-110%)}30%,68%{transform:translateX(0)}100%{transform:translateX(110%)}}
+@keyframes panelDiagonal{0%{clip-path:polygon(0 0,0 0,-25% 100%,0 100%)}35%,65%{clip-path:polygon(0 0,125% 0,100% 100%,0 100%)}100%{clip-path:polygon(125% 0,125% 0,100% 100%,100% 100%)}}
+@keyframes panelCircle{0%{clip-path:circle(0% at 76% 50%)}34%,64%{clip-path:circle(160% at 76% 50%)}100%{clip-path:circle(0% at 24% 50%)}}
+@keyframes panelClose{0%{opacity:0;transform:scale(1.04)}30%,66%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.98)}}
+</style>
+<div class="chapterfx" id="chapterfx"><div class="fx-number" id="fx-number"></div><div class="fx-label" id="fx-label"></div></div>
+<script>
+(()=>{
+ const baseStart=window.demo.start.bind(window.demo);let currentChapter=0;
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ function write(data){
+  document.querySelector('#eyebrow').textContent=data.eyebrow;
+  document.querySelector('#headline').innerHTML=data.headline.split('<br>').map((line,i)=>'<span class="title-line" style="--i:'+i+'">'+line+'</span>').join('');
+  document.querySelector('#explanation').textContent=data.body;document.querySelector('#proof').textContent=data.proof||'';
+  for(let i=1;i<=3;i++)document.querySelector('#c'+i).classList.toggle('active',data.chapter===i);
+  const box=document.querySelector('#copy');box.classList.remove('enter','changing');void box.offsetWidth;box.classList.add('enter');
+ }
+ function camera(data){
+  let zoom=1;
+  if(data.chapter===2&&data.headline.startsWith('Check'))zoom=1.065;
+  if(data.chapter===2&&data.headline.startsWith('Keep'))zoom=1.065;
+  if(data.chapter===3&&data.headline.startsWith('The owner'))zoom=1.06;
+  document.querySelector('.device').style.transform='scale('+zoom+')';
+  document.querySelector('.edition').style.opacity=zoom>1?'0':'1';
+ }
+ window.demo.start=function(){
+  baseStart();document.body.classList.add('film-started');
+  const h=document.querySelector('#headline');h.innerHTML=h.innerHTML.split('<br>').map((line,i)=>'<span class="title-line" style="--i:'+i+'">'+line+'</span>').join('');
+  document.querySelector('#copy').classList.add('enter');
+ };
+ window.demo.text=async function(data){
+  this.hidePointer();this.focus(null);
+  const major=data.chapter!==currentChapter;
+  if(major){
+   const fx=document.querySelector('#chapterfx'),mode=({1:'swipe',2:'diagonal',3:'circle',0:'close'})[data.chapter];
+   document.querySelector('#fx-number').textContent=data.chapter?'0'+data.chapter:'S';
+   document.querySelector('#fx-label').textContent=({1:'Recognise customers',2:'Check amounts',3:'Review changes',0:'SenaHiHi'})[data.chapter];
+   fx.className='chapterfx active '+mode;await sleep(350);write(data);camera(data);await sleep(640);fx.className='chapterfx';
+  }else{
+   const box=document.querySelector('#copy');box.classList.add('changing');await sleep(180);write(data);camera(data);await sleep(720);
+  }
+  currentChapter=data.chapter;
+ };
+})();
+</script>
+
+<style>
+.device{left:765px;top:32px;width:390px;height:844px;border-radius:25px}
+.device iframe{transform:scale(1)}
+.brand{left:70px;top:42px;font-size:24px}.brand-mark{width:42px;height:42px}.brand-mark img{width:25px;height:25px}
+.edition{right:70px;top:36px;font-size:12px}
+.copy{left:140px;top:917px;width:1640px;text-align:center}
+.eyebrow{font-size:12px;line-height:1.4;letter-spacing:1.5px;margin:0 0 5px}
+.headline{font-size:34px;line-height:1.1;letter-spacing:-.9px;max-width:none;margin:0}
+.headline .title-line{display:inline-block;white-space:nowrap}.headline .title-line+.title-line{margin-left:.25em}
+.explanation{font-size:20px;line-height:1.35;letter-spacing:-.15px;max-width:1580px;margin:8px auto 0}
+.proof{font-size:16px;line-height:1.4;max-width:1580px;min-height:0;margin:5px auto 0;border:0;padding:0;color:#40585c}
+.chapters{display:none}.timeline{left:760px;bottom:12px;width:400px;height:3px}
+.foot{left:70px;bottom:16px;font-size:11px;max-width:620px}
+.chapterfx.active{justify-content:center;gap:70px}.chapterfx .fx-number{margin-left:0}.chapterfx .fx-label{margin-left:0}
+@keyframes phoneIn{from{opacity:.4;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes panelCircle{0%{clip-path:circle(0% at 50% 45%)}34%,64%{clip-path:circle(160% at 50% 45%)}100%{clip-path:circle(0% at 50% 45%)}}
+</style>
+</body></html>

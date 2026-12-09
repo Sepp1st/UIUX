@@ -1,0 +1,51 @@
+{
+  "file": "/home/gyga/Project/Personal/UI UX/senahihi-html/demo-video/SenaHiHi-Demo-90s-English-Edited.mp4",
+  "duration_seconds": 90,
+  "frames": 2700,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "video_codec": "H.264 High",
+  "audio_codec": "AAC stereo 48kHz",
+  "music": "Original instrumental, 96 BPM",
+  "audio_integrated_lufs": -19.8,
+  "audio_true_peak_dbfs": -2,
+  "chapter_transitions": 4,
+  "subscene_transitions": 4,
+  "camera_punch_ins": 3,
+  "language": "English on-screen commentary",
+  "source": "Real HTML prototype interactions",
+  "original_version_preserved": true,
+  "file_bytes": 7907455,
+  "removed_startup_seconds": 1.2,
+  "full_decode": "passed",
+  "audio": {
+    "file": "/home/gyga/Project/Personal/UI UX/senahihi-html/demo-video/output-edited/SenaHiHi-original-music-and-fx.wav",
+    "duration_seconds": 90,
+    "sample_rate": 48000,
+    "channels": 2,
+    "bpm": 96,
+    "credit": "Original instrumental composition and synthesized sounds created for this SenaHiHi demo. No third-party music samples.",
+    "instruments": [
+      "FM electric keys",
+      "soft chord pad",
+      "synth bass",
+      "light kick/clap/hi-hat"
+    ],
+    "click_effects": 22,
+    "transition_effects": 8,
+    "source_peak": 0.7800000309944153,
+    "source_rms": 0.10073313862085342
+  },
+  "chromePlayback": {
+    "duration": 90,
+    "width": 1920,
+    "height": 1080,
+    "source": "file:///home/gyga/Project/Personal/UI%20UX/senahihi-html/demo-video/SenaHiHi-Demo-90s-English-Edited.mp4",
+    "currentTime": 24.233883,
+    "paused": false,
+    "error": null,
+    "audioDecodedBytes": 256135,
+    "passed": true
+  }
+}

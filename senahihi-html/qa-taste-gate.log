@@ -1,0 +1,92 @@
+gate: checking senahihi-html/prototype.html (software); this takes a few minutes on a CPU Chrome
+gate: rounds used up; 29 FAIL open
+  FAIL hero-fill        main#top > div.proto-stage "Khách hàng"  [1440]
+       the next section shows on the first screen: it starts at 116px on a 900px screen (the hero ends at 995px)
+       fix: let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load
+  FAIL flush            main#top > aside.proto-aside > div.proto-settings "Mạng mô phỏng Ngoại tuyến PIN thử của H  [1440]
+       aside.proto-aside and div.proto-stage run together: -878px between their content, on one ground
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  FAIL cta              main#top > aside.proto-aside  [1440]
+       the hero has no button (the nav's does not count)
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  FAIL cta              main#top > aside.proto-guide "Thử luồng ghi nợ"  [1440]
+       the last section before the footer ends with no button
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  FAIL copy-headline    main#top > aside.proto-aside > h1 "Cuốn sổ quen. Cách ghi mới."  [1440]
+       "Cuốn sổ quen. Cách ghi mới." does not name what is sold (so no tieu thuong, tieu, thuong, from flags)
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  FAIL copy-headings    main#top > aside.proto-guide > h2:nth-of-type(1) "Thử luồng ghi nợ"  [1440]
+       "Thử luồng ghi nợ" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: "Giữ riêng tư", "Điều khiển")
+       fix: name the thing in every heading: the product, a part, the place or a section noun
+  FAIL text-contrast    main#top > aside.proto-aside > p "Chọn một tình huống, rồi thao tác trên đ"  [1440]
+       body text in #40585c on #edf2ee reads 6.7:1 (needs 7:1); 4 like it, like "Chọn Bà Tư có giỏ đỏ. ", "Số dư ẩn khi mở sổ. Ch", "Esc đóng đối thoại. Bà"
+       fix: body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels
+  FAIL moment-none      (the page)  [1440]
+       a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)
+       fix: deal one (moments.mjs pick --page software) and mount it in its own section
+  FAIL hero-screen      main#top > aside.proto-aside "SenaHiHi / PrototypeCuốn sổ quen.Cách gh"  [1440]
+       the hero ends at 995px on a 900px screen, 95px below the fold: it ends at the fold, 1px either way (SR-1)
+       fix: make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter
+  FAIL hero-screen      main#top > div.proto-stage "W01 · Khách hàng390 × 8446:15Sạp chị Thả"  [1440]
+       784px of the next section shows on the first screen (from 116px on a 900px screen): nothing below the hero shows at load (SR-1)
+       fix: end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)
+  FAIL section-height   main#top > aside.proto-guide "Thử luồng ghi nợChọn Bà Tư có giỏ đỏ. Ch"  [1440]
+       the section is 437px tall (0.5 screens), 463px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-air      main#top > div.proto-stage / main#top > aside.proto-guide  [1440]
+       the content of these two sections overlaps by 885px: 128-480px of air between them (SR-3)
+       fix: keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)
+  FAIL one-section      main#top > aside.proto-aside > h1 "Cuốn sổ quen.Cách ghi mới."  [1440]
+       the screen at scroll 116px (the top of section 1) shows 879px of section 1 and the heading of section 1 whole and the content of 3 sections, over 24px each beside section 2: a screen shows one section (another may peek 8
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section      article.phone > div.screen-heading > div.heading-left > h1 "Khách hàng"  [1440]
+       the screen at scroll 0px (stride 0) shows 784px of section 2 and the heading of section 2 whole and the content of 3 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN)
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-heading      main#top > aside.proto-guide > h2:nth-of-type(2) "Giữ riêng tư"  [1440]
+       the section holds 3 h2 headings: one per section, first in its .wrap (SR-5)
+       fix: give each section one h2, first in its .wrap, and the hero only its h1
+  FAIL one-heading      main#top > aside.proto-guide > h2:nth-of-type(1) "Thử luồng ghi nợ"  [1440]
+       headings of two sections show whole on one screen at 4 of 4 scroll positions (100%; at scroll 0, 50, 100, 150px), here with "Khách hàng": at most 3% on a desktop (SR-5)
+       fix: make the sections one screen tall so their headings sit a screen apart and two never share one
+  FAIL container-edges  header.proto-header "SenaHiHiBản mẫu tương tác · Dữ liệu hư c"  [1440]
+       the nav's content runs 40px from the left and 40px from the right (read from its outermost blocks: no .wrap): the page's container starts at 575px; the margin is 64-120px at 1440px (one container, equal margins, 2px eith
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges  main#top > div.proto-stage "W01 · Khách hàng390 × 8446:15Sạp chị Thả"  [1440]
+       the content of section 2 runs 575px from the left and 475px from the right (read from its outermost blocks: no .wrap): 575 and 475px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges  a.skip-link "Đến ứng dụng"  [1440]
+       a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  header.proto-header > a.row "SenaHiHi"  [1440]
+       "SenaHiHi" runs 40-165px, outside the container lines of the nav at 575-965px: full width is for background layers and grounds only (and 61 more like it: "SenaHiHi", "HiHi", "Bộ màn hình") (SR-6)
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges  main#top > aside.proto-guide > h2:nth-of-type(1) "Thử luồng ghi nợ"  [1440]
+       6 text blocks start on a left line at x 1029, 454px from the container's left: text starts on the container's left, or on one split line (x 748, 782, 817) (also "Chọn Bà Tư có giỏ đỏ. Chạm Ghi n", "Giữ riêng tư", "Số dư 
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges  main#top > div.proto-stage > p.proto-disclaimer "Bản mẫu dùng để xem giao diện và thử luồ"  [1440]
+       "Bản mẫu dùng để xem giao diện và" is set centred across 390px, over half the 390px container: text that wide is set left (SR-6)
+       fix: set the text left (text-align: start)
+  FAIL container-edges  main#top > aside.proto-aside > button.scenario-button:nth-of-type(1) "01Ghi nợ ở quầyTìm B  [1440]
+       a box over half the container wide runs 221-511px, not on the container's lines at 575-965px (and 6 more like it: "02Nhận tiền & đối chiếu3", "03Sửa một khoản ghiHiếu ", "04Hai máy sau mất mạngSổ") (SR-6)
+       fix: run the picture or box from the container's left line to its right line, or put it in a row or a split
+  FAIL row-lines        main#top > aside.proto-guide > p:nth-of-type(1) "Chọn Bà Tư có giỏ đỏ. Chạm Ghi nợ, nhập "  [1440]
+       "Chọn Bà Tư có giỏ đỏ. Chạm Ghi n" ends at 1209px, past the container's right line at 965px (SR-7)
+       fix: end it at the container's right line
+  FAIL row-lines        main#top > aside.proto-guide > p:nth-of-type(2) "Số dư ẩn khi mở sổ. Chạm biểu tượng mắt "  [1440]
+       "Số dư ẩn khi mở sổ. Chạm biểu tư" ends at 1190px, past the container's right line at 965px (SR-7)
+       fix: end it at the container's right line
+  FAIL row-lines        main#top > aside.proto-guide > p:nth-of-type(3) "Esc đóng đối thoại.Bàn phím số và nhập b"  [1440]
+       "Esc đóng đối thoại.Bàn phím số v" ends at 1163px, past the container's right line at 965px (and 5 more like it: "Bản nhập Figma", "Thử luồng ghi nợ", "Giữ riêng tư") (SR-7)
+       fix: end it at the container's right line
+  FAIL no-visual        main#top > div.proto-stage "Khách hàng"  [390]
+       no picture, effect or mock in this section; a feature section needs a visual
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL off-grid         article.phone > nav.bottom-nav > button.nav-item.active > span.nav-symbol  [390]
+       left edge at 43px, 23px off a common edge of its section at 20px (11 elements, like button.btn.btn--secondary); 2 more in this section off the grid too (div.context-title at 66px, div.context-operator at 66px)
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL container        page  [1440, 390]
+       no .wrap
+       fix: put the content in one .wrap
+  22 WARN (not blocking), first: fold-card div#app > article.phone "6:15 Sạp chị Th; fold-cut main#top > aside.proto-aside > div.proto; fold-cut aside.proto-aside > div.proto-settings >; button-styles article.phone > div.screen-body > div.fi; copy-buttons div#app > article.phone > footer.screen-
+Stop fixing: put these open FAILs and the waivers in your report, then finish.
+GATE: OPEN 29 (rounds used up)

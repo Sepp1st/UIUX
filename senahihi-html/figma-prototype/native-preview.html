@@ -1,0 +1,19 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Kiểm tra bố cục native · SenaHiHi</title><link rel="stylesheet" href="../fonts.css"><style>*{box-sizing:border-box}body{margin:0;padding:32px;background:#e8efeb;font-family:'Be Vietnam Pro',sans-serif}.board{display:grid;grid-template-columns:repeat(4,390px);gap:40px;width:max-content}.screen{position:relative;width:390px;height:844px}.layer{position:absolute;box-sizing:border-box}.text{white-space:pre;display:block}.label{margin-bottom:8px;font-size:14px;color:#06525c}</style></head><body><main class="board"></main><script>
+const color=c=>c?`rgba(${c.r*255},${c.g*255},${c.b*255},${c.a})`:'transparent';
+function layer(d){
+ const el=document.createElement('div');el.className='layer '+(d.type==='text'?'text':'');
+ Object.assign(el.style,{left:d.x+'px',top:d.y+'px',width:d.width+'px',height:d.height+'px'});
+ if(d.type==='text'){el.textContent=d.text;Object.assign(el.style,{fontSize:d.fontSize+'px',lineHeight:d.height+'px',fontWeight:d.weight,letterSpacing:d.letterSpacing+'px',color:color(d.color),width:'max-content'});}
+ else if(d.type==='svg')el.innerHTML=d.svg;
+ else if(d.type==='radio'||d.type==='checkbox'){
+  Object.assign(el.style,{border:'1.5px solid #06525c',borderRadius:d.type==='radio'?'50%':'3px',background:'#fff'});
+  if(d.checked){const dot=document.createElement('div');Object.assign(dot.style,{position:'absolute',left:'25%',top:'25%',width:'50%',height:'50%',borderRadius:d.type==='radio'?'50%':'0',background:'#06525c'});el.append(dot);}
+ }else{
+  Object.assign(el.style,{background:color(d.fill),opacity:d.opacity,overflow:d.clip?'hidden':'visible',borderRadius:d.radius.map(r=>r+'px').join(' ')});
+  for(let i=0;i<4;i++)if(d.border[i].width){const b=document.createElement('div'),side=['top','right','bottom','left'][i];Object.assign(b.style,{position:'absolute',background:color(d.border[i].color),[side]:'0'});if(i%2===0)Object.assign(b.style,{left:0,right:0,height:d.border[i].width+'px'});else Object.assign(b.style,{top:0,bottom:0,width:d.border[i].width+'px'});el.append(b);}
+  for(const child of d.children||[])el.append(layer(child));
+ }
+ return el;
+}
+window.ready=(async()=>{const scenes=await(await fetch('native-scenes.json')).json();for(const s of scenes){const card=document.createElement('section'),label=document.createElement('div'),phone=document.createElement('div');label.className='label';label.textContent=s.code.toUpperCase()+' · '+s.title;phone.className='screen';phone.dataset.screen=s.code;phone.append(layer(s.root));card.append(label,phone);document.querySelector('.board').append(card);}await document.fonts.ready;})();
+</script></body></html>

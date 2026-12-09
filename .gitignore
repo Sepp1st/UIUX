@@ -1,0 +1,17 @@
+# Local configuration and dependencies
+.env
+.env.*
+!.env.example
+node_modules/
+
+# Local caches and operating system files
+.taste-skill/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# Intermediate video recordings, audio, and renders
+/senahihi-html/demo-video/output/
+/senahihi-html/demo-video/output-centered/
+/senahihi-html/demo-video/output-edited/

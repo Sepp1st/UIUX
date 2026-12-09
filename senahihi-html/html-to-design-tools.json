@@ -1,0 +1,73 @@
+{
+  "tools": [
+    {
+      "name": "import-url",
+      "description": "In the context of Figma and its canvas, using html.to.design. Import the given url into the current canvas, returns the imported node",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "The URL of the webpage to import"
+          },
+          "intoNodeId": {
+            "type": "string",
+            "description": "The node to replace with the imported content, USE ONLY if user requested to replace a node (which includes amending a previously imported content that resulted in a node)"
+          },
+          "viewport": {
+            "description": "The viewport width (in pixels) to use for rendering the url",
+            "type": "number"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "default",
+              "light",
+              "dark"
+            ]
+          },
+          "locale": {
+            "description": "The locale to use for the imported content, like \"en-US\" (default), \"fr-FR\", etc. If country-specific import is requested, try to use a country-specific url, e.g. changing the domain or adding a locale parameter to the url if appropriate",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "import-html",
+      "description": "In the context of Figma and its canvas, using html.to.design. Import the given HTML into the current canvas, returns the imported node. It is best to use only Google Fonts as those are available in Figma while others are not necessarily available. If importing a page, provide <html> and <body>, but otherwise just provide the HTML of the component (eg not <html> and <body> elements).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the imported content"
+          },
+          "html": {
+            "type": "string",
+            "description": "The HTML content to import. No use for any comment, minimize HTML/CSS size. If the component is not a page, then just provide the HTML of the component (eg not <html> and <body> elements)"
+          },
+          "intoNodeId": {
+            "type": "string",
+            "description": "The node to replace with the imported content, USE ONLY if user requested to replace a node (which includes amending a previously imported content that resulted in a node)"
+          }
+        },
+        "required": [
+          "name",
+          "html"
+        ]
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}

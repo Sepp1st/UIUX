@@ -1,0 +1,123 @@
+{
+  "environment": "JSDOM 26; DOM interactions and browser local storage. Visual QA is separate in Chrome.",
+  "passed": 29,
+  "total": 29,
+  "results": [
+    {
+      "name": "22 inert templates and initial visible screen",
+      "status": "pass"
+    },
+    {
+      "name": "Alias search ignores Vietnamese diacritics",
+      "status": "pass"
+    },
+    {
+      "name": "Distinctive notes distinguish duplicate aliases",
+      "status": "pass"
+    },
+    {
+      "name": "Customer lookup leaves balance unchanged and hidden",
+      "status": "pass"
+    },
+    {
+      "name": "Debt 100000 posts once, attributed to owner",
+      "status": "pass"
+    },
+    {
+      "name": "Zero, negative and malformed VND never post",
+      "status": "pass"
+    },
+    {
+      "name": "Whole VND formatting is accepted",
+      "status": "pass"
+    },
+    {
+      "name": "Back retains a draft without posting",
+      "status": "pass"
+    },
+    {
+      "name": "Custom keypad replaces quick default and supports delete",
+      "status": "pass"
+    },
+    {
+      "name": "Partial payment 50000 leaves 250000",
+      "status": "pass"
+    },
+    {
+      "name": "Excess payment is blocked",
+      "status": "pass"
+    },
+    {
+      "name": "Full payment settles without deleting history",
+      "status": "pass"
+    },
+    {
+      "name": "Optional details must reconcile, paid-now stored once",
+      "status": "pass"
+    },
+    {
+      "name": "Reveal hides on exit and private review creates no event",
+      "status": "pass"
+    },
+    {
+      "name": "Correction requires reason and remains pending",
+      "status": "pass"
+    },
+    {
+      "name": "Helper cannot reach owner approval",
+      "status": "pass"
+    },
+    {
+      "name": "Wrong PIN preserves operator; correct PIN changes role",
+      "status": "pass"
+    },
+    {
+      "name": "Owner approval applies minus 50000 exactly once",
+      "status": "pass"
+    },
+    {
+      "name": "Rejection preserves original balance and reason",
+      "status": "pass"
+    },
+    {
+      "name": "Equal real sales both survive a keep-both decision",
+      "status": "pass"
+    },
+    {
+      "name": "Confirmed duplicate preserves one intended sale",
+      "status": "pass"
+    },
+    {
+      "name": "Repeated simulated sync changes no amount or event ID",
+      "status": "pass"
+    },
+    {
+      "name": "Seafood handover uses Hậu, never cross-stall Hiếu",
+      "status": "pass"
+    },
+    {
+      "name": "Offline reminder and reconnection never send",
+      "status": "pass"
+    },
+    {
+      "name": "Send button honestly reports no connected transport",
+      "status": "pass"
+    },
+    {
+      "name": "Restore needs a selected file and changes nothing without it",
+      "status": "pass"
+    },
+    {
+      "name": "Customer creation accepts no phone and posts no debt",
+      "status": "pass"
+    },
+    {
+      "name": "Unresolved conflict blocks settlement",
+      "status": "pass"
+    },
+    {
+      "name": "Failed local save retains exact draft and retries same ID",
+      "status": "pass"
+    }
+  ]
+}

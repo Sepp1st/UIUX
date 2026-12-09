@@ -1,0 +1,164 @@
+\documentclass[10pt,t,aspectratio=169]{beamer}
+\usepackage{fontspec}
+\setsansfont{Latin Modern Sans}
+\usefonttheme{professionalfonts}
+\def\hustHeaderHeight{1cm}
+\usepackage[red,169]{beamerthemeHUST}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+\definecolor{ink}{HTML}{262A30}
+\definecolor{muted}{HTML}{525960}
+\definecolor{linegray}{HTML}{B9BDC0}
+\setbeamerfont{frametitle}{size=\large,series=\mdseries}
+\hypersetup{pdftitle={Wholesale Market Debt Ledger — User Scenarios and User Flows},pdfauthor={Team SenaHiHi},pdfdisplaydoctitle=true}
+\useThinBar
+\useStyleLogoOnly
+\showPageNumber
+\tikzset{
+ stage/.style={draw=linegray,rounded corners=2pt,fill=white,align=center,minimum height=1.05cm,inner xsep=2pt,inner ysep=3pt,font=\normalsize,text=ink},
+ outcome/.style={stage,draw=hustprimary!65,fill=hustprimary!5,text=hustprimary,font=\normalsize\bfseries},
+ patharrow/.style={-{Stealth[length=4pt]},draw=hustprimary,line width=.8pt},
+ alternate/.style={-{Stealth[length=3.4pt]},dashed,draw=muted,line width=.55pt}
+}
+\newenvironment{canvas}{\begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=1cm,y=-1cm]}{\end{scope}\end{tikzpicture}}
+\newcommand{\copyat}[5]{\node[anchor=north west,align=left,text width=#3cm,inner sep=0pt,text=ink,] at (#1,#2) {{#4 #5}};}
+\newcommand{\scene}[1]{\copyat{.72}{1.52}{14.5}{\large}{#1}}
+\newcommand{\flowid}[2]{\copyat{.72}{#1}{13.5}{\small\bfseries\color{hustprimary}}{#2}}
+\newcommand{\stage}[6][stage]{\node[#1,minimum width=#5cm,text width=\dimexpr#5cm-6pt\relax] (#2) at (#3,#4) {#6};}
+\newcommand{\go}[2]{\draw[patharrow] (#1.east) -- (#2.west);}
+\newcommand{\fork}[4]{\draw[alternate] (#1.south) |- (#2,#3);\node[anchor=west,inner sep=2.5pt,align=left,font=\small,text=muted] at (#2,#3) {#4};}
+\newcommand{\ruleat}[1]{\draw[draw=linegray,line width=.4pt] (.72,#1) -- (15.25,#1);}
+\begin{document}
+{
+\setbeamertemplate{background}{\includegraphics[width=\paperwidth,height=\paperheight]{\hustbg{title}}}
+\begin{frame}[plain]
+\begin{canvas}
+\copyat{.82}{2.40}{11.8}{\Large\bfseries\color{hustprimary}}{Team SenaHiHi}
+\copyat{.77}{3.13}{13.35}{\huge\bfseries}{Wholesale Market Debt Ledger}
+\copyat{.82}{4.40}{12.2}{\Large}{User Scenarios and User Flows}
+\copyat{.82}{5.59}{11.2}{\normalsize}{At a busy stall with a weak signal, the owner needs to record each sale quickly and know how much each customer owes.}
+\end{canvas}
+\end{frame}
+}
+\begin{frame}{Two customers named Mai}
+\begin{canvas}
+\scene{A relative comes to Cô Sáu’s vegetable stall to pick up goods for Mai. Customers are waiting, and two accounts have the same nickname.}
+\flowid{3.07}{SC01 / UF01}
+\stage{search}{2.37}{4.45}{3.25}{Search the ledger\\for “Mai”}
+\stage{check}{7.24}{4.45}{4.80}{Read the notes beside each name. Ask the relative which Mai placed the order.}
+\stage[outcome]{open}{12.94}{4.45}{4.32}{Open the confirmed account and keep Mai’s name visible}
+\go{search}{check}\go{check}{open}
+\fork{check}{7.78}{5.91}{Still unsure which Mai?\\Leave the sale unposted.}
+\end{canvas}
+\end{frame}
+\begin{frame}{A credit sale and a partial repayment}
+\begin{canvas}
+\scene{Bà Tư owes 200,000 VND at Chị Thảo’s stall. She buys another 100,000 VND on credit and later hands Hiếu 50,000 VND.}
+\flowid{2.88}{SC02 / UF02 · Chị Thảo records the credit sale}
+\stage{a}{2.52}{3.91}{3.55}{Select Bà Tư and tap\\\textbf{Record debt}}
+\stage{b}{7.40}{3.91}{4.70}{Check the name, entry type and 100,000 VND. Save once.}
+\stage[outcome]{c}{12.95}{3.91}{4.34}{Balance rises to\\300,000 VND}
+\go{a}{b}\go{b}{c}
+\flowid{4.92}{SC03 / UF03 · Hiếu records the cash he received}
+\stage{d}{2.52}{5.91}{3.55}{Select Bà Tư and tap\\\textbf{Record repayment}}
+\stage{e}{7.40}{5.91}{4.70}{Check the 50,000 VND payment against her balance, then save.}
+\stage[outcome]{f}{12.95}{5.91}{4.34}{Balance falls to\\250,000 VND}
+\go{d}{e}\go{e}{f}
+\fork{e}{7.91}{7.08}{Payment exceeds the balance?\\Check with Bà Tư before saving.}
+\end{canvas}
+\end{frame}
+\begin{frame}{A private balance review and an owner-approved correction}
+\begin{canvas}
+\flowid{1.49}{SC04 / UF04 · Bà Tư asks whether her latest payment has been counted}
+\stage{a}{2.70}{2.78}{3.85}{Hiếu shows Bà Tư only her own account}
+\stage{b}{7.64}{2.78}{4.48}{Opening debt 200,000 VND\\Purchase +100,000 VND\\Payment −50,000 VND}
+\stage[outcome]{c}{13.10}{2.78}{4.15}{Bà Tư sees why she owes 250,000 VND. Hiếu closes the view.}
+\go{a}{b}\go{b}{c}
+\ruleat{3.87}
+\flowid{4.12}{SC05 / UF05 · Correcting a mistaken entry: 150,000 $\rightarrow$ 100,000 VND}
+\stage{d}{2.85}{5.33}{4.15}{Hiếu flags a typo on another account and requests a correction}
+\stage{e}{7.64}{5.33}{3.72}{Chị Thảo checks the sale and approves the correction}
+\stage[outcome]{f}{13.03}{5.33}{4.32}{That customer’s debt falls by 50,000 VND}
+\go{d}{e}\go{e}{f}
+\fork{e}{8.15}{6.51}{Owner declines? Keep the original balance.}
+\copyat{.76}{7.19}{13.5}{\small}{The history keeps both amounts, the reason for the change, who approved it and when.}
+\end{canvas}
+\end{frame}
+\begin{frame}{Handing over the shared phone}
+\begin{canvas}
+\scene{Chị Thảo finishes her entry and hands the phone to Hiếu. He already has permission to use it at her stall, so he can start his shift even with a weak signal.}
+\flowid{3.07}{SC06 / UF06}
+\stage{entry}{2.93}{4.37}{4.23}{Hiếu selects his name and enters his own PIN}
+\node[diamond,aspect=2.35,draw=hustprimary!70,fill=hustprimary!4,inner sep=3pt,font=\normalsize,text=ink] (pin) at (7.87,4.37) {PIN valid?};
+\stage[outcome]{active}{13.04}{4.37}{4.35}{Hiếu becomes the active operator with helper permissions}
+\go{entry}{pin}
+\draw[patharrow] (pin.east) -- node[above,font=\small]{Yes} (active.west);
+\node[stage,minimum width=2.85cm] (choice) at (7.87,6.30) {Retry or cancel};
+\draw[alternate] (pin.south) -- node[right,font=\small]{No} (choice.north);
+\draw[alternate] (choice.west) -- node[above,font=\small]{Retry} (2.93,6.30) -- (entry.south);
+\stage{cancel}{13.04}{6.30}{4.35}{The current operator remains unchanged}
+\draw[alternate] (choice.east) -- node[above,font=\small]{Cancel} (cancel.west);
+\copyat{.76}{7.36}{14.2}{\small}{After a successful switch, new entries carry Hiếu’s name. Earlier entries keep their original operator.}
+\end{canvas}
+\end{frame}
+\begin{frame}{Two phones record the same purchase}
+\begin{canvas}
+\scene{At Chú Bảy’s seafood stall, a customer owes 200,000 VND, buys another 100,000 VND on credit and repays 50,000 VND. During an outage, two phones record the purchase.}
+\flowid{3.27}{SC07 / UF07}
+\stage{a}{2.50}{4.38}{3.52}{\textbf{Saved on this phone}\\Local balance\\250,000 VND}
+\stage{b}{7.43}{4.38}{4.92}{Back online, Chú Bảy reviews the flagged sale and marks one entry as a duplicate, with a reason.}
+\stage[outcome]{c}{13.04}{4.38}{4.20}{\textbf{Synced}\\One sale, one repayment\\Balance 250,000 VND}
+\go{a}{b}\go{b}{c}
+\fork{b}{7.97}{5.86}{Still unsure? Leave both entries under review.}
+\copyat{.76}{6.76}{13.35}{\normalsize}{Two sales can have the same price. Chú Bảy checks how many purchases actually took place.}
+\end{canvas}
+\end{frame}
+\begin{frame}{The owner reviews the reminder before sending}
+\begin{canvas}
+\scene{Bà Tư has agreed to a private message near the due date. Chị Thảo checks that Hiếu’s collection is already in the ledger.}
+\flowid{3.05}{SC08 / UF08}
+\stage{a}{2.49}{4.46}{3.50}{Verify the payment of 50,000 VND and the balance of 250,000 VND}
+\stage{b}{7.35}{4.46}{4.65}{Preview the message. Check the recipient, amount and agreed date.}
+\stage[outcome]{c}{12.97}{4.46}{4.37}{Chị Thảo confirms. The service reports “Sent”.}
+\go{a}{b}\go{b}{c}
+\fork{b}{7.89}{5.99}{Offline? Save a draft. Recheck the balance\\when reopening it, then confirm before sending.}
+\end{canvas}
+\end{frame}
+\begin{frame}{Three figures at the end of the day}
+\begin{canvas}
+\scene{On another day, Chị Thảo uses \textbf{Sale details} for both purchases. Each customer buys 200,000 VND of goods and pays 50,000 VND upfront.}
+\flowid{3.46}{SC09 / UF09 · Chị Thảo selects the day, checks sync status and reviews the entries}
+\foreach \x/\n/\t in {.76/{400,000}/Recorded sales,5.67/{180,000}/Money received,10.62/{320,000}/Closing debt}{
+\copyat{\x}{4.01}{4.5}{\normalsize\bfseries}{\t}
+\copyat{\x}{4.61}{4.55}{\LARGE\bfseries\color{hustprimary}}{\n\ VND}}
+\copyat{.76}{5.74}{4.45}{\normalsize}{Two sales at\\200,000 VND each}
+\copyat{5.67}{5.74}{4.45}{\normalsize}{100,000 VND paid upfront\\+ 80,000 VND collected later}
+\copyat{10.62}{5.74}{4.52}{\normalsize}{100,000 VND opening debt\\+ 300,000 VND new debt\\− 80,000 VND collected}
+\copyat{.76}{7.20}{14.55}{\small\color{muted}}{Pending sync makes the totals provisional. Missing sale details leave sales and receipts incomplete.}
+\end{canvas}
+\end{frame}
+\begin{frame}{Restoring the ledger on a replacement phone}
+\begin{canvas}
+\scene{Chú Bảy loses his stall phone. On the new phone, he signs in as the owner and selects the backup from 6 p.m. on the previous trading day.}
+\flowid{3.05}{SC10 / UF10}
+\stage{a}{2.47}{4.41}{3.47}{Check the backup date, time and contents. Confirm the restore.}
+\stage{b}{7.41}{4.41}{4.78}{Restore the selected backup, then verify customers, history and balances.}
+\stage[outcome]{c}{12.96}{4.41}{4.40}{All three match. Chú Bảy confirms recovery.}
+\go{a}{b}\go{b}{c}
+\fork{b}{7.96}{5.91}{Mismatch? Retry or stop.\\Recovery remains unverified.}
+\copyat{.76}{7.03}{12.55}{\small}{Entries saved only on the lost phone after 6 p.m. may be missing from the restored ledger.}
+\end{canvas}
+\end{frame}
+\begin{frame}{Four design goals for the stall ledger}
+\begin{canvas}
+\copyat{.83}{1.95}{6.7}{\Large\bfseries\color{hustprimary}}{Record credit sales quickly}
+\copyat{.83}{2.73}{6.1}{\normalsize}{When customers are waiting, the owner can enter just the unpaid amount.}
+\copyat{8.18}{1.95}{6.7}{\Large\bfseries\color{hustprimary}}{Use the right account}
+\copyat{8.18}{2.73}{6.55}{\normalsize}{The review shows the customer’s name, entry type and amount together before saving.}
+\ruleat{4.19}
+\copyat{.83}{4.74}{6.7}{\Large\bfseries\color{hustprimary}}{Protect customer privacy}
+\copyat{.83}{5.52}{6.10}{\normalsize}{Each customer sees only their own account. The stall owner approves each reminder.}
+\copyat{8.18}{4.74}{6.7}{\Large\bfseries\color{hustprimary}}{Preserve the records}
+\copyat{8.18}{5.52}{6.5}{\normalsize}{Entries stay on the phone during an outage. On a replacement phone, the owner checks the ledger against the backup.}
+\end{canvas}
+\end{frame}
+\end{document}

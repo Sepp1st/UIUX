@@ -1,0 +1,42 @@
+[
+  {
+    "page": "figma-all.html",
+    "width": 1800,
+    "height": 1000,
+    "screenshot": "shots/all-screens.png",
+    "captured": true,
+    "exit_code": 0
+  },
+  {
+    "page": "screens/W16.html",
+    "width": 390,
+    "height": 844,
+    "screenshot": "shots/W16.png",
+    "captured": true,
+    "exit_code": 0
+  },
+  {
+    "page": "prototype.html",
+    "width": 390,
+    "height": 844,
+    "screenshot": "shots/prototype-mobile.png",
+    "captured": true,
+    "exit_code": 0
+  },
+  {
+    "page": "prototype.html",
+    "width": 1440,
+    "height": 1000,
+    "screenshot": "shots/prototype-desktop.png",
+    "captured": true,
+    "exit_code": 0
+  },
+  {
+    "page": "index.html",
+    "width": 1440,
+    "height": 900,
+    "screenshot": "shots/design-board.png",
+    "captured": true,
+    "exit_code": 0
+  }
+]

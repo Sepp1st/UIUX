@@ -1,0 +1,21 @@
+{
+  "operation": "restore_deleted_design",
+  "name": "SenaHiHi · 22 màn hình · Khôi phục",
+  "started_at": "2026-12-01T14:46:22.992705+00:00",
+  "status": "completed",
+  "result": {
+    "_meta": null,
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"node\":{\"id\":\"7:1840\",\"name\":\"SenaHiHi · 22 màn hình · Khôi phục by html.to.design ❤️ FREE version - 01/12/2026, 21:46:39 GMT+7\",\"type\":\"SECTION\",\"images\":[]}}\n```",
+        "annotations": null,
+        "_meta": null
+      }
+    ],
+    "structuredContent": null,
+    "isError": false,
+    "resultType": "complete"
+  },
+  "finished_at": "2026-12-01T14:46:48.536525+00:00"
+}

@@ -1,0 +1,159 @@
+\documentclass[10pt,t,aspectratio=169]{beamer}
+\usepackage{fontspec}
+\setsansfont{Latin Modern Sans}
+\usefonttheme{professionalfonts}
+\def\hustHeaderHeight{1cm}
+\usepackage[red,169]{beamerthemeHUST}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{262A30}
+\definecolor{muted}{HTML}{525960}
+\definecolor{linegray}{HTML}{B9BDC0}
+\setbeamerfont{frametitle}{size=\large,series=\mdseries}
+\hypersetup{pdftitle={Sổ nợ chợ đầu mối — Kịch bản và luồng người dùng},pdfauthor={Nhóm SenaHiHi},pdfdisplaydoctitle=true}
+\useThinBar
+\useStyleLogoOnly
+\showPageNumber
+\tikzset{
+ stage/.style={draw=linegray,rounded corners=2pt,fill=white,align=center,minimum height=1.05cm,inner xsep=2pt,inner ysep=3pt,font=\normalsize,text=ink},
+ outcome/.style={stage,draw=hustprimary!65,fill=hustprimary!5,text=hustprimary,font=\normalsize\bfseries},
+ patharrow/.style={-{Stealth[length=4pt]},draw=hustprimary,line width=.8pt},
+ alternate/.style={-{Stealth[length=3.4pt]},dashed,draw=muted,line width=.55pt}
+}
+\newenvironment{canvas}{\begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=1cm,y=-1cm]}{\end{scope}\end{tikzpicture}}
+\newcommand{\copyat}[5]{\node[anchor=north west,align=left,text width=#3cm,inner sep=0pt,text=ink,] at (#1,#2) {{#4 #5}};}
+\newcommand{\scene}[1]{\copyat{.72}{1.52}{14.5}{\large}{#1}}
+\newcommand{\flowid}[2]{\copyat{.72}{#1}{13.5}{\small\bfseries\color{hustprimary}}{#2}}
+\newcommand{\stage}[6][stage]{\node[#1,minimum width=#5cm,text width=\dimexpr#5cm-6pt\relax] (#2) at (#3,#4) {#6};}
+\newcommand{\go}[2]{\draw[patharrow] (#1.east) -- (#2.west);}
+\newcommand{\fork}[4]{\draw[alternate] (#1.south) |- (#2,#3);\node[anchor=west,inner sep=2.5pt,align=left,font=\small,text=muted] at (#2,#3) {#4};}
+\newcommand{\ruleat}[1]{\draw[draw=linegray,line width=.4pt] (.72,#1) -- (15.25,#1);}
+\begin{document}
+{
+\setbeamertemplate{background}{\includegraphics[width=\paperwidth,height=\paperheight]{\hustbg{title}}}
+\begin{frame}[plain]
+\begin{canvas}
+\copyat{.82}{2.40}{11.8}{\Large\bfseries\color{hustprimary}}{NHÓM SENAHIHI}
+\copyat{.77}{3.13}{12.7}{\Huge\bfseries}{Sổ nợ chợ đầu mối}
+\copyat{.82}{4.40}{12.2}{\Large}{Kịch bản và luồng người dùng}
+\copyat{.82}{5.59}{11.2}{\normalsize}{Khi khách xếp hàng và mạng chập chờn, chủ quầy vẫn cần ghi nhanh và biết chính xác từng người còn nợ bao nhiêu.}
+\end{canvas}
+\end{frame}
+}
+\begin{frame}{Hai khách cùng tên Mai}
+\begin{canvas}
+\scene{Ở quầy rau của Cô Sáu, một người đến lấy hàng hộ Mai. Trong sổ có hai khách cùng tên, còn phía sau đã có người chờ.}
+\flowid{3.07}{SC01 / UF01}
+\stage{search}{2.37}{4.45}{3.25}{Tìm “Mai”\\trong sổ quầy}
+\stage{check}{7.24}{4.45}{4.80}{Đọc ghi chú phân biệt,\\hỏi lại người lấy hàng}
+\stage[outcome]{open}{12.94}{4.45}{4.32}{Mở đúng tài khoản\\và giữ tên trên màn hình}
+\go{search}{check}\go{check}{open}
+\fork{check}{7.78}{5.91}{Chưa rõ là Mai nào?\\Dừng trước khi ghi nợ.}
+\end{canvas}
+\end{frame}
+\begin{frame}{Một lần mua chịu, một lần trả tiền}
+\begin{canvas}
+\scene{Ở quầy Chị Thảo, Bà Tư đang nợ 200.000 đ. Bà mua chịu thêm 100.000 đ, rồi quay lại trả Hiếu 50.000 đ.}
+\flowid{2.88}{SC02 / UF02 · Chị Thảo ghi khoản mua chịu}
+\stage{a}{2.52}{3.91}{3.55}{Chọn Bà Tư\\Chọn \textbf{Ghi nợ}}
+\stage{b}{7.40}{3.91}{4.70}{Kiểm tra tên, loại giao dịch\\và 100.000 đ rồi lưu}
+\stage[outcome]{c}{12.95}{3.91}{4.34}{Dư nợ tăng lên\\300.000 đ}
+\go{a}{b}\go{b}{c}
+\flowid{4.92}{SC03 / UF03 · Hiếu ghi số tiền thực nhận}
+\stage{d}{2.52}{5.91}{3.55}{Chọn lại đúng Bà Tư\\Chọn \textbf{Ghi trả}}
+\stage{e}{7.40}{5.91}{4.70}{Đối chiếu 50.000 đ đã nhận\\với dư nợ rồi lưu}
+\stage[outcome]{f}{12.95}{5.91}{4.34}{Dư nợ còn\\250.000 đ}
+\go{d}{e}\go{e}{f}
+\fork{e}{7.91}{7.08}{Tiền trả vượt dư nợ? Hỏi lại trước khi lưu.}
+\end{canvas}
+\end{frame}
+\begin{frame}{Xem riêng tài khoản và sửa khoản ghi nhầm}
+\begin{canvas}
+\flowid{1.49}{SC04 / UF04 · Bà Tư muốn biết khoản trả vừa rồi đã được tính chưa}
+\stage{a}{2.70}{2.78}{3.85}{Hiếu chỉ mở tài khoản\\của Bà Tư cho bà xem}
+\stage{b}{7.64}{2.78}{4.48}{Nợ cũ 200.000 đ\\Mua thêm 100.000 đ\\Đã trả 50.000 đ}
+\stage[outcome]{c}{13.10}{2.78}{4.15}{Còn nợ 250.000 đ\\Hiếu đóng màn hình\\để ẩn số tiền}
+\go{a}{b}\go{b}{c}
+\ruleat{3.87}
+\flowid{4.12}{SC05 / UF05 · Ở tài khoản khác, Hiếu phát hiện một khoản ghi nhầm thành 150.000 đ}
+\stage{d}{2.85}{5.33}{4.15}{Hiếu đề nghị sửa\\còn 100.000 đ vì đã\\nhập thừa 50.000 đ}
+\stage{e}{7.64}{5.33}{3.72}{Chị Thảo đối chiếu\\và duyệt sửa}
+\stage[outcome]{f}{13.03}{5.33}{4.32}{Dư nợ của khách đó\\giảm 50.000 đ}
+\go{d}{e}\go{e}{f}
+\fork{e}{8.15}{6.51}{Nếu chủ quầy từ chối, số dư giữ nguyên.}
+\copyat{.76}{7.19}{13.5}{\small}{Lịch sử giữ số tiền gốc, số đã sửa, lý do, người duyệt và thời điểm.}
+\end{canvas}
+\end{frame}
+\begin{frame}{Bàn giao điện thoại khi đổi ca}
+\begin{canvas}
+\scene{Chị Thảo ghi xong giao dịch rồi giao máy cho Hiếu. Dù sóng yếu, Hiếu vẫn có thể vào ca bằng quyền đã được cấp tại quầy.}
+\flowid{3.07}{SC06 / UF06}
+\stage{a}{2.40}{4.46}{3.25}{Hiếu chọn tên mình\\trên điện thoại}
+\stage{b}{7.07}{4.46}{4.4}{Nhập mã PIN riêng\\để xác thực}
+\stage[outcome]{c}{12.76}{4.46}{4.85}{Màn hình hiện tên Hiếu\\và quyền phụ quầy}
+\go{a}{b}\go{b}{c}
+\fork{b}{7.61}{5.78}{Sai PIN? Hiếu chưa được vào ca.}
+\copyat{.76}{6.77}{13.15}{\normalsize}{Giao dịch mới mang tên Hiếu. Những giao dịch Chị Thảo đã ghi vẫn mang tên chị.}
+\end{canvas}
+\end{frame}
+\begin{frame}{Hai điện thoại cùng ghi một lần mua}
+\begin{canvas}
+\scene{Ở quầy hải sản, khách nợ 200.000 đ, mua chịu thêm 100.000 đ rồi trả 50.000 đ. Mất mạng, Chú Bảy và người phụ quầy cùng ghi lần mua ấy trên hai máy.}
+\flowid{3.02}{SC07 / UF07}
+\stage{a}{2.50}{4.38}{3.52}{\textbf{Đã lưu trên máy}\\Dư nợ 250.000 đ,\\đang chờ đồng bộ}
+\stage{b}{7.43}{4.38}{4.92}{Có mạng lại, máy báo trùng.\\Chú Bảy xác minh, giữ một\\khoản mua và ghi lý do.}
+\stage[outcome]{c}{13.04}{4.38}{4.20}{\textbf{Đã đồng bộ}\\Một lần mua, một lần trả\\Dư nợ 250.000 đ}
+\go{a}{b}\go{b}{c}
+\fork{b}{7.97}{5.86}{Chưa xác minh được? Giữ trạng thái “Cần xem lại”.}
+\copyat{.76}{6.76}{13.35}{\normalsize}{Chú Bảy hỏi lại người phụ quầy trước khi đánh dấu trùng. Hai lần mua thật có thể có cùng số tiền.}
+\end{canvas}
+\end{frame}
+\begin{frame}{Chị Thảo xác nhận trước khi gửi lời nhắc}
+\begin{canvas}
+\scene{Gần ngày hẹn, Bà Tư đã đồng ý nhận tin nhắn riêng. Chị Thảo kiểm tra khoản Hiếu vừa thu để nhắc bà đúng số tiền còn thiếu.}
+\flowid{3.05}{SC08 / UF08}
+\stage{a}{2.49}{4.46}{3.50}{Đối chiếu khoản trả\\50.000 đ và dư nợ\\250.000 đ}
+\stage{b}{7.35}{4.46}{4.65}{Xem trước tin nhắn riêng\\Kiểm tra người nhận,\\số tiền và ngày hẹn}
+\stage[outcome]{c}{12.97}{4.46}{4.37}{Chị Thảo xác nhận gửi\\Dịch vụ báo “Đã gửi”}
+\go{a}{b}\go{b}{c}
+\fork{b}{7.89}{5.99}{Mất mạng? Lưu bản nháp. Khi mở lại,\\Chị Thảo kiểm tra số dư rồi mới gửi.}
+\end{canvas}
+\end{frame}
+\begin{frame}{Cuối ngày, ba con số trả lời ba câu hỏi}
+\begin{canvas}
+\scene{Một ngày khác, quầy Chị Thảo có dư nợ đầu ngày 100.000 đ. Hai đơn đều trị giá 200.000 đ, mỗi khách trả ngay 50.000 đ. Quầy còn thu nợ 80.000 đ.}
+\flowid{3.07}{SC09 / UF09 · Chị Thảo chọn ngày, kiểm tra đồng bộ rồi mở các giao dịch để đối chiếu}
+\foreach \x/\n/\t in {.76/400.000/Doanh số ghi nhận,5.67/180.000/Tiền nhận trong ngày,10.62/320.000/Dư nợ cuối ngày}{
+\copyat{\x}{4.01}{4.5}{\normalsize\bfseries}{\t}
+\copyat{\x}{4.61}{4.55}{\LARGE\bfseries\color{hustprimary}}{\n\ đ}}
+\copyat{.76}{5.74}{4.45}{\normalsize}{Hai đơn hàng\\200.000 đ × 2}
+\copyat{5.67}{5.74}{4.45}{\normalsize}{100.000 đ trả ngay\\+ 80.000 đ thu nợ}
+\copyat{10.62}{5.74}{4.52}{\normalsize}{100.000 đ đầu ngày\\+ 300.000 đ nợ mới\\− 80.000 đ đã thu}
+\copyat{.76}{7.36}{12.80}{\small\color{muted}}{Nếu còn giao dịch chờ đồng bộ, các số liệu hiển thị là tạm tính.}
+\end{canvas}
+\end{frame}
+\begin{frame}{Đổi điện thoại, đối chiếu lại sổ đã phục hồi}
+\begin{canvas}
+\scene{Chú Bảy mất điện thoại quầy hải sản. Trên máy mới, chú đăng nhập bằng tài khoản chủ quầy và chọn bản sao lưu lúc 18:00 ngày bán hàng trước.}
+\flowid{3.05}{SC10 / UF10}
+\stage{a}{2.47}{4.41}{3.47}{Kiểm tra ngày giờ,\\nội dung bản sao lưu\\rồi xác nhận phục hồi}
+\stage{b}{7.41}{4.41}{4.78}{So danh sách khách,\\lịch sử và số dư trên máy mới\\với bản sao đã chọn}
+\stage[outcome]{c}{12.96}{4.41}{4.40}{Dữ liệu khớp\\Xác nhận đã phục hồi}
+\go{a}{b}\go{b}{c}
+\fork{b}{7.96}{5.91}{Dữ liệu lệch? Thử lại hoặc dừng.\\Việc phục hồi vẫn chưa được xác nhận.}
+\copyat{.76}{7.03}{12.55}{\small}{Giao dịch sau 18:00 chỉ lưu trên máy đã mất có thể thiếu trong bản phục hồi.}
+\end{canvas}
+\end{frame}
+\begin{frame}{Bốn mục tiêu thiết kế của sổ nợ}
+\begin{canvas}
+\copyat{.83}{1.95}{6.7}{\Large\bfseries\color{hustprimary}}{Ghi nhanh}
+\copyat{.83}{2.73}{6.1}{\normalsize}{Lúc đông khách, chủ quầy chỉ cần nhập số tiền khách mua chịu.}
+\copyat{8.18}{1.95}{6.7}{\Large\bfseries\color{hustprimary}}{Ghi đúng tài khoản}
+\copyat{8.18}{2.73}{6.55}{\normalsize}{Tên khách, loại giao dịch và số tiền cùng xuất hiện trước khi lưu.}
+\ruleat{4.19}
+\copyat{.83}{4.74}{6.7}{\Large\bfseries\color{hustprimary}}{Bảo vệ riêng tư}
+\copyat{.83}{5.52}{6.10}{\normalsize}{Khách chỉ xem phần sổ của mình. Chủ quầy duyệt lời nhắc trước khi gửi.}
+\copyat{8.18}{4.74}{6.7}{\Large\bfseries\color{hustprimary}}{Giữ được dữ liệu}
+\copyat{8.18}{5.52}{6.5}{\normalsize}{Máy giữ giao dịch khi mất mạng. Khi đổi máy, chủ quầy đối chiếu sổ với bản sao lưu.}
+\end{canvas}
+\end{frame}
+\end{document}

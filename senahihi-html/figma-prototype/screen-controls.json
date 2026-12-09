@@ -1,0 +1,1514 @@
+[
+  {
+    "code": "w01",
+    "title": "Khách hàng",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w21",
+        "label": "Thêm khách mới",
+        "x": 330,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "filter:all",
+        "label": "Tất cả 4",
+        "x": 20,
+        "y": 255.59,
+        "width": 90.11,
+        "height": 44
+      },
+      {
+        "action": "filter:recent",
+        "label": "Gần đây",
+        "x": 118.11,
+        "y": 255.59,
+        "width": 88.13,
+        "height": 44
+      },
+      {
+        "action": "filter:due",
+        "label": "Đến hẹn",
+        "x": 214.23,
+        "y": 255.59,
+        "width": 85.92,
+        "height": 44
+      },
+      {
+        "action": "customer:tu",
+        "label": "TưBà TưGiỏ đỏ · Tài khoản gia đình",
+        "x": 20,
+        "y": 347.59,
+        "width": 350,
+        "height": 76
+      },
+      {
+        "action": "customer:tu12",
+        "label": "TưBà TưSạp 12 · Khách khác",
+        "x": 20,
+        "y": 423.59,
+        "width": 350,
+        "height": 76
+      },
+      {
+        "action": "customer:hai",
+        "label": "HaiChị HaiÁo xanh · Lấy hàng buổi sáng",
+        "x": 20,
+        "y": 499.59,
+        "width": 350,
+        "height": 76
+      },
+      {
+        "action": "customer:mai",
+        "label": "MaiCô MaiGiỏ tre · Quán bún đầu chợ",
+        "x": 20,
+        "y": 575.59,
+        "width": 350,
+        "height": 76
+      },
+      {
+        "action": "go:w21",
+        "label": "Thêm khách mới",
+        "x": 20,
+        "y": 696,
+        "width": 350,
+        "height": 52
+      },
+      {
+        "action": "go:w01",
+        "label": "Khách hàng",
+        "x": 12,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      },
+      {
+        "action": "go:w16",
+        "label": "Hôm nay",
+        "x": 134,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      },
+      {
+        "action": "go:w19",
+        "label": "Thêm",
+        "x": 256,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      }
+    ]
+  },
+  {
+    "code": "w02",
+    "title": "Sổ khách",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w01",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "reveal",
+        "label": "Hiện số tiền",
+        "x": 318,
+        "y": 311.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "new-debt",
+        "label": "Ghi nợ",
+        "x": 20,
+        "y": 455.78,
+        "width": 169,
+        "height": 62
+      },
+      {
+        "action": "new-payment",
+        "label": "Nhận tiền",
+        "x": 201,
+        "y": 455.78,
+        "width": 169,
+        "height": 62
+      },
+      {
+        "action": "go:w08",
+        "label": "Đối chiếu",
+        "x": 20,
+        "y": 517.78,
+        "width": 350,
+        "height": 64
+      },
+      {
+        "action": "go:w01",
+        "label": "Khách hàng",
+        "x": 12,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      },
+      {
+        "action": "go:w16",
+        "label": "Hôm nay",
+        "x": 134,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      },
+      {
+        "action": "go:w19",
+        "label": "Thêm",
+        "x": 256,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      }
+    ]
+  },
+  {
+    "code": "w03",
+    "title": "Ghi nợ",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w02",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "amount:50.000",
+        "label": "50.000",
+        "x": 63.86,
+        "y": 358.19,
+        "width": 77.11,
+        "height": 40
+      },
+      {
+        "action": "amount:100.000",
+        "label": "100.000",
+        "x": 148.97,
+        "y": 358.19,
+        "width": 82.72,
+        "height": 40
+      },
+      {
+        "action": "amount:200.000",
+        "label": "200.000",
+        "x": 239.69,
+        "y": 358.19,
+        "width": 86.45,
+        "height": 40
+      },
+      {
+        "action": "go:w04",
+        "label": "Chi tiết hàng bán",
+        "x": 20,
+        "y": 485.69,
+        "width": 350,
+        "height": 44
+      },
+      {
+        "action": "key:1",
+        "label": "1",
+        "x": 20,
+        "y": 533.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:2",
+        "label": "2",
+        "x": 138,
+        "y": 533.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:3",
+        "label": "3",
+        "x": 256,
+        "y": 533.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:4",
+        "label": "4",
+        "x": 20,
+        "y": 585.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:5",
+        "label": "5",
+        "x": 138,
+        "y": 585.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:6",
+        "label": "6",
+        "x": 256,
+        "y": 585.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:7",
+        "label": "7",
+        "x": 20,
+        "y": 637.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:8",
+        "label": "8",
+        "x": 138,
+        "y": 637.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:9",
+        "label": "9",
+        "x": 256,
+        "y": 637.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:000",
+        "label": "000",
+        "x": 20,
+        "y": 689.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:0",
+        "label": "0",
+        "x": 138,
+        "y": 689.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:delete",
+        "label": "Xóa chữ số cuối",
+        "x": 256,
+        "y": 689.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "save-debt",
+        "label": "Lưu khoản nợ",
+        "x": 20,
+        "y": 772,
+        "width": 350,
+        "height": 52
+      }
+    ]
+  },
+  {
+    "code": "w04",
+    "title": "Chi tiết hàng bán",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w03",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "use-details",
+        "label": "Xong",
+        "x": 20,
+        "y": 772,
+        "width": 350,
+        "height": 52
+      }
+    ]
+  },
+  {
+    "code": "w05",
+    "title": "Đã lưu",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "finish",
+        "label": "Xong",
+        "x": 20,
+        "y": 716,
+        "width": 350,
+        "height": 52
+      },
+      {
+        "action": "go:w02",
+        "label": "Xem sổ khách",
+        "x": 20,
+        "y": 776,
+        "width": 350,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "code": "w06",
+    "title": "Chưa lưu được",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "retry-save",
+        "label": "Thử lại",
+        "x": 20,
+        "y": 656,
+        "width": 350,
+        "height": 52
+      },
+      {
+        "action": "keep-draft",
+        "label": "Giữ bản nháp",
+        "x": 20,
+        "y": 716,
+        "width": 350,
+        "height": 52
+      },
+      {
+        "action": "discard-draft",
+        "label": "Bỏ bản nháp",
+        "x": 20,
+        "y": 776,
+        "width": 350,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "code": "w07",
+    "title": "Nhận tiền",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Đã đồng bộ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w02",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "amount:50.000",
+        "label": "50.000",
+        "x": 69.75,
+        "y": 358.19,
+        "width": 77.11,
+        "height": 40
+      },
+      {
+        "action": "amount:100.000",
+        "label": "100.000",
+        "x": 154.86,
+        "y": 358.19,
+        "width": 82.72,
+        "height": 40
+      },
+      {
+        "action": "amount:all",
+        "label": "Trả hết",
+        "x": 245.58,
+        "y": 358.19,
+        "width": 74.66,
+        "height": 40
+      },
+      {
+        "action": "key:1",
+        "label": "1",
+        "x": 20,
+        "y": 489.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:2",
+        "label": "2",
+        "x": 138,
+        "y": 489.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:3",
+        "label": "3",
+        "x": 256,
+        "y": 489.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:4",
+        "label": "4",
+        "x": 20,
+        "y": 541.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:5",
+        "label": "5",
+        "x": 138,
+        "y": 541.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:6",
+        "label": "6",
+        "x": 256,
+        "y": 541.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:7",
+        "label": "7",
+        "x": 20,
+        "y": 593.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:8",
+        "label": "8",
+        "x": 138,
+        "y": 593.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:9",
+        "label": "9",
+        "x": 256,
+        "y": 593.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:000",
+        "label": "000",
+        "x": 20,
+        "y": 645.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:0",
+        "label": "0",
+        "x": 138,
+        "y": 645.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "key:delete",
+        "label": "Xóa chữ số cuối",
+        "x": 256,
+        "y": 645.69,
+        "width": 114,
+        "height": 48
+      },
+      {
+        "action": "save-payment",
+        "label": "Lưu khoản trả",
+        "x": 20,
+        "y": 772,
+        "width": 350,
+        "height": 52
+      }
+    ]
+  },
+  {
+    "code": "w08",
+    "title": "Đối chiếu",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Đã đồng bộ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w02",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "dispute",
+        "label": "Kiểm tra khoản ghi",
+        "x": 20,
+        "y": 667.28,
+        "width": 350,
+        "height": 48
+      },
+      {
+        "action": "close-private",
+        "label": "Đóng",
+        "x": 20,
+        "y": 772,
+        "width": 350,
+        "height": 52
+      }
+    ]
+  },
+  {
+    "code": "w09",
+    "title": "Sửa khoản ghi",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w02",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "propose-correction",
+        "label": "Gửi chủ sạp duyệt",
+        "x": 20,
+        "y": 772,
+        "width": 350,
+        "height": 52
+      }
+    ]
+  },
+  {
+    "code": "w10",
+    "title": "Duyệt chỉnh sửa",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Đã đồng bộ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w19",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "approve-correction",
+        "label": "Duyệt",
+        "x": 20,
+        "y": 656,
+        "width": 350,
+        "height": 52
+      },
+      {
+        "action": "reject-correction",
+        "label": "Từ chối",
+        "x": 20,
+        "y": 716,
+        "width": 350,
+        "height": 52
+      },
+      {
+        "action": "defer-correction",
+        "label": "Để sau",
+        "x": 20,
+        "y": 776,
+        "width": 350,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "code": "w11",
+    "title": "Đổi người ghi",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w19",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "select-operator:hieu",
+        "label": "HHiếuPhụ bán",
+        "x": 20,
+        "y": 293.98,
+        "width": 350,
+        "height": 80
+      },
+      {
+        "action": "select-operator:thao",
+        "label": "ThChị ThảoChủ sạp",
+        "x": 20,
+        "y": 385.98,
+        "width": 350,
+        "height": 80
+      },
+      {
+        "action": "switch-operator",
+        "label": "Đổi người",
+        "x": 20,
+        "y": 772,
+        "width": 350,
+        "height": 52
+      }
+    ]
+  },
+  {
+    "code": "w12",
+    "title": "Đồng bộ",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w19",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w13",
+        "label": "Hai khoản có thể trùng",
+        "x": 20,
+        "y": 543.09,
+        "width": 350,
+        "height": 64
+      },
+      {
+        "action": "sync",
+        "label": "Đồng bộ lại",
+        "x": 20,
+        "y": 696,
+        "width": 350,
+        "height": 52
+      },
+      {
+        "action": "go:w01",
+        "label": "Khách hàng",
+        "x": 12,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      },
+      {
+        "action": "go:w16",
+        "label": "Hôm nay",
+        "x": 134,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      },
+      {
+        "action": "go:w19",
+        "label": "Thêm",
+        "x": 256,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      }
+    ]
+  },
+  {
+    "code": "w13",
+    "title": "Hai khoản nghi trùng",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w12",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "keep-both",
+        "label": "Giữ cả hai khoản",
+        "x": 20,
+        "y": 656,
+        "width": 350,
+        "height": 52
+      },
+      {
+        "action": "mark-duplicate",
+        "label": "Đánh dấu trùng",
+        "x": 20,
+        "y": 716,
+        "width": 350,
+        "height": 52
+      },
+      {
+        "action": "defer-conflict",
+        "label": "Để sau",
+        "x": 20,
+        "y": 776,
+        "width": 350,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "code": "w14",
+    "title": "Nhắc trả tiền",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Đã đồng bộ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w19",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "reminder-choice",
+        "label": "Tiếp tục",
+        "x": 20,
+        "y": 716,
+        "width": 350,
+        "height": 52
+      },
+      {
+        "action": "dismiss-reminder",
+        "label": "Bỏ nhắc lần này",
+        "x": 20,
+        "y": 776,
+        "width": 350,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "code": "w15",
+    "title": "Tin nhắn nháp",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w14",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "keep-reminder-draft",
+        "label": "Lưu nháp",
+        "x": 20,
+        "y": 712,
+        "width": 350,
+        "height": 52
+      },
+      {
+        "action": "in-person-reminder",
+        "label": "Nhắc khi gặp",
+        "x": 20,
+        "y": 772,
+        "width": 350,
+        "height": 52
+      }
+    ]
+  },
+  {
+    "code": "w16",
+    "title": "Hôm nay",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Đã đồng bộ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "summary-entries",
+        "label": "Xem giao dịch",
+        "x": 20,
+        "y": 672.09,
+        "width": 350,
+        "height": 48
+      },
+      {
+        "action": "go:w01",
+        "label": "Khách hàng",
+        "x": 12,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      },
+      {
+        "action": "go:w16",
+        "label": "Hôm nay",
+        "x": 134,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      },
+      {
+        "action": "go:w19",
+        "label": "Thêm",
+        "x": 256,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      }
+    ]
+  },
+  {
+    "code": "w17",
+    "title": "Sao lưu",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w19",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w20",
+        "label": "Nơi lưu và quyền truy cập",
+        "x": 20,
+        "y": 541.59,
+        "width": 350,
+        "height": 64
+      },
+      {
+        "action": "export-backup",
+        "label": "Tạo bản sao",
+        "x": 20,
+        "y": 712,
+        "width": 350,
+        "height": 52
+      },
+      {
+        "action": "go:w18",
+        "label": "Khôi phục",
+        "x": 20,
+        "y": 772,
+        "width": 350,
+        "height": 52
+      }
+    ]
+  },
+  {
+    "code": "w18",
+    "title": "Khôi phục sổ",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w17",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "restore-backup",
+        "label": "Khôi phục",
+        "x": 20,
+        "y": 716,
+        "width": 350,
+        "height": 52
+      },
+      {
+        "action": "go:w17",
+        "label": "Hủy",
+        "x": 20,
+        "y": 776,
+        "width": 350,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "code": "w19",
+    "title": "Thêm",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi",
+        "x": 20,
+        "y": 354.59,
+        "width": 350,
+        "height": 64
+      },
+      {
+        "action": "go:w12",
+        "label": "Đồng bộ2 chờ",
+        "x": 20,
+        "y": 418.59,
+        "width": 350,
+        "height": 64
+      },
+      {
+        "action": "go:w10",
+        "label": "Chờ duyệt1",
+        "x": 20,
+        "y": 482.59,
+        "width": 350,
+        "height": 64
+      },
+      {
+        "action": "go:w14",
+        "label": "Nhắc trả tiền",
+        "x": 20,
+        "y": 546.59,
+        "width": 350,
+        "height": 64
+      },
+      {
+        "action": "go:w17",
+        "label": "Sao lưu",
+        "x": 20,
+        "y": 610.59,
+        "width": 350,
+        "height": 64
+      },
+      {
+        "action": "go:w20",
+        "label": "Quyền riêng tư",
+        "x": 20,
+        "y": 674.59,
+        "width": 350,
+        "height": 64
+      },
+      {
+        "action": "go:w01",
+        "label": "Khách hàng",
+        "x": 12,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      },
+      {
+        "action": "go:w16",
+        "label": "Hôm nay",
+        "x": 134,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      },
+      {
+        "action": "go:w19",
+        "label": "Thêm",
+        "x": 256,
+        "y": 776,
+        "width": 122,
+        "height": 53
+      }
+    ]
+  },
+  {
+    "code": "w20",
+    "title": "Quyền riêng tư",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w19",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "privacy:list",
+        "label": "Ẩn tiền ở danh sách",
+        "x": 318,
+        "y": 255.59,
+        "width": 52,
+        "height": 44
+      },
+      {
+        "action": "privacy:exit",
+        "label": "Ẩn tiền khi rời sổ",
+        "x": 318,
+        "y": 332.59,
+        "width": 52,
+        "height": 44
+      },
+      {
+        "action": "privacy:notifications",
+        "label": "Ẩn nội dung thông báo",
+        "x": 318,
+        "y": 409.59,
+        "width": 52,
+        "height": 44
+      },
+      {
+        "action": "go:w19",
+        "label": "Xong",
+        "x": 20,
+        "y": 772,
+        "width": 350,
+        "height": 52
+      }
+    ]
+  },
+  {
+    "code": "w21",
+    "title": "Thêm khách",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Không có mạng · 2 khoản chờ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w01",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w01",
+        "label": "Xem khách đã có",
+        "x": 63,
+        "y": 571.98,
+        "width": 132.22,
+        "height": 44
+      },
+      {
+        "action": "create-customer",
+        "label": "Thêm khách",
+        "x": 20,
+        "y": 772,
+        "width": 350,
+        "height": 52
+      }
+    ]
+  },
+  {
+    "code": "w22",
+    "title": "Xem trước tin nhắn",
+    "width": 390,
+    "height": 844,
+    "controls": [
+      {
+        "action": "go:w11",
+        "label": "Đổi người ghi sổ",
+        "x": 330,
+        "y": 42.39,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "go:w12",
+        "label": "Đã đồng bộ",
+        "x": 0,
+        "y": 92.8,
+        "width": 390,
+        "height": 30.8
+      },
+      {
+        "action": "go:w14",
+        "label": "Quay lại",
+        "x": 8,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "edit-message",
+        "label": "Sửa",
+        "x": 331.31,
+        "y": 394.97,
+        "width": 38.69,
+        "height": 44
+      },
+      {
+        "action": "send-reminder",
+        "label": "Gửi tin nhắn",
+        "x": 20,
+        "y": 716,
+        "width": 350,
+        "height": 52
+      },
+      {
+        "action": "go:w14",
+        "label": "Quay lại",
+        "x": 20,
+        "y": 776,
+        "width": 350,
+        "height": 48
+      }
+    ]
+  }
+]

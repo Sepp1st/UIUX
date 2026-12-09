@@ -1,0 +1,156 @@
+[
+  {
+    "code": "w01",
+    "title": "Khách hàng",
+    "scenario": "T01 · SC01 / UF01",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w02",
+    "title": "Sổ khách",
+    "scenario": "T01 · W02 / T04",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w03",
+    "title": "Ghi nợ",
+    "scenario": "T02 · SC02 / UF02",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w04",
+    "title": "Chi tiết hàng bán",
+    "scenario": "T02 · Nhánh chi tiết tùy chọn",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w05",
+    "title": "Đã lưu",
+    "scenario": "T02 / T03 · Biên nhận cục bộ",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w06",
+    "title": "Chưa lưu được",
+    "scenario": "T02 / T03 · Lỗi lưu dữ liệu",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w07",
+    "title": "Nhận tiền",
+    "scenario": "T03 · SC03 / UF03",
+    "actor": "Hiếu",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w08",
+    "title": "Đối chiếu",
+    "scenario": "T04 · SC04 / UF04",
+    "actor": "Hiếu",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w09",
+    "title": "Sửa khoản ghi",
+    "scenario": "T05 · SC05 / UF05A",
+    "actor": "Hiếu",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w10",
+    "title": "Duyệt chỉnh sửa",
+    "scenario": "T05 · SC05 / UF05B",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w11",
+    "title": "Đổi người ghi",
+    "scenario": "T06 · SC06 / UF06",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w12",
+    "title": "Đồng bộ",
+    "scenario": "T07 · SC07 / UF07A",
+    "actor": "Chú Bảy",
+    "stall": "Sạp hải sản Bảy"
+  },
+  {
+    "code": "w13",
+    "title": "Hai khoản nghi trùng",
+    "scenario": "T07 · SC07 / UF07B",
+    "actor": "Chú Bảy",
+    "stall": "Sạp hải sản Bảy"
+  },
+  {
+    "code": "w14",
+    "title": "Nhắc trả tiền",
+    "scenario": "T08 · SC08 / UF08A",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w15",
+    "title": "Tin nhắn nháp",
+    "scenario": "T08 · Nhánh ngoại tuyến",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w16",
+    "title": "Hôm nay",
+    "scenario": "T09 · SC09 / UF09 · Ngày riêng",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w17",
+    "title": "Sao lưu",
+    "scenario": "T10 · SC10 / UF10A",
+    "actor": "Chú Bảy",
+    "stall": "Sạp hải sản Bảy"
+  },
+  {
+    "code": "w18",
+    "title": "Khôi phục sổ",
+    "scenario": "T10 · SC10 / UF10B",
+    "actor": "Chú Bảy",
+    "stall": "Sạp hải sản Bảy"
+  },
+  {
+    "code": "w19",
+    "title": "Thêm",
+    "scenario": "T06–T10 · Điều hướng và quyền",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w20",
+    "title": "Quyền riêng tư",
+    "scenario": "T04 / T08 · US-10 / FR-05",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w21",
+    "title": "Thêm khách",
+    "scenario": "T01 · Nhánh chưa có khách",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  },
+  {
+    "code": "w22",
+    "title": "Xem trước tin nhắn",
+    "scenario": "T08 · SC08 / UF08B",
+    "actor": "Chị Thảo",
+    "stall": "Sạp chị Thảo"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "file": "/home/gyga/Project/Personal/UI UX/senahihi-html/demo-video/SenaHiHi-Demo-90s-English.mp4",
+  "duration_seconds": 90,
+  "frames": 2700,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "video_codec": "H.264 High",
+  "audio": "silent AAC stereo; no narration",
+  "language": "English on-screen commentary",
+  "raw_recording": "/home/gyga/Project/Personal/UI UX/senahihi-html/demo-video/output/raw/page@8ce2ad6539973609b655455e63643f57.webm",
+  "removed_startup_seconds": 1.16,
+  "file_bytes": 4695175,
+  "browser_interaction_steps": 35,
+  "full_decode": "passed",
+  "source": "Live HTML prototype; original app files unchanged",
+  "chromePlayback": {
+    "duration": 90,
+    "width": 1920,
+    "height": 1080,
+    "readyState": 4,
+    "time": 77.572487,
+    "paused": false,
+    "error": null,
+    "passed": true
+  }
+}

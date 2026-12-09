@@ -1,0 +1,58 @@
+{
+  "file": "/home/gyga/Project/Personal/UI UX/senahihi-html/demo-video/SenaHiHi-Demo-90s-English-Centered.mp4",
+  "duration_seconds": 90,
+  "frames": 2700,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "video_codec": "H.264 High",
+  "audio_codec": "AAC stereo 48kHz",
+  "music": "Original instrumental, 96 BPM",
+  "audio_integrated_lufs": -19.8,
+  "audio_true_peak_dbfs": -2,
+  "chapter_transitions": 4,
+  "subscene_transitions": 4,
+  "camera_punch_ins": 3,
+  "language": "English on-screen commentary",
+  "source": "Real HTML prototype interactions",
+  "original_version_preserved": true,
+  "file_bytes": 6493472,
+  "removed_startup_seconds": 1.16,
+  "full_decode": "passed",
+  "audio": {
+    "file": "/home/gyga/Project/Personal/UI UX/senahihi-html/demo-video/output-centered/SenaHiHi-original-music-and-fx.wav",
+    "duration_seconds": 90,
+    "sample_rate": 48000,
+    "channels": 2,
+    "bpm": 96,
+    "credit": "Original instrumental composition and synthesized sounds created for this SenaHiHi demo. No third-party music samples.",
+    "instruments": [
+      "FM electric keys",
+      "soft chord pad",
+      "synth bass",
+      "light kick/clap/hi-hat"
+    ],
+    "click_effects": 22,
+    "transition_effects": 8,
+    "source_peak": 0.7800000309944153,
+    "source_rms": 0.10073220729827881
+  },
+  "layout": "centered phone with captions below",
+  "layout_checks": {
+    "passed": 35,
+    "phone_center_x": 960,
+    "minimum_caption_gap_px": 13.57
+  },
+  "browser_playback": {
+    "status": "passed",
+    "duration": 90,
+    "width": 1920,
+    "height": 1080,
+    "source": "file:///home/gyga/Project/Personal/UI%20UX/senahihi-html/demo-video/SenaHiHi-Demo-90s-English-Centered.mp4",
+    "time": 33.73014,
+    "paused": false,
+    "muted": false,
+    "error": null,
+    "audioDecodedBytes": 72179
+  }
+}

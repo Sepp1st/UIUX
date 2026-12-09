@@ -1,0 +1,57 @@
+[
+  {
+    "screen": "w01",
+    "action": "go:w01",
+    "label": "Khách hàng",
+    "x": 12,
+    "y": 776,
+    "width": 122,
+    "height": 53,
+    "to": "w01",
+    "key": "w01:5"
+  },
+  {
+    "screen": "w11",
+    "action": "go:w11",
+    "label": "Đổi người ghi sổ",
+    "x": 330,
+    "y": 42.39,
+    "width": 40,
+    "height": 40,
+    "to": "w11",
+    "key": "w11:0"
+  },
+  {
+    "screen": "w12",
+    "action": "go:w12",
+    "label": "Không có mạng · 2 khoản chờ",
+    "x": 0,
+    "y": 92.8,
+    "width": 390,
+    "height": 30.8,
+    "to": "w12",
+    "key": "w12:1"
+  },
+  {
+    "screen": "w16",
+    "action": "go:w16",
+    "label": "Hôm nay",
+    "x": 134,
+    "y": 776,
+    "width": 122,
+    "height": 53,
+    "to": "w16",
+    "key": "w16:3"
+  },
+  {
+    "screen": "w19",
+    "action": "go:w19",
+    "label": "Thêm",
+    "x": 256,
+    "y": 776,
+    "width": 122,
+    "height": 53,
+    "to": "w19",
+    "key": "w19:10"
+  }
+]
