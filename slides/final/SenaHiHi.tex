@@ -64,105 +64,93 @@ at(current page.north west){
 \end{frame}
 }
 \useStyleHustFull\useThinBar\showPageNumber
-% 0:45--1:40
-\begin{frame}{Two customers answer to Bà Tư}
+% 0:45--1:35
+\begin{frame}{How much should a helper have to type?}
 \begin{columns}[c,onlytextwidth]
-\begin{column}{.47\textwidth}
-\screenshot{5.48cm}{customers.png}
-\end{column}
-\begin{column}{.48\textwidth}
-\heading{Which account is hers?}
-One Bà Tư carries a red basket. The other is associated with stall 12.
+\begin{column}{.50\textwidth}
+\heading{A detail from the client role-play}
+A vendor wrote down the quantity and the price agreed that day. Tomorrow's price might be different.
 \gap
-A familiar detail gives the helper something to check with the customer. Both balances stay hidden during the search.
+\heading{Our design choice}
+Enter the unpaid amount for a routine sale. Add goods, quantity and payment details when the sale needs an explanation.
+\end{column}
+\begin{column}{.45\textwidth}
+\centering\screenshot{4.9cm}{sale-details.png}\\[.15cm]
+{\small\color{muted}Optional sale details in the prototype}
 \end{column}
 \end{columns}
 \end{frame}
-% 1:40--3:10. Play Demo.mp4 with the music muted.
-\begin{frame}{A sale, a repayment and a correction}
-\begin{columns}[c,onlytextwidth]
-\begin{column}{.29\textwidth}
-\heading{Credit sale}
-Bà Tư buys another 100,000 đồng on credit.
-\end{column}
-\begin{column}{.29\textwidth}
-\heading{Repayment}
-She later pays 50,000 đồng. Can she see it in her history?
-\end{column}
-\begin{column}{.30\textwidth}
-\heading{Separate account}
-Hiếu spots an extra 50,000 đồng on Chị Hai’s entry.
-\end{column}
-\end{columns}
-\vspace{.85cm}
-\href{run:Demo.mp4}{\colorbox{navy}{\strut\enspace\textcolor{white}{\bfseries Play demo \enspace · \enspace 90 seconds}\enspace}}
-\end{frame}
-% 3:10--4:10
-\begin{frame}{What changes when the helper saves?}
+% 1:35--2:25
+\begin{frame}{What if the helper gets interrupted?}
+\lead{A draft and a posted entry have different consequences for the customer.}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.47\textwidth}
-\heading{Before saving}
-The preview shows the effect of the sale.\\[.15cm]
-\centering\screenshot{3.78cm}{preview.png}
+\begin{column}{.46\textwidth}
+\heading{The helper goes back}
+The draft keeps the amount already typed. The customer's recorded balance is unchanged.
 \end{column}
 \begin{column}{.47\textwidth}
-\heading{After saving}
-The receipt confirms a save on this phone.\\[.15cm]
-\centering\screenshot{3.78cm}{receipt.png}
+\heading{The phone fails to save}
+The draft is still there on retry. The prototype uses the same transaction ID for the second attempt.
 \end{column}
 \end{columns}
-\vspace{.20cm}
-\callout{On a weak signal, the sale is saved locally and sync stays pending.}
+\vspace{.55cm}
+\callout{Design goal: the helper can recover from an interruption without reconstructing a sale from memory.}
 \end{frame}
-% 4:10--5:10
-\begin{frame}{Who can change a past sale?}
+% 2:25--3:15
+\begin{frame}{Are these really the same sale?}
 \begin{columns}[c,onlytextwidth]
-\begin{column}{.40\textwidth}
-\centering\screenshot{6.14cm}{correction.png}
+\begin{column}{.42\textwidth}
+\centering\screenshot{5.95cm}{compare-entries.png}
 \end{column}
-\begin{column}{.55\textwidth}
-\heading{Hiếu explains the mistake}
-He entered 150,000 đồng for a 100,000 đồng sale. His request leaves the balance unchanged.
+\begin{column}{.53\textwidth}
+\heading{Two entries of 100,000 đồng}
+One device says 06:20. Another says 06:21. Two baskets sold a minute apart could cost exactly the same.
 \gap
-\heading{Chị Thảo reviews both amounts}
-Approval records a 50,000 đồng reduction. The original entry stays in the history, so the next shift can explain the change.
+The owner can compare operators, times and goods, then keep both sales, mark a duplicate or defer the decision.
 \end{column}
 \end{columns}
 \end{frame}
-% 5:10--6:10
-\begin{frame}{What did the evaluation establish?}
+% 3:15--4:10
+\begin{frame}{What did we check?}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.46\textwidth}
 \metric{18 of 18}
 \heading{Worked examples}
-The reference rules produced the expected balances and transaction states.
+Expected balances and transaction states matched the reference rules.
 \end{column}
 \begin{column}{.47\textwidth}
 \metric{29 of 29}
 \heading{Prototype checks}
-Automated checks passed, including blocking helper approval and applying an approved adjustment only once.
+Automated checks covered interrupted saves, equal-value sales and unresolved disputes.
 \end{column}
 \end{columns}
-\vspace{.45cm}
-\callout{\textbf{Still to measure with stall operators}\quad Can an entry take under five seconds? Time the full search-and-entry task and the entry with the account already open.}
+\vspace{.50cm}
+\callout{One test kept two genuine sales of the same value. Another kept one sale after a duplicate was confirmed.}
 \end{frame}
-% 6:10--6:40; allow 20 seconds of margin.
-\begin{frame}{“Did you count my payment?”}
-\begin{columns}[c,onlytextwidth]
-\begin{column}{.39\textwidth}
-\centering\screenshot{5.95cm}{history.png}
+% 4:10--5:10
+\begin{frame}{What would earn the client's confidence?}
+\lead{Give a stall operator the phone and observe a sale without coaching.}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.46\textwidth}
+\heading{Where does the clock start?}
+Time two tasks separately: a sale from customer search, and a sale with the correct account already open.
 \end{column}
-\begin{column}{.56\textwidth}
-\heading{Bà Tư’s account}
-\begin{tabular}{@{}l@{\hspace{.42cm}}r@{}}
-Opening balance & 200,000 đồng\\
-Credit sale & +100,000 đồng\\
-Payment received & $-$50,000 đồng\\\midrule
-\bfseries Still owed & \bfseries 250,000 đồng
-\end{tabular}
-\gap
-Next, can a stall operator find and explain this payment without help?
+\begin{column}{.47\textwidth}
+\heading{What counts as success?}
+The right amount reaches the right account exactly once. Record errors, requests for help and elapsed time.
 \end{column}
 \end{columns}
+\vspace{.55cm}
+\callout{The client raised a five-second target. Entry time with real operators is still unmeasured.}
+\end{frame}
+% 5:10--6:40. Final slide. Play the captioned video without live narration.
+\begin{frame}{The prototype at the market stall}
+\vspace{.60cm}
+{\Large\color{navy}\bfseries “Did you count my payment?”\par}
+\vspace{.35cm}
+Watch for the evidence the helper can show Bà Tư.
+\vspace{.60cm}
+
+\href{run:Demo.mp4}{\colorbox{navy}{\strut\enspace\textcolor{white}{\bfseries Play demo \enspace · \enspace 90 seconds}\enspace}}
 \end{frame}
 \end{document}
