@@ -5,31 +5,31 @@
     "label": "Tất cả 4",
     "x": 20,
     "y": 255.59,
-    "width": 90.11,
+    "width": 86.11,
     "height": 44
   },
   {
     "screen": "w01",
     "action": "filter:recent",
     "label": "Gần đây",
-    "x": 118.11,
+    "x": 114.11,
     "y": 255.59,
-    "width": 88.13,
+    "width": 84.13,
     "height": 44
   },
   {
     "screen": "w01",
     "action": "filter:due",
-    "label": "Đến hẹn",
-    "x": 214.23,
+    "label": "Đến hẹn trả",
+    "x": 206.23,
     "y": 255.59,
-    "width": 85.92,
+    "width": 106.02,
     "height": 44
   },
   {
     "screen": "w01",
     "action": "customer:tu12",
-    "label": "TưBà TưSạp 12 · Khách khác",
+    "label": "TưBà TưBán ở sạp 12",
     "x": 20,
     "y": 423.59,
     "width": 350,
@@ -57,9 +57,9 @@
     "screen": "w02",
     "action": "reveal",
     "label": "Hiện số tiền",
-    "x": 318,
+    "x": 283.83,
     "y": 311.59,
-    "width": 40,
+    "width": 66.17,
     "height": 40
   },
   {
@@ -335,7 +335,7 @@
   {
     "screen": "w08",
     "action": "dispute",
-    "label": "Kiểm tra khoản ghi",
+    "label": "Báo khoản ghi sai",
     "x": 20,
     "y": 667.28,
     "width": 350,
@@ -362,7 +362,7 @@
   {
     "screen": "w12",
     "action": "sync",
-    "label": "Đồng bộ lại",
+    "label": "Gửi các khoản đã lưu",
     "x": 20,
     "y": 696,
     "width": 350,
@@ -371,9 +371,9 @@
   {
     "screen": "w16",
     "action": "summary-entries",
-    "label": "Xem giao dịch",
+    "label": "Xem từng khoản hôm nay",
     "x": 20,
-    "y": 672.09,
+    "y": 651.34,
     "width": 350,
     "height": 48
   },
@@ -396,9 +396,18 @@
     "height": 52
   },
   {
+    "screen": "w19",
+    "action": "lock",
+    "label": "Khóa bằng mã PIN",
+    "x": 20,
+    "y": 671.59,
+    "width": 350,
+    "height": 52
+  },
+  {
     "screen": "w20",
     "action": "privacy:list",
-    "label": "Ẩn tiền ở danh sách",
+    "label": "Ẩn số nợ ở danh sách khách",
     "x": 318,
     "y": 255.59,
     "width": 52,
@@ -407,7 +416,7 @@
   {
     "screen": "w20",
     "action": "privacy:exit",
-    "label": "Ẩn tiền khi rời sổ",
+    "label": "Ẩn số nợ khi rời sổ khách",
     "x": 318,
     "y": 332.59,
     "width": 52,

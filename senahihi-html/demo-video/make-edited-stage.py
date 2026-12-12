@@ -54,9 +54,9 @@ extra='''
   this.hidePointer();this.focus(null);
   const major=data.chapter!==currentChapter;
   if(major){
-   const fx=document.querySelector('#chapterfx'),mode=({1:'swipe',2:'diagonal',3:'circle',0:'close'})[data.chapter];
+   const fx=document.querySelector('#chapterfx'),mode=({1:'swipe',2:'diagonal',3:'circle',4:'swipe',0:'close'})[data.chapter];
    document.querySelector('#fx-number').textContent=data.chapter?'0'+data.chapter:'S';
-   document.querySelector('#fx-label').textContent=({1:'Recognise customers',2:'Check amounts',3:'Review changes',0:'SenaHiHi'})[data.chapter];
+   document.querySelector('#fx-label').textContent=({1:'Recognise customers',2:'Check amounts',3:'Review changes',4:'Daily totals',0:'Sổ Chợ'})[data.chapter];
    fx.className='chapterfx active '+mode;await sleep(350);write(data);camera(data);await sleep(640);fx.className='chapterfx';
   }else{
    const box=document.querySelector('#copy');box.classList.add('changing');await sleep(180);write(data);camera(data);await sleep(720);
@@ -67,4 +67,4 @@ extra='''
 </script>
 '''
 (root/'stage-edited.html').write_text(source.replace('</body>',extra+'\n</body>'))
-print('Built edited stage with 4 chapter transitions, animated type and camera punch-ins.')
+print('Built edited stage with chapter transitions, animated type and camera punch-ins.')

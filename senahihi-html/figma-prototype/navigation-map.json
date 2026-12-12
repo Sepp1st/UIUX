@@ -17,7 +17,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Không có mạng",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -37,7 +37,7 @@
         },
         {
           "action": "customer:tu",
-          "label": "TưBà TưGiỏ đỏ · Tài khoản gia đình",
+          "label": "TưBà TưGiỏ đỏ · Cả nhà mua chung",
           "x": 20,
           "y": 347.59,
           "width": 350,
@@ -93,7 +93,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Không có mạng",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -113,29 +113,29 @@
         },
         {
           "action": "new-debt",
-          "label": "Ghi nợ",
+          "label": "Ghi thêm nợ",
           "x": 20,
           "y": 455.78,
           "width": 169,
-          "height": 62,
+          "height": 58,
           "to": "w03",
           "key": "w02:3"
         },
         {
           "action": "new-payment",
-          "label": "Nhận tiền",
+          "label": "Khách trả nợ",
           "x": 201,
           "y": 455.78,
           "width": 169,
-          "height": 62,
+          "height": 58,
           "to": "w07",
           "key": "w02:4"
         },
         {
           "action": "go:w08",
-          "label": "Đối chiếu",
+          "label": "Xem sổ cùng khách",
           "x": 20,
-          "y": 517.78,
+          "y": 513.78,
           "width": 350,
           "height": 64,
           "to": "w08",
@@ -175,7 +175,7 @@
     },
     {
       "code": "w03",
-      "title": "Ghi nợ",
+      "title": "Ghi thêm nợ",
       "links": [
         {
           "action": "go:w11",
@@ -189,7 +189,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Không có mạng",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -245,7 +245,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Không có mạng",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -265,7 +265,7 @@
         },
         {
           "action": "use-details",
-          "label": "Xong",
+          "label": "Dùng số tiền này",
           "x": 20,
           "y": 772,
           "width": 350,
@@ -277,7 +277,7 @@
     },
     {
       "code": "w05",
-      "title": "Đã lưu",
+      "title": "Phiếu ghi sổ",
       "links": [
         {
           "action": "go:w11",
@@ -291,7 +291,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Mất mạng · 1 khoản chưa gửi",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -301,7 +301,7 @@
         },
         {
           "action": "finish",
-          "label": "Xong",
+          "label": "Về danh sách khách",
           "x": 20,
           "y": 716,
           "width": 350,
@@ -323,7 +323,7 @@
     },
     {
       "code": "w06",
-      "title": "Chưa lưu được",
+      "title": "Lỗi khi lưu",
       "links": [
         {
           "action": "go:w11",
@@ -337,7 +337,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Không có mạng",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -347,7 +347,7 @@
         },
         {
           "action": "retry-save",
-          "label": "Thử lại",
+          "label": "Lưu lại",
           "x": 20,
           "y": 656,
           "width": 350,
@@ -357,7 +357,7 @@
         },
         {
           "action": "keep-draft",
-          "label": "Giữ bản nháp",
+          "label": "Để ghi tiếp sau",
           "x": 20,
           "y": 716,
           "width": 350,
@@ -379,7 +379,7 @@
     },
     {
       "code": "w07",
-      "title": "Nhận tiền",
+      "title": "Khách trả nợ",
       "links": [
         {
           "action": "go:w11",
@@ -393,7 +393,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Đã đồng bộ",
+          "label": "Sổ đã cập nhật",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -413,7 +413,7 @@
         },
         {
           "action": "save-payment",
-          "label": "Lưu khoản trả",
+          "label": "Ghi tiền khách trả",
           "x": 20,
           "y": 772,
           "width": 350,
@@ -425,7 +425,7 @@
     },
     {
       "code": "w08",
-      "title": "Đối chiếu",
+      "title": "Xem sổ cùng khách",
       "links": [
         {
           "action": "go:w11",
@@ -439,7 +439,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Đã đồng bộ",
+          "label": "Sổ đã cập nhật",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -485,7 +485,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Sổ đã cập nhật",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -531,7 +531,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Đã đồng bộ",
+          "label": "Sổ đã cập nhật",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -551,7 +551,7 @@
         },
         {
           "action": "approve-correction",
-          "label": "Duyệt",
+          "label": "Đồng ý sửa",
           "x": 20,
           "y": 656,
           "width": 350,
@@ -587,7 +587,7 @@
       "links": [
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Không có mạng",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -607,7 +607,7 @@
         },
         {
           "action": "switch-operator",
-          "label": "Đổi người",
+          "label": "Đổi người ghi",
           "x": 20,
           "y": 772,
           "width": 350,
@@ -619,7 +619,7 @@
     },
     {
       "code": "w12",
-      "title": "Đồng bộ",
+      "title": "Cập nhật sổ",
       "links": [
         {
           "action": "go:w11",
@@ -685,7 +685,7 @@
     },
     {
       "code": "w13",
-      "title": "Hai khoản nghi trùng",
+      "title": "Có ghi trùng không?",
       "links": [
         {
           "action": "go:w11",
@@ -699,7 +699,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Mất mạng · 2 khoản chưa gửi",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -719,7 +719,7 @@
         },
         {
           "action": "keep-both",
-          "label": "Giữ cả hai khoản",
+          "label": "Mua hai lần, giữ cả hai",
           "x": 20,
           "y": 656,
           "width": 350,
@@ -729,7 +729,7 @@
         },
         {
           "action": "mark-duplicate",
-          "label": "Đánh dấu trùng",
+          "label": "Mua một lần, bỏ khoản trùng",
           "x": 20,
           "y": 716,
           "width": 350,
@@ -765,7 +765,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Đã đồng bộ",
+          "label": "Sổ đã cập nhật",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -795,7 +795,7 @@
         },
         {
           "action": "dismiss-reminder",
-          "label": "Bỏ nhắc lần này",
+          "label": "Bỏ qua lần này",
           "x": 20,
           "y": 776,
           "width": 350,
@@ -807,7 +807,7 @@
     },
     {
       "code": "w15",
-      "title": "Tin nhắn nháp",
+      "title": "Tin nhắn chưa gửi",
       "links": [
         {
           "action": "go:w11",
@@ -821,7 +821,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Không có mạng",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -841,7 +841,7 @@
         },
         {
           "action": "keep-reminder-draft",
-          "label": "Lưu nháp",
+          "label": "Lưu để gửi sau",
           "x": 20,
           "y": 712,
           "width": 350,
@@ -877,7 +877,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Đã đồng bộ",
+          "label": "Sổ đã cập nhật",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -909,7 +909,7 @@
     },
     {
       "code": "w17",
-      "title": "Sao lưu",
+      "title": "Sao lưu sổ",
       "links": [
         {
           "action": "go:w11",
@@ -923,7 +923,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Không có mạng",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -943,7 +943,7 @@
         },
         {
           "action": "go:w20",
-          "label": "Nơi lưu và quyền truy cập",
+          "label": "Cài đặt riêng tư",
           "x": 20,
           "y": 541.59,
           "width": 350,
@@ -953,7 +953,7 @@
         },
         {
           "action": "go:w18",
-          "label": "Khôi phục",
+          "label": "Lấy lại sổ từ bản sao",
           "x": 20,
           "y": 772,
           "width": 350,
@@ -979,7 +979,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Không có mạng",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -1025,7 +1025,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Mất mạng · 2 khoản chưa gửi",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -1037,49 +1037,49 @@
           "action": "go:w11",
           "label": "Đổi người ghi",
           "x": 20,
-          "y": 354.59,
+          "y": 314.59,
           "width": 350,
-          "height": 64,
+          "height": 52,
           "to": "w11",
           "key": "w19:2"
         },
         {
           "action": "go:w12",
-          "label": "Đồng bộ2 chờ",
+          "label": "Cập nhật sổ2 chưa gửi",
           "x": 20,
-          "y": 418.59,
+          "y": 366.59,
           "width": 350,
-          "height": 64,
+          "height": 52,
           "to": "w12",
           "key": "w19:3"
         },
         {
           "action": "go:w10",
-          "label": "Chờ duyệt1",
+          "label": "Đề nghị sửa sổ1",
           "x": 20,
-          "y": 482.59,
+          "y": 418.59,
           "width": 350,
-          "height": 64,
+          "height": 52,
           "to": "w10",
           "key": "w19:4"
         },
         {
           "action": "go:w14",
-          "label": "Nhắc trả tiền",
+          "label": "Nhắc khách trả nợ",
           "x": 20,
-          "y": 546.59,
+          "y": 470.59,
           "width": 350,
-          "height": 64,
+          "height": 52,
           "to": "w14",
           "key": "w19:5"
         },
         {
           "action": "go:w17",
-          "label": "Sao lưu",
+          "label": "Sao lưu và lấy lại sổ",
           "x": 20,
-          "y": 610.59,
+          "y": 522.59,
           "width": 350,
-          "height": 64,
+          "height": 52,
           "to": "w17",
           "key": "w19:6"
         },
@@ -1087,9 +1087,9 @@
           "action": "go:w20",
           "label": "Quyền riêng tư",
           "x": 20,
-          "y": 674.59,
+          "y": 574.59,
           "width": 350,
-          "height": 64,
+          "height": 52,
           "to": "w20",
           "key": "w19:7"
         },
@@ -1131,7 +1131,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Không có mạng",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -1177,7 +1177,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng · 2 khoản chờ",
+          "label": "Không có mạng",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -1197,10 +1197,10 @@
         },
         {
           "action": "go:w01",
-          "label": "Xem khách đã có",
+          "label": "Kiểm tra trước khi thêm",
           "x": 63,
           "y": 571.98,
-          "width": 132.22,
+          "width": 174.61,
           "height": 44,
           "to": "w01",
           "key": "w21:3"
@@ -1233,7 +1233,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Đã đồng bộ",
+          "label": "Sổ đã cập nhật",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -1253,10 +1253,10 @@
         },
         {
           "action": "edit-message",
-          "label": "Sửa",
-          "x": 331.31,
+          "label": "Sửa tin",
+          "x": 309.77,
           "y": 394.97,
-          "width": 38.69,
+          "width": 60.23,
           "height": 44,
           "to": "w15",
           "key": "w22:3"

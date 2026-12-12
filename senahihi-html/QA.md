@@ -1,3 +1,13 @@
+# Kiểm tra Sổ Chợ v3 · 12/12/2026
+
+- Chrome hiển thị đủ 22 khung 390 × 844. Không khung nào phải cuộn để xem hết dữ liệu mẫu tĩnh.
+- `check-ledger.cjs` kiểm tra bán chịu, trả ngay một phần, thu nợ, tính tổng sau khi tải lại, trường hợp thiếu chi tiết, khách cùng tên, ghi trùng, nhắc nợ và khôi phục bản sao.
+- `figma-prototype/test-native.cjs` chạy mã Scripter với API mô phỏng, kiểm tra nội dung phiếu “Đã lưu”, ba tổng ở W16, 114 liên kết và chạy lại. Chưa kiểm thử trong Figma thực tế.
+- Video được quay lại từ HTML. 39 mốc kiểm tra vị trí màn hình, nội dung và thao tác. Đã giải mã toàn bộ 2.700 khung hình và thử phát, tua, kiểm tra âm thanh trong Chrome.
+- Đây là kiểm tra kỹ thuật. Chưa có kết quả kiểm thử mức độ dễ hiểu với tiểu thương.
+
+## Kết quả các phiên bản trước
+
 # Kiểm tra bản cập nhật câu chữ
 
 Đã biên tập bằng `humanizer-vi` theo yêu cầu bỏ các dòng giải thích thừa. Thay đổi nằm ở nội dung màn hình, nhãn nút, thông báo và các khối chú thích; không đổi số liệu hay luồng nghiệp vụ.

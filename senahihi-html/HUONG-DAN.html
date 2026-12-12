@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Hướng dẫn nhập Figma · SenaHiHi</title><meta name="description" content="Sổ nợ tiếng Việt cho chủ sạp và người phụ bán: ghi nợ, nhận tiền, đối chiếu riêng tư và kiểm tra đồng bộ."><meta name="theme-color" content="#f7f9f8"><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta property="og:title" content="SenaHiHi · Sổ nợ tiểu thương"><meta property="og:description" content="Bộ giao diện mobile từ 10 luồng nghiệp vụ SenaHiHi."><meta property="og:type" content="website"><meta property="og:image" content="share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2213%22%20fill%3D%22%2306525c%22/%3E%3Cpath%20d%3D%22M12%2013h7a8%208%200%200%201%205%202%208%208%200%200%201%205-2h7v22h-7a8%208%200%200%200-5%202%208%208%200%200%200-5-2h-7zM24%2016v20%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"><style>/* vietnamese */
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Hướng dẫn nhập Figma · Sổ Chợ</title><meta name="description" content="Sổ nợ tiếng Việt cho chủ sạp và người phụ bán: ghi nợ, nhận tiền, đối chiếu riêng tư và kiểm tra đồng bộ."><meta name="theme-color" content="#f7f9f8"><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta property="og:title" content="Sổ Chợ · Nhóm SenaHiHi"><meta property="og:description" content="Bộ giao diện mobile từ 10 luồng nghiệp vụ SenaHiHi."><meta property="og:type" content="website"><meta property="og:image" content="share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2213%22%20fill%3D%22%2306525c%22/%3E%3Cpath%20d%3D%22M12%2013h7a8%208%200%200%201%205%202%208%208%200%200%201%205-2h7v22h-7a8%208%200%200%200-5%202%208%208%200%200%200-5-2h-7zM24%2016v20%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"><style>/* vietnamese */
 @font-face {
   font-family: 'Be Vietnam Pro';
   font-style: normal;
@@ -148,6 +148,55 @@ button,input,textarea,select{font:inherit} button,a,input,textarea,select{-webki
 @media print{.board-header,.board-footer,.board-tabs,.group-heading,.artboard-label{display:none}.board-main{max-width:none;padding:0}.screen-grid{display:block}.artboard{page-break-after:always;break-after:page}.artboard .phone{box-shadow:none;border-radius:0}.board{background:white}}
 
 .phone[data-screen=w05] .receipt{margin-top:12px}.phone[data-screen=w05] .data-row.total{margin-top:8px;padding-top:10px}
+
+/* Sổ Chợ — show what changes the debt and what actually came in. */
+.day-label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px}
+.day-label svg{width:18px;height:18px}
+.phone .summary-primary{margin:10px 0 0;padding:16px 18px;border-radius:16px}
+.phone .summary-primary :is(h2,h4){font-size:16px;letter-spacing:-.2px;color:white}
+.phone .summary-primary .value{font-size:35px;line-height:1.25;margin:5px 0 12px}
+.day-lines{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 8px;font-size:15px;line-height:1.5;align-items:baseline}
+.day-lines dt{color:var(--muted)}.day-lines dd{margin:0;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.summary-primary .day-lines{border-top:1px solid #52868d;padding-top:10px}
+.summary-primary dt{color:#e0f2f2}
+.day-block{padding:15px 0 13px;border-bottom:1px solid var(--line)}
+.day-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;margin-bottom:7px}
+.phone .day-head :is(h2,h4){font-size:16px;line-height:1.45;letter-spacing:-.35px}
+.day-head strong{font-size:20px;line-height:1.4;letter-spacing:-.6px;color:var(--green);font-weight:600}
+.day-head .incomplete{font-size:15px;color:var(--amber);letter-spacing:0}
+.phone p.day-warning{color:var(--amber);font-size:14px;margin-top:8px}
+.day-entries{max-height:50vh;overflow:auto}.day-entry{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.phone .balance-card .icon-button{display:flex;width:auto;gap:6px;font-size:14px;padding:0 8px;margin:-8px -6px}
+.balance-card .card-top{font-size:16px;color:white}
+.phone .entry-screen .small,.entry-screen .balance-preview .small{font-size:14px}
+.phone .action-tile{padding:16px 8px;gap:6px}.phone .action-tile svg{width:20px}
+.phone .customer-note,.phone .customer-name,.customer-identity>div,.phone .message-card,.phone .reason,.phone .backup-card{overflow-wrap:anywhere;min-width:0}
+.phone .balance-preview strong,.phone .balance-card .balance-value,.private-balance .value,.day-head strong,.summary-primary .value,.day-lines dd{font-variant-numeric:tabular-nums}
+.phone .balance-preview>div{min-width:0;overflow-wrap:anywhere}
+.phone .summary-primary .value,.phone .balance-card .balance-value,.phone .private-balance .value{overflow-wrap:anywhere;white-space:normal}
+.phone .conflict-comparison .small.strong:first-child{min-height:44px}
+.phone .filter{padding-inline:12px}.phone .customer-row{min-height:76px;padding:12px 0}
+.phone .dialog{max-height:94%;overflow:auto}
+.phone .message-card textarea{min-height:140px}
+@media(max-width:370px){.phone .balance-preview{gap:6px;padding-inline:8px}.phone .action-tile{font-size:14px}.phone .day-head strong{font-size:18px}.phone .filters{gap:5px}.phone .filter{padding-inline:8px}.phone .day-lines{font-size:14px}.phone .conflict-comparison .amount{font-size:19px}.phone .conflict-comparison .small.strong:first-child{min-height:62px}}
+.phone .balance-card .icon-button{margin-right:0;padding-right:0}
+.phone[data-screen=w09] .field{margin-bottom:12px}
+.phone[data-screen=w09] .top24{margin-top:12px}
+.phone[data-screen=w09] .field textarea{min-height:76px;height:76px}
+.phone[data-screen=w09] .audit-box{padding:11px 14px}
+.phone[data-screen=w09] .top16{margin-top:10px}
+.phone[data-screen=w15] .receipt-icon{width:56px;height:56px;margin-bottom:12px}
+.phone[data-screen=w18] .backup-card{padding:12px 14px;margin:0 0 12px}
+.phone[data-screen=w18] .check-list{gap:8px;margin-top:8px}
+.phone[data-screen=w18] .top24{margin-top:12px}
+.phone[data-screen=w19] .menu-row{min-height:52px;padding:9px 0}
+.phone[data-screen=w19] .profile-panel{margin:0 0 10px;padding:12px}
+.phone[data-screen=w19] .rule{margin:9px 0}
+.phone[data-screen=w19] .setting-row{padding:10px 0}
+.phone[data-screen=w16] .day-head strong.incomplete{font-size:14px}
+.phone[data-screen=w16] .day-block:has(.incomplete){padding:8px 0}
+
+.phone .toast{pointer-events:none}
 
 /*
   taste-skill motion.css - the micro-interactions a company site has (figma.com, x.ai): one small

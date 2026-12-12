@@ -7,7 +7,7 @@ function senaHiHiErrorText(error){
   return 'API trả lỗi không có thông báo';
 }
 async function rebuildSenaHiHi(figma,config,scenes,runOptions={}){
-  const marker='senahihi-rendered-native-v2',page=figma.currentPage;
+  const marker='socho-rendered-native-v3',page=figma.currentPage;
   const linkVersion='no-self-v1';
   const oldSelection=[...page.selection],oldFlows=[...page.flowStartingPoints];
   const timeoutMs=runOptions.timeoutMs||15000,yieldEvery=runOptions.yieldEvery||24;
@@ -25,7 +25,7 @@ async function rebuildSenaHiHi(figma,config,scenes,runOptions={}){
       timer=setTimeout(()=>reject(Error(label+': chờ quá '+Math.round(timeoutMs/1000)+' giây.')),timeoutMs);
     })]);}finally{if(timer!==undefined){try{clearTimeout(timer);}catch(_){}}}
   }
-  report('Đã bắt đầu SenaHiHi. Đang kiểm tra dữ liệu…');
+  report('Đã bắt đầu Sổ Chợ. Đang kiểm tra dữ liệu…');
   await pause();
   function allText(frame){
     const screen=frame.absoluteBoundingBox;
@@ -100,7 +100,7 @@ async function rebuildSenaHiHi(figma,config,scenes,runOptions={}){
         await connect(hotspot,frames[link.to].id,'Nối nút '+s.code.toUpperCase()+' · '+link.label);links++;
         section.setPluginData('linkCount',String(links));
       }
-      const starts=config.starts.map(f=>({nodeId:frames[f.code].id,name:'SenaHiHi · '+f.name}));
+      const starts=config.starts.map(f=>({nodeId:frames[f.code].id,name:'Sổ Chợ · '+f.name}));
       const ownStarts=new Set(starts.map(s=>s.nodeId));
       page.flowStartingPoints=[...starts,...oldFlows.filter(f=>!ownStarts.has(f.nodeId))];
       section.setPluginData('reactionMode',reactionMode);section.setPluginData('linkVersion',linkVersion);section.setPluginData(marker,'ready');section.setPluginData('lastError','');
@@ -119,7 +119,7 @@ async function rebuildSenaHiHi(figma,config,scenes,runOptions={}){
   const previous=page.findOne(n=>n.type==='SECTION'&&n.getPluginData(marker)==='ready'&&n.getPluginData('linkVersion')===linkVersion);
   if(previous){
     const start=previous.children.find(n=>n.getPluginData('screen')==='w01');
-    if(start&&/Bà Tư/.test(allText(start))&&/Khách hàng/.test(allText(start))){
+    if(config.screens.every(s=>previous.children.some(n=>n.getPluginData('screen')===s.code))&&start&&/Bà Tư/.test(allText(start))&&/Khách hàng/.test(allText(start))){
       page.selection=[start];figma.viewport.scrollAndZoomIntoView([start]);
       if(notice&&typeof notice.cancel==='function')notice.cancel();
       figma.notify('W01 đã có nội dung. Bấm Present để mở.',{timeout:10000});
@@ -178,7 +178,7 @@ async function rebuildSenaHiHi(figma,config,scenes,runOptions={}){
   let section,rendered=false;
   try{
     const edge=Math.max(0,...page.children.map(n=>n.x+n.width));
-    section=figma.createSection();section.name='SenaHiHi · Prototype đã sửa';section.sectionContentsHidden=false;section.x=edge+160;section.y=0;
+    section=figma.createSection();section.name='Sổ Chợ · 22 màn · v3';section.sectionContentsHidden=false;section.x=edge+160;section.y=0;
     section.resizeWithoutConstraints(1820,5594);section.setPluginData(marker,'building');
     const frames={};
     for(let i=0;i<scenes.length;i++){

@@ -15,6 +15,8 @@
     const result = Number(value.replace(/\./g,''));
     return Number.isSafeInteger(result) && result <= 999999999999 ? result : null;
   };
+  const dayKey=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
+  const ledgerDay=()=>state.scenario==='summary'?'2026-11-30':dayKey();
   const account = () => state.customers.find(c => c.id === state.customerId);
   const balance = id => {
     const customer = state.customers.find(c => c.id === id);
@@ -27,12 +29,12 @@
 
   function fresh(scenario='debt') {
     const customers = [
-      {id:'tu',name:'Bà Tư',note:'Giỏ đỏ · Tài khoản gia đình',initials:'Tư',opening:200000,color:'sand',due:true},
-      {id:'tu12',name:'Bà Tư',note:'Sạp 12 · Khách khác',initials:'Tư',opening:0,color:'blue'},
+      {id:'tu',name:'Bà Tư',note:'Giỏ đỏ · Cả nhà mua chung',initials:'Tư',opening:200000,color:'sand',due:true},
+      {id:'tu12',name:'Bà Tư',note:'Bán ở sạp 12',initials:'Tư',opening:0,color:'blue'},
       {id:'hai',name:'Chị Hai',note:'Áo xanh · Lấy hàng buổi sáng',initials:'Hai',opening:150000,color:''},
       {id:'mai',name:'Cô Mai',note:'Giỏ tre · Quán bún đầu chợ',initials:'Mai',opening:0,color:'rose'}
     ];
-    const data = {version:1,scenario,stallId:'thao-stall',stall:'Sạp chị Thảo',operatorId:'thao',customerId:'tu',customers,events:[],draft:null,online:false,reminder:{message:'',outcome:'draft'},proposal:{amount:100000,old:150000,customerId:'hai',reason:'Nhập thừa 50.000 đồng khi ghi vội.',proposer:'Hiếu',status:'pending'},conflict:'none',privacy:{list:true,exit:true,notifications:true},backup:null};
+    const data = {version:1,scenario,stallId:'thao-stall',stall:'Sạp chị Thảo',operatorId:'thao',customerId:'tu',customers,events:[],draft:null,online:false,reminder:{message:'',outcome:'draft'},proposal:{amount:100000,old:150000,customerId:'hai',reason:'Ghi thừa 50.000 đồng.',proposer:'Hiếu',status:'pending'},conflict:'none',privacy:{list:true,exit:true,notifications:true},backup:null};
     const seed = (kind,amount,actor,at) => data.events.push({id:uid(),stallId:data.stallId,customerId:'tu',kind,amount,actor,at,status:'acknowledged'});
     if (['payment','reminder'].includes(scenario)) seed('debt',100000,'Chị Thảo','06:12');
     if (scenario === 'payment') {data.operatorId='hieu';data.online=true;}
@@ -45,7 +47,17 @@
       data.proposal=null;
       data.conflict='pending';
     }
-    if (scenario === 'summary') data.online=true;
+    if (scenario === 'summary') {
+      data.online=true;
+      data.customers.forEach(c=>c.opening=c.id==='tu'?100000:0);
+      data.proposal=null;
+      for(const [at,id] of [['06:20','tu'],['07:10','mai']]){
+        seed('debt',150000,'Chị Thảo',at);
+        Object.assign(data.events.at(-1),{customerId:id,details:{sale:200000,paidNow:50000}});
+      }
+      seed('payment',80000,'Hiếu','08:15');
+    }
+    data.events.forEach(e=>e.day=scenario==='summary'?'2026-11-30':dayKey());
     return data;
   }
 
@@ -54,6 +66,12 @@
     const saved = JSON.parse(localStorage.getItem(KEY));
     state = saved?.version === 1 && Array.isArray(saved.customers) && Array.isArray(saved.events) && saved.customers.length ? saved : fresh();
   } catch {state = fresh();}
+  function dateEntries(){
+    const undated=state.events.filter(e=>!e.day);
+    for(const entry of undated)entry.day=ledgerDay();
+    if(undated.length)persist();
+  }
+  dateEntries();
   function persist(throwOnError=false) {
     try { localStorage.setItem(KEY,JSON.stringify(state)); return true; }
     catch (error) {if (throwOnError) throw error; return false;}
@@ -64,6 +82,8 @@
   function toast(message) {
     clearTimeout(toastTimer);app.querySelector('.toast')?.remove();
     const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=message;
+    const footer=app.querySelector('.screen-actions');
+    if(footer)el.style.bottom=(footer.offsetHeight+10)+'px';
     app.querySelector('.phone').append(el);toastTimer=setTimeout(()=>el.remove(),4800);
   }
   function owner() {
@@ -96,11 +116,54 @@
     app.querySelector('.phone').append(overlay);overlay.querySelector('textarea,input,button')?.focus();
   }
   function hideMoney(){revealed=false;}
+  const changeLabel = n=>n===0?'Không đổi':(n<0?'Giảm ':'Tăng ')+money(Math.abs(n));
+  const kindLabel = e=>e.kind==='payment'?'Khách trả nợ':e.kind==='adjustment'?(e.amount<0?'Sửa giảm nợ':'Sửa tăng nợ'):'Mua nợ';
+  function dayTotals(){
+    const events=state.events.filter(e=>!e.excluded&&e.day===ledgerDay());
+    const debts=events.filter(e=>e.kind==='debt');
+    const sum=items=>items.reduce((n,e)=>n+e.amount,0);
+    const opening=state.customers.reduce((n,c)=>n+c.opening,0)+state.events
+      .filter(e=>!e.excluded&&e.day!==ledgerDay()).reduce((n,e)=>n+(e.kind==='payment'?-e.amount:e.amount),0);
+    const credit=sum(debts), payments=sum(events.filter(e=>e.kind==='payment'));
+    const adjustment=sum(events.filter(e=>e.kind==='adjustment'));
+    const complete=debts.every(e=>e.details&&Number.isSafeInteger(e.details.paidNow)&&e.details.paidNow>=0&&e.details.sale-e.details.paidNow===e.amount);
+    const cash=complete?debts.reduce((n,e)=>n+e.details.paidNow,0):null;
+    return {events,opening,credit,payments,adjustment,cash,complete,balance:opening+credit-payments+adjustment};
+  }
+  function renderDay(){
+    const d=dayTotals(),amount=(n,sign='')=>n===null?'Chưa đủ số liệu':(n?sign:'')+money(Math.abs(n));
+    text('[data-day]',state.scenario==='summary'?'30/11/2026 · Ngày bán mẫu':new Date().toLocaleDateString('vi-VN'));
+    const totals={balance:money(d.balance),opening:money(d.opening),newDebt:amount(d.credit,'+'),repaid:amount(d.payments,'−'),
+      adjustment:amount(d.adjustment,d.adjustment<0?'−':'+'),sales:amount(d.complete?d.cash+d.credit:null),
+      cash:d.complete?money(d.cash):'Chưa rõ',credit:money(d.credit),received:amount(d.complete?d.cash+d.payments:null),payments:money(d.payments)};
+    for(const [key,value] of Object.entries(totals))text('[data-total="'+key+'"]',value);
+    app.querySelectorAll('[data-adjust-label],[data-total=adjustment]').forEach(n=>n.hidden=!d.adjustment);
+    app.querySelector('.day-warning').hidden=d.complete;
+    app.querySelectorAll('.day-head strong').forEach(n=>n.classList.toggle('incomplete',!d.complete));
+  }
+  function showDayEntries(){
+    const {events}=dayTotals();
+    const items=events.map(e=>{
+      const c=state.customers.find(c=>c.id===e.customerId);
+      const detail=e.kind!=='debt'?'':e.details?'Tiền hàng '+money(e.details.sale)+' · Trả ngay '+money(e.details.paidNow):'Chưa ghi tiền hàng và tiền trả ngay';
+      return '<div class="day-entry"><strong>'+escapeHTML(e.at+' · '+c.name+' · '+c.note)+'</strong><div>'+kindLabel(e)+' '+money(Math.abs(e.amount))+'</div><div class="small muted">'+detail+'</div></div>';
+    }).join('');
+    dialog('Các khoản trong ngày',events.length?'':'Hôm nay chưa ghi khoản nào.',[{label:'Đóng',style:'primary'}],'<div class="day-entries">'+items+'</div>');
+  }
   function updateNetwork(){
     const waiting=state.events.filter(e=>e.status==='waiting').length;
     const line=app.querySelector('.sync-line');
-    if(line)line.classList.toggle('synced',state.online && !waiting);
-    text('[data-sync-label]',state.online?(waiting?`${waiting} khoản chờ đồng bộ`:'Đã đồng bộ'):(waiting?`Không có mạng · ${waiting} khoản chờ`:'Không có mạng'));
+    if(line){
+      const ok=state.online && !waiting && state.conflict!=='decision-pending';
+      line.classList.toggle('synced',ok);
+      const source=document.getElementById(ok?'template-w16':'template-w01').content.querySelector('.sync-line svg');
+      line.querySelector('svg').replaceWith(source.cloneNode(true));
+      if(state.online&&!ok)line.querySelector('svg').replaceWith(document.getElementById('template-w12').content.querySelector('.sync-hero svg').cloneNode(true));
+    }
+    text('[data-queue-network]',state.online?'Có mạng':'Không có mạng');
+    app.querySelector('[data-queue-network]')?.classList.toggle('amber',!state.online);
+    const pending=waiting?waiting+' khoản chưa gửi':state.conflict==='decision-pending'?'Chưa gửi kết quả kiểm tra':'';
+    text('[data-sync-label]',state.online?(pending||'Sổ đã cập nhật'):(pending?'Mất mạng · '+pending:'Không có mạng'));
     const toggle=document.getElementById('toggle-network');if(toggle)toggle.textContent=state.online?'Có mạng':'Ngoại tuyến';
   }
   function ensureDraft(kind) {
@@ -111,7 +174,8 @@
     const template=document.getElementById('template-'+code);
     if(!template)return;
     if(['w10','w14','w15','w17','w18','w22','w13'].includes(code) && op().role!=='Chủ sạp') {toast('Mục này chỉ dành cho chủ sạp.');return;}
-    if(['w14','w22'].includes(code) && state.conflict==='pending'){toast('Kiểm tra khoản đang tranh chấp trước khi nhắc.');return;}
+    if(['w14','w15','w22'].includes(code)&&balance(state.customerId)<=0){toast('Khách này không còn nợ.');return;}
+    if(['w14','w22'].includes(code) && state.conflict==='pending'){toast('Kiểm tra hai khoản nghi trùng trước khi nhắc.');return;}
     if(!options.replace && code!==screen)contextStack.push(screen);
     screen=code;revealed=false;editingAmount=false;busy=false;
     app.replaceChildren(template.content.cloneNode(true));
@@ -122,7 +186,12 @@
     updateNetwork();
     if(['w02','w03','w04','w05','w07','w08','w14','w15','w22'].includes(code)) updateCustomer();
     if(code==='w01')renderCustomers();
-    if(code==='w02')renderHistory(false);
+    if(code==='w16')renderDay();
+    if(code==='w21'){
+      for(const field of ['alias','customerNote'])app.querySelector('[name='+field+']').value='';
+      checkName();
+    }
+    if(code==='w02'){revealed=!state.privacy.exit&&!options.hide;renderHistory(false);}
     if(['w03','w07'].includes(code)) {
       ensureDraft(code==='w03'?'debt':'payment');
       app.querySelector('[name=amount]').value=state.draft.raw;updateAmount();
@@ -135,19 +204,20 @@
       updateSale();
     }
     if(code==='w05' && state.lastReceipt){
-      const r=state.lastReceipt;text('[data-receipt-type]',r.kind==='payment'?'Nhận tiền':'Ghi nợ');
-      text('[data-receipt-amount]',(r.kind==='payment'?'−':'+')+money(r.amount));
+      const r=state.lastReceipt;text('[data-receipt-type]',kindLabel(r));
+      text('[data-receipt-amount]',money(r.amount));
       text('[data-receipt-balance]',money(r.balance));text('[data-receipt-actor]',r.actor+' · '+r.at);
     }
     if(code==='w06' && state.draft){
-      updateCustomer();const row=app.querySelector('.receipt .data-row');
-      row.firstElementChild.textContent=state.draft.kind==='payment'?'Tiền nhận trả nợ':'Khoản ghi nợ';
+      updateCustomer();text('[data-failed-actor]',op().name);const row=app.querySelector('.receipt .data-row');
+      row.firstElementChild.textContent=state.draft.kind==='payment'?'Tiền khách trả':'Khoản ghi nợ';
       row.lastElementChild.textContent=money(parseVND(state.draft.raw)||0);
     }
     if(code==='w08') {text('[data-review-balance]',money(balance(state.customerId)));renderHistory(true);}
     if(code==='w09'){text('[data-customer-name]','Chị Hai');text('[data-customer-note]','Áo xanh · Lấy hàng buổi sáng');text('[data-customer-initials]','Hai');}
     if(code==='w10' && state.proposal) {
-      text('[data-proposal-amount]',money(state.proposal.amount));text('[data-proposal-difference]',money(state.proposal.amount-state.proposal.old));text('[data-proposal-reason]',state.proposal.reason);
+      text('[data-proposal-amount]',money(state.proposal.amount));text('[data-proposal-difference]',changeLabel(state.proposal.amount-state.proposal.old));text('[data-proposal-reason]',state.proposal.reason);
+      text('.comparison > div:first-child strong',money(state.proposal.old));
       if(state.proposal.status!=='pending'){app.querySelector('[data-action=approve-correction]').disabled=true;text('.screen-body > .top16 .tag',state.proposal.status==='approved'?'Đã duyệt':'Đã từ chối');}
     }
     if(code==='w11') {
@@ -160,27 +230,45 @@
       if(state.draft)app.querySelector('[data-handover-draft]').hidden=false;
     }
     if(code==='w12')renderQueue();
-    if(code==='w13') {text('[data-customer-name]',state.stallId==='bay-stall'?'Hùng rau':'Bà Tư');text('[data-customer-note]',state.stallId==='bay-stall'?'Khách lấy cá buổi sáng':'Giỏ đỏ · Tài khoản gia đình');text('[data-conflict-actor="0"]',state.stallId==='bay-stall'?'Chú Bảy':'Chị Thảo');text('[data-conflict-actor="1"]',state.stallId==='bay-stall'?'Hậu':'Hiếu');}
+    if(code==='w13') {text('[data-customer-name]',state.stallId==='bay-stall'?'Hùng rau':'Bà Tư');text('[data-customer-note]',state.stallId==='bay-stall'?'Khách lấy cá buổi sáng':'Giỏ đỏ · Cả nhà mua chung');text('[data-conflict-actor="0"]',state.stallId==='bay-stall'?'Chú Bảy':'Chị Thảo');text('[data-conflict-actor="1"]',state.stallId==='bay-stall'?'Hậu':'Hiếu');}
     if(['w14','w15','w22'].includes(code))updateReminder();
     if(code==='w17')updateBackup();
-    if(code==='w18') {text('[data-backup-stall]',state.stall);if(!importedBackup){text('[data-backup-file]','Chưa chọn bản sao');app.querySelector('.backup-card .time').textContent='Chưa chọn tệp';}}
+    if(code==='w18') {
+      text('[data-backup-stall]',state.stall);
+      app.querySelector('[data-restore-checks]').hidden=!importedBackup;
+      text('[data-backup-file]',importedBackup?.filename||'Chọn tệp sao lưu của sạp này');
+      text('.backup-card .time',importedBackup?new Date(importedBackup.at).toLocaleString('vi-VN'):'Chưa chọn bản sao');
+      text('[for=FIELD_backupFile]',importedBackup?'Chọn bản sao khác':'Chọn bản sao');
+      app.querySelector('[data-action=restore-backup]').disabled=!importedBackup;
+    }
     if(code==='w19'){
       const waiting=state.events.filter(e=>e.status==='waiting').length;
-      const syncTag=app.querySelector('[data-action="go:w12"] .tag');if(syncTag){syncTag.textContent=waiting?waiting+' chờ':'Không chờ';syncTag.classList.toggle('amber',waiting>0);syncTag.classList.toggle('gray',waiting===0);}
+      const syncTag=app.querySelector('[data-action="go:w12"] .tag');if(syncTag){syncTag.textContent=waiting?waiting+' chưa gửi':'Đã gửi hết';syncTag.classList.toggle('amber',waiting>0);syncTag.classList.toggle('gray',waiting===0);}
       const reviewTag=app.querySelector('[data-action="go:w10"] .tag');if(reviewTag){const pending=state.proposal?.status==='pending';reviewTag.textContent=pending?'1':'0';reviewTag.classList.toggle('amber',pending);reviewTag.classList.toggle('gray',!pending);}
+    }
+    if(code==='w19'){
+      const review=app.querySelector('[data-action="go:w10"]');
+      review.hidden=!state.proposal||state.proposal.status!=='pending'||op().role!=='Chủ sạp';
+      if(op().role!=='Chủ sạp')for(const id of ['w14','w17'])app.querySelector('[data-action="go:'+id+'"]').hidden=true;
     }
     if(code==='w20')app.querySelectorAll('.switch').forEach(el=>{const key=el.dataset.action.split(':')[1];el.classList.toggle('on',state.privacy[key]);el.setAttribute('aria-checked',String(state.privacy[key]));});
     const heading=app.querySelector('.screen-heading h1');if(heading){heading.tabIndex=-1;if(options.focus)heading.focus({preventScroll:true});}
   }
   function updateCustomer(){const c=account();if(!c)return;text('[data-customer-name]',c.name);text('[data-customer-note]',c.note);text('[data-customer-initials]',c.initials);}
+  function checkName(){
+    const name=app.querySelector('[name=alias]').value.trim().toLocaleLowerCase('vi');
+    const matches=state.customers.filter(c=>c.name.toLocaleLowerCase('vi')===name);
+    app.querySelector('[data-name-match]').hidden=!matches.length;
+    text('[data-match-info]',matches.map(c=>c.note).join(' / '));
+  }
   function renderCustomers(query='',filter='all'){
     const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
     let customers=state.customers.filter(c=>normalize(c.name+' '+c.note).includes(normalize(query)));
-    if(filter==='due')customers=customers.filter(c=>c.due);
+    if(filter==='due')customers=customers.filter(c=>c.due&&balance(c.id)>0);
     if(filter==='recent')customers=customers.filter(c=>state.events.some(e=>e.customerId===c.id));
     const list=app.querySelector('[data-customer-list]');if(!list)return;
-    const arrow=app.querySelector('[data-action="go:w21"] .ic')?.outerHTML || '';
-    list.innerHTML=customers.map(c=>`<button type="button" class="customer-row" data-action="customer:${escapeHTML(c.id)}"><span class="avatar ${c.color||''}">${escapeHTML(c.initials)}</span><span class="fill"><span class="customer-name">${escapeHTML(c.name)}</span><span class="customer-note" style="display:block">${escapeHTML(c.note)}</span></span><span class="muted" aria-hidden="true">›</span></button>`).join('');
+    text('[data-empty-label]',query?'Không tìm thấy khách':filter==='due'?'Chưa có khách đến hẹn trả':'Chưa ghi khoản nào gần đây');
+    list.innerHTML=customers.map(c=>`<button type="button" class="customer-row" data-action="customer:${escapeHTML(c.id)}"><span class="avatar ${c.color||''}">${escapeHTML(c.initials)}</span><span class="fill"><span class="customer-name">${escapeHTML(c.name)}</span><span class="customer-note" style="display:block">${escapeHTML(c.note)}</span></span><span class="muted" aria-hidden="true">${state.privacy.list?'›':money(balance(c.id))}</span></button>`).join('');
     app.querySelector('[data-search-empty]').hidden=customers.length>0;
     const count=app.querySelector('.filter-count');if(count)count.textContent=state.customers.length;
   }
@@ -188,26 +276,32 @@
     const container=app.querySelector(privateView?'[data-review-history]':'[data-account-history]');if(!container)return;
     const c=account();let current=c.opening;
     const value=n=>privateView||revealed?money(n):'•••• ₫';
-    container.innerHTML='<div class="data-row" style="padding:14px 0;border-bottom:1px solid var(--line)"><span>Nợ trước đó</span><strong>'+value(current)+'</strong></div>';
+    container.innerHTML='<div class="data-row" style="padding:14px 0;border-bottom:1px solid var(--line)"><span>Nợ từ hôm trước</span><strong>'+value(current)+'</strong></div>';
     for(const e of state.events.filter(e=>e.customerId===c.id && !e.excluded)){
       current+=e.kind==='payment'?-e.amount:e.amount;
-      const title=e.kind==='payment'?'Nhận tiền':e.kind==='adjustment'?'Đã sửa':'Ghi nợ';
-      container.innerHTML+=`<div class="transaction"><span class="row-icon ${e.kind==='debt'?'amber':''}" aria-hidden="true">${e.kind==='payment'?'−':'+'}</span><div class="fill"><div class="between"><span class="type">${title}</span><span class="amount ${e.kind==='payment'?'positive':''}">${privateView||revealed?(e.kind==='payment'?'−':'+')+money(e.amount):'•••• ₫'}</span></div><div class="sub">${escapeHTML(e.at)} · ${escapeHTML(e.actor)}</div><div class="balance-after">Còn nợ ${value(current)}</div>${e.status==='waiting'?'<span class="tag amber">Chờ đồng bộ</span>':''}</div></div>`;
+      const title=kindLabel(e),sign=e.kind==='payment'||e.amount<0?'−':'+';
+      container.innerHTML+=`<div class="transaction"><span class="row-icon ${e.kind==='debt'?'amber':''}" aria-hidden="true">${sign}</span><div class="fill"><div class="between"><span class="type">${title}</span><span class="amount ${e.kind==='payment'?'positive':''}">${privateView||revealed?sign+money(Math.abs(e.amount)):'•••• ₫'}</span></div><div class="sub">${escapeHTML(e.day!==ledgerDay()?e.day.split('-').reverse().join('/')+' · '+e.at:e.at)} · ${escapeHTML(e.actor)}</div><div class="balance-after">Còn nợ ${value(current)}</div>${e.status==='waiting'?'<span class="tag amber">Chưa gửi lên mạng</span>':''}</div></div>`;
     }
-    if(!privateView){text('[data-balance-private]',revealed?number(balance(c.id)):'••••••');app.querySelector('.balance-card')?.classList.toggle('hidden-balance',!revealed);}
+    if(!privateView){
+      const reveal=app.querySelector('[data-action=reveal]');
+      reveal.setAttribute('aria-pressed',String(revealed));reveal.setAttribute('aria-label',revealed?'Ẩn số tiền':'Hiện số tiền');
+      text('[data-reveal-label]',revealed?'Ẩn':'Hiện');
+      text('[data-balance-private]',revealed?number(balance(c.id)):'••••••');app.querySelector('.balance-card')?.classList.toggle('hidden-balance',!revealed);}
   }
   function error(name,message){const e=app.querySelector('[data-error="'+name+'"]');if(e){e.hidden=!message;e.textContent=message;e.id=e.id||name+'-error';e.setAttribute('role','alert');}const input=app.querySelector('[name="'+name+'"]');if(input){input.setAttribute('aria-invalid',message?'true':'false');if(e)input.setAttribute('aria-describedby',Array.from(new Set((input.getAttribute('aria-describedby')||'').split(' ').filter(Boolean).concat(e.id))).join(' '));if(message)input.focus();}}
   function updateAmount(){
     const field=app.querySelector('[name=amount]');if(!field)return;
     const amount=parseVND(field.value),before=balance(state.customerId);
-    text('[data-balance-before]',money(before));text('[data-balance-after]',amount===null?'—':money(before+(screen==='w07'?-amount:amount)));
+    text('[data-balance-before]',money(before));const over=screen==='w07'&&amount!==null&&amount>before;
+    text('[data-balance-after]',amount===null||over?'—':money(before+(screen==='w07'?-amount:amount)));
+    if(over)error('amount','Khách chỉ còn nợ '+money(before)+'.');
     if(state.draft){state.draft.raw=field.value;persist();}
   }
-  function updateSale(){const s=parseVND(app.querySelector('[name=sale]')?.value||''),p=parseVND(app.querySelector('[name=paidNow]')?.value||'');text('[data-sale-debt]',s===null||p===null?'—':money(s-p));}
+  function updateSale(){const s=parseVND(app.querySelector('[name=sale]')?.value||''),p=parseVND(app.querySelector('[name=paidNow]')?.value||'');text('[data-sale-debt]',s===null||p===null||p>s?'—':money(s-p));}
   function setAmount(raw){const input=app.querySelector('[name=amount]');if(!input)return;input.value=raw;error('amount','');updateAmount();}
   function save(kind){
     if(busy)return;
-    if(kind==='payment'&&uncertainBalance()){toast('Kiểm tra lại số nợ trước khi nhận tiền.');return;}
+    if(kind==='payment'&&uncertainBalance()){toast('Còn khoản cần kiểm tra. Hãy hỏi chủ sạp trước khi thu nợ.');return;}
     ensureDraft(kind);
     const input=app.querySelector('[name=amount]');if(input)state.draft.raw=input.value;
     const amount=parseVND(state.draft.raw);
@@ -220,7 +314,7 @@
     const exists=state.events.some(e=>e.id===d.id);
     if(exists){state.draft=null;persist();show('w05');return;}
     const old=JSON.stringify(state);
-    const event={id:d.id,stallId:state.stallId,customerId:state.customerId,kind,amount,actor:op().name,actorId:state.operatorId,at:time(),status:'waiting',details:d.details};
+    const event={id:d.id,stallId:state.stallId,customerId:state.customerId,kind,amount,actor:op().name,actorId:state.operatorId,at:time(),day:ledgerDay(),status:'waiting',details:d.details};
     state.events.push(event);state.lastReceipt={...event,balance:balance(state.customerId)};state.draft=null;
     try{persist(true);show('w05');}
     catch{state=JSON.parse(old);show('w06');}
@@ -228,31 +322,41 @@
   }
   function renderQueue(){
     const queue=state.events.filter(e=>e.status==='waiting');text('[data-queue-count]',queue.length);
+    text('[data-conflict-count]',state.conflict==='pending'?'1':'0');
+    app.querySelector('[data-action=sync]').disabled=!queue.length&&state.conflict!=='decision-pending';
+    app.querySelector('[data-action="go:w13"]').parentElement.hidden=state.conflict==='none';
     const list=app.querySelector('[data-queue-list]');
-    list.innerHTML=queue.length?queue.map(e=>{const c=state.customers.find(c=>c.id===e.customerId);return `<div class="queue-item"><span class="row-icon ${e.kind==='debt'?'amber':''}">${e.kind==='payment'?'−':'+'}</span><div class="fill"><div class="customer-name">${escapeHTML(c?.name||'Khách')}</div><div class="customer-note">${e.kind==='payment'?'Nhận tiền':'Ghi nợ'} · ${escapeHTML(e.at)}</div></div><span class="small strong">${money(e.amount)}</span></div>`;}).join(''):'<p class="body-copy muted top16">Không có khoản chờ.</p>';
+    list.innerHTML=queue.length?queue.map(e=>{const c=state.customers.find(c=>c.id===e.customerId),sign=e.kind==='payment'||e.amount<0?'−':'+';return `<div class="queue-item"><span class="row-icon ${e.kind==='debt'?'amber':''}">${sign}</span><div class="fill"><div class="customer-name">${escapeHTML(c?.name||'Khách')}</div><div class="customer-note">${kindLabel(e)} · ${escapeHTML(e.at)}</div></div><span class="small strong">${money(Math.abs(e.amount))}</span></div>`;}).join(''):'<p class="body-copy muted top16">Không có khoản chờ.</p>';
     if(state.conflict!=='pending') {
-      const review=app.querySelector('[data-action="go:w13"]');review.querySelector('.fill').textContent=state.conflict==='none'?'Không có khoản cần kiểm tra':state.conflict==='acknowledged'?'Đã lưu quyết định':'Quyết định chờ đồng bộ';
+      const review=app.querySelector('[data-action="go:w13"]');review.querySelector('.fill').textContent=state.conflict==='none'?'Không có khoản cần kiểm tra':state.conflict==='acknowledged'?'Đã lưu kết quả kiểm tra':'Chưa gửi kết quả kiểm tra';
       review.querySelector('.customer-note')?.remove();
-      if(state.conflict==='none')review.disabled=true;
+      review.disabled=true;
     }
   }
   function updateOperatorChoice(){app.querySelectorAll('.profile-choice').forEach(el=>el.classList.toggle('selected',el.dataset.action==='select-operator:'+selectedOperator));}
-  function defaultMessage(){return `${account().name} ơi, gần đến ngày hẹn trả tiền rồi. Khi tiện, bà ghé sạp đối chiếu khoản còn nợ ${number(balance(state.customerId))} đồng nhé. Cảm ơn bà!`;}
+  function defaultMessage(){return account().name+' ơi, sổ bên sạp ghi mình còn nợ '+number(balance(state.customerId))+' đồng. Mình xem lại giúp nhé. Cảm ơn nhiều!';}
   function updateReminder(){
     const value=money(balance(state.customerId));
+    const c=account();
+    text('[data-reminder-recipient]',c.name+' · '+c.note.split(' · ')[0]);
+    const key=c.id+'|'+balance(c.id);
+    if(state.reminder.key!==key){state.reminder={key,message:defaultMessage(),outcome:'draft'};}
+    app.querySelectorAll('.audit-box .data-row').forEach(row=>{
+      if(row.firstElementChild.textContent==='Hẹn trả ngày'&&state.scenario!=='reminder')row.hidden=true;
+    });
     app.querySelectorAll('.audit-box .data-row').forEach(row=>{if(row.firstElementChild?.textContent.includes('nợ')||row.firstElementChild?.textContent.includes('Số dư'))row.lastElementChild.textContent=value;});
     if(!state.reminder.message)state.reminder.message=defaultMessage();
     const draft=app.querySelector('[name=reminderDraft]');if(draft)draft.value=state.reminder.message;
     text('[data-message-preview]',state.reminder.message);state.reminder.reviewedBalance=balance(state.customerId);
   }
   function updateBackup(){
-    if(!state.backup){text('.backup-card .time','Chưa tạo bản sao');text('.backup-card .tag','Chưa có bản sao');text('[data-backup-place]','Tệp tải xuống');}
-    else{const date=new Date(state.backup.at);text('.backup-card .time',date.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}));text('[data-backup-place]',state.backup.filename);}
+    if(!state.backup){text('.backup-card .time','Chưa có bản sao');app.querySelector('.backup-card .tag').hidden=true;text('[data-backup-place]','Bấm “Tạo bản sao” để tải sổ về máy.');}
+    else{app.querySelector('.backup-card .tag').hidden=false;const date=new Date(state.backup.at);text('.backup-card .time',date.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}));text('[data-backup-place]',state.backup.filename);}
   }
   function exportBackup(){
     if(!owner())return;
     const snapshot=JSON.parse(JSON.stringify(state));snapshot.draft=null;
-    const at=new Date().toISOString();const filename='SenaHiHi_'+state.stallId+'_'+at.slice(0,10)+'.json';
+    const at=new Date().toISOString();const filename='SoCho_'+state.stallId+'_'+at.slice(0,10)+'.json';
     const payload={format:'senahihi-demo-backup',version:1,at,stallId:state.stallId,ledger:snapshot};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);
     const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -260,6 +364,11 @@
   }
   function selectBackup(file){
     if(!file)return;
+    importedBackup=null;
+    app.querySelector('[name=restoreConsent]').checked=false;
+    app.querySelector('[data-restore-checks]').hidden=true;
+    app.querySelector('[data-action=restore-backup]').disabled=true;
+    text('[data-backup-file]','Chọn tệp sao lưu của sạp này');text('.backup-card .time','Chưa chọn bản sao');
     if(file.size>5000000){toast('Chọn tệp sao lưu dưới 5 MB.');return;}
     file.text().then(raw=>{
       try{
@@ -272,7 +381,9 @@
         if(ids.size!==ledger.customers.length||ledger.customers.some(c=>!c.id||typeof c.name!=='string'||typeof c.note!=='string'||typeof c.initials!=='string'||!Number.isSafeInteger(c.opening)||c.opening<0))throw new Error('format');
         if(new Set(ledger.events.map(e=>e.id)).size!==ledger.events.length||ledger.events.some(e=>!e.id||!ids.has(e.customerId)||e.stallId!==state.stallId||!['debt','payment','adjustment'].includes(e.kind)||!Number.isSafeInteger(e.amount)||typeof e.actor!=='string'||typeof e.at!=='string'))throw new Error('format');
         if(!ids.has(ledger.customerId)||ledger.stallId!==state.stallId)throw new Error('format');
-        importedBackup=backup;text('[data-backup-file]',file.name);text('.backup-card .time',new Date(backup.at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}));toast('Đã đọc bản sao.');
+        importedBackup={...backup,filename:file.name};
+        app.querySelector('[data-restore-checks]').hidden=false;app.querySelector('[data-action=restore-backup]').disabled=false;
+        text('[for=FIELD_backupFile]','Chọn bản sao khác');text('[data-backup-file]',file.name);text('.backup-card .time',new Date(backup.at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}));
       }catch(error){importedBackup=null;toast(error.message==='stall'?'Bản sao thuộc sạp khác.':'Bản sao không hợp lệ. Chưa thay đổi dữ liệu.');}
     }).catch(()=>toast('Không đọc được tệp. Chọn lại bản sao.'));
   }
@@ -288,7 +399,7 @@
           const restored=JSON.parse(JSON.stringify(importedBackup.ledger));restored.operatorId=state.operatorId;restored.draft=null;restored.backup={at:importedBackup.at,filename:'Tệp vừa khôi phục'};
           localStorage.setItem(KEY,JSON.stringify(restored));const roundTrip=JSON.parse(localStorage.getItem(KEY));
           if(JSON.stringify(roundTrip.customers)!==JSON.stringify(restored.customers)||JSON.stringify(roundTrip.events)!==JSON.stringify(restored.events))throw new Error('verify');
-          state=restored;show('w17');toast('Đã khôi phục. Kiểm tra lại khách và lịch sử.');
+          state=restored;dateEntries();persist();show('w17');toast('Đã khôi phục. Kiểm tra lại khách và lịch sử.');
         }catch{try{localStorage.setItem(KEY,previous);}catch{}state=JSON.parse(previous);toast('Khôi phục chưa xong. Thử lại.');}
       }},{label:'Hủy'}]);
   }
@@ -298,9 +409,9 @@
       case 'go': show(arg,{focus:true});break;
       case 'customer':state.customerId=arg;persist();show('w02');break;
       case 'filter':app.querySelectorAll('.filter').forEach(el=>{const selected=el===element;el.classList.toggle('selected',selected);el.setAttribute('aria-pressed',String(selected));});renderCustomers(app.querySelector('[name=search]').value,arg);break;
-      case 'reveal':revealed=!revealed;element.setAttribute('aria-pressed',String(revealed));element.setAttribute('aria-label',revealed?'Ẩn số tiền':'Hiện số tiền');renderHistory(false);break;
+      case 'reveal':revealed=!revealed;text('[data-reveal-label]',revealed?'Ẩn':'Hiện');element.setAttribute('aria-pressed',String(revealed));element.setAttribute('aria-label',revealed?'Ẩn số tiền':'Hiện số tiền');renderHistory(false);break;
       case 'new-debt':ensureDraft('debt');show('w03');break;
-      case 'new-payment':if(uncertainBalance()){toast('Kiểm tra lại số nợ trước khi nhận tiền.');break;}if(balance(state.customerId)<=0){toast('Khách đã trả hết nợ.');break;}ensureDraft('payment');show('w07');break;
+      case 'new-payment':if(uncertainBalance()){toast('Còn khoản cần kiểm tra. Hãy hỏi chủ sạp trước khi thu nợ.');break;}if(balance(state.customerId)<=0){toast('Khách đã trả hết nợ.');break;}ensureDraft('payment');show('w07');break;
       case 'amount':editingAmount=false;setAmount(arg==='all'?number(balance(state.customerId)):arg);break;
       case 'key':{
         const input=app.querySelector('[name=amount]');let raw=input.value.replace(/\./g,'');
@@ -313,25 +424,27 @@
       case 'keep-draft':persist();show('w01');toast('Chưa ghi vào sổ.');break;
       case 'discard-draft':dialog('Bỏ khoản chưa lưu?','Số tiền đang nhập sẽ bị xóa.',[{label:'Bỏ bản nháp',style:'primary',action:()=>{state.draft=null;persist();show('w02');}},{label:'Nhập tiếp'}]);break;
       case 'use-details':{
-        const sale=parseVND(app.querySelector('[name=sale]').value),paidNow=parseVND(app.querySelector('[name=paidNow]').value),debt=parseVND(state.draft.raw);
+        const sale=parseVND(app.querySelector('[name=sale]').value),paidNow=parseVND(app.querySelector('[name=paidNow]').value);
         if(sale===null||sale<=0){error('sale','Tổng tiền hàng phải lớn hơn 0.');break;}
         if(paidNow===null||paidNow<0){error('paidNow','Nhập số tiền từ 0 trở lên, không có phần lẻ.');break;}
-        if(sale-paidNow!==debt){error('paidNow','Tiền hàng trừ tiền đã trả phải bằng '+money(debt)+'.');break;}
+        if(paidNow>=sale){error('paidNow',paidNow>sale?'Tiền trả ngay cao hơn tiền hàng.':'Đã trả hết, không còn tiền để ghi nợ.');break;}
+        state.draft.raw=number(sale-paidNow);
         state.draft.details={sale,paidNow,goods:app.querySelector('[name=goods]').value.trim()};persist();show('w03');toast('Đã thêm chi tiết.');break;
       }
       case 'finish':hideMoney();show('w01');break;
-      case 'close-private':hideMoney();show('w02');break;
+      case 'close-private':hideMoney();show('w02',{hide:true});break;
       case 'dispute':dialog('Khoản nào cần kiểm tra?','Ghi khoản cần chủ sạp kiểm tra.',[{label:'Gửi chủ sạp',style:'primary',required:true,action:reason=>{state.dispute={customerId:state.customerId,reason,actor:op().name,at:time()};persist();toast('Đã gửi chủ sạp kiểm tra.');}},{label:'Quay lại'}],'<label for="dispute-reason">Cần kiểm tra gì?</label><textarea id="dispute-reason"></textarea>');break;
       case 'propose-correction':{
         const amount=parseVND(app.querySelector('[name=corrected]').value),reason=app.querySelector('[name=reason]').value.trim();
         if(amount===null||amount<=0){error('corrected','Số tiền phải lớn hơn 0.');break;}
+        if(amount===150000){error('corrected','Số tiền vẫn như cũ. Nhập số tiền cần sửa.');break;}
         if(!reason){error('reason','Nhập lý do sửa.');break;}
-        state.proposal={amount,old:150000,customerId:'hai',reason,proposer:op().name,status:'pending'};persist();show('w02');toast('Đã gửi, chờ chủ sạp duyệt.');break;
+        state.proposal={amount,old:150000,customerId:'hai',reason,proposer:op().name,status:'pending'};persist();show('w02');toast('Đã gửi đề nghị. Số nợ chưa đổi.');break;
       }
       case 'approve-correction':{
         if(!owner()||!state.proposal||state.proposal.status!=='pending')break;
         const p=state.proposal;if(p.proposer===op().name){toast('Bạn không thể tự duyệt khoản mình đề nghị.');break;}
-        const snapshot=JSON.stringify(state);p.status='approved';p.reviewer=op().name;p.at=time();state.events.push({id:uid(),stallId:state.stallId,customerId:p.customerId,kind:'adjustment',amount:p.amount-p.old,actor:op().name,at:time(),status:'waiting',reason:p.reason});
+        const snapshot=JSON.stringify(state);p.status='approved';p.reviewer=op().name;p.at=time();state.events.push({id:uid(),stallId:state.stallId,customerId:p.customerId,kind:'adjustment',amount:p.amount-p.old,actor:op().name,at:time(),day:ledgerDay(),status:'waiting',reason:p.reason});
         if(!persist()){state=JSON.parse(snapshot);toast('Chưa lưu được. Khoản này vẫn chờ duyệt.');break;}
         show('w19');toast('Đã duyệt chỉnh sửa.');break;
       }
@@ -346,9 +459,9 @@
       }
       case 'sync':
         if(!state.online){toast('Chưa có mạng. Thử lại sau.');break;}
-        state.events.forEach(e=>e.status='acknowledged');if(state.conflict==='decision-pending')state.conflict='acknowledged';persist();show('w12');toast('Đã đồng bộ trong bản mẫu.');break;
-      case 'keep-both':if(owner()&&state.conflict==='pending'){state.conflict='decision-pending';state.conflictDecision={choice:'both',actor:op().name,at:time()};state.events.push({id:'B-019-'+state.stallId,stallId:state.stallId,customerId:state.customerId,kind:'debt',amount:100000,actor:state.stallId==='bay-stall'?'Hậu':'Hiếu',at:'06:21',status:'waiting'});persist();show('w12');toast('Đã giữ cả hai khoản, chờ đồng bộ.');}break;
-      case 'mark-duplicate':if(owner())dialog('Đánh dấu khoản B-019 bị trùng','Giữ A-041, đánh dấu B-019 là khoản trùng.',[{label:'Đánh dấu trùng',style:'primary',required:true,action:reason=>{state.conflict='decision-pending';state.conflictDecision={choice:'duplicate-B-019',reason,actor:op().name,at:time()};persist();show('w12');toast('Đã đánh dấu trùng, chờ đồng bộ.');}},{label:'Quay lại so sánh'}],'<label for="duplicate-reason">Lý do</label><textarea id="duplicate-reason"></textarea>');break;
+        state.events.forEach(e=>e.status='acknowledged');if(state.conflict==='decision-pending')state.conflict='acknowledged';persist();show('w12');toast('Đã cập nhật sổ mẫu.');break;
+      case 'keep-both':if(owner()&&state.conflict==='pending'){state.conflict='decision-pending';state.conflictDecision={choice:'both',actor:op().name,at:time()};state.events.push({id:'B-019-'+state.stallId,stallId:state.stallId,customerId:state.customerId,kind:'debt',amount:100000,actor:state.stallId==='bay-stall'?'Hậu':'Hiếu',at:'06:21',day:ledgerDay(),status:'waiting'});persist();show('w12');toast('Đã giữ cả hai khoản, chưa gửi lên mạng.');}break;
+      case 'mark-duplicate':if(owner())dialog('Chỉ tính một lần mua?','Giữ khoản của chủ sạp. Không tính thêm khoản B-019 của người phụ bán.',[{label:'Đánh dấu trùng',style:'primary',required:true,action:reason=>{state.conflict='decision-pending';state.conflictDecision={choice:'duplicate-B-019',reason,actor:op().name,at:time()};persist();show('w12');toast('Đã đánh dấu trùng, chưa gửi lên mạng.');}},{label:'Quay lại so sánh'}],'<label for="duplicate-reason">Lý do</label><textarea id="duplicate-reason"></textarea>');break;
       case 'defer-conflict':show('w12');toast('Để chủ sạp kiểm tra sau.');break;
       case 'reminder-choice':{
         if(!owner())break;if(uncertainBalance()){toast('Kiểm tra lại số nợ trước khi nhắc.');break;}const choice=app.querySelector('[name=reminderChannel]:checked').value;
@@ -363,9 +476,9 @@
         if(uncertainBalance()){toast('Chưa gửi. Cần kiểm tra lại số nợ.');break;}
         if(!state.online){show('w15');break;}
         if(balance(state.customerId)!==state.reminder.reviewedBalance){show('w14');toast('Số nợ đã đổi. Kiểm tra lại trước khi gửi.');break;}
-        state.reminder.outcome='not-connected';persist();toast('Chưa gửi được: chưa kết nối kênh gửi. Đã giữ bản nháp.');
+        state.reminder.outcome='not-connected';persist();toast('Bản mẫu chỉ lưu tin nhắn, chưa gửi cho khách.');
       }break;
-      case 'summary-entries':dialog('Giao dịch ngày 30/11','Tiền hàng 400.000 ₫ · Đã thu 180.000 ₫ · Còn nợ 320.000 ₫',[{label:'Đóng',style:'primary'}],'<div class="audit-box small">Nợ đầu ngày: 100.000 ₫<hr class="rule">Lần bán 1: 200.000 ₫ · Trả ngay 50.000 ₫<br>Lần bán 2: 200.000 ₫ · Trả ngay 50.000 ₫<br>Trả nợ: 80.000 ₫</div>');break;
+      case 'summary-entries':showDayEntries();break;
       case 'export-backup':exportBackup();break;
       case 'restore-backup':restore();break;
       case 'privacy':state.privacy[arg]=!state.privacy[arg];persist();element.classList.toggle('on',state.privacy[arg]);element.setAttribute('aria-checked',String(state.privacy[arg]));break;
@@ -391,10 +504,11 @@
   app.addEventListener('click',event=>{const el=event.target.closest('[data-action]');if(el&&!el.disabled)action(el.dataset.action,el);});
   app.addEventListener('input',event=>{
     const el=event.target;
+    if(el.name==='alias')checkName();
     if(el.name==='search')renderCustomers(el.value,app.querySelector('.filter.selected').dataset.action.split(':')[1]);
     if(el.name==='amount'){editingAmount=true;error('amount','');updateAmount();}
     if(['sale','paidNow'].includes(el.name))updateSale();
-    if(el.name==='corrected'){const value=parseVND(el.value);text('[data-correction-difference]',value===null?'—':money(value-150000));}
+    if(el.name==='corrected'){const value=parseVND(el.value);text('[data-correction-difference]',value===null?'—':changeLabel(value-150000));}
     if(el.name==='reminderDraft'){state.reminder.message=el.value;persist();}
   });
   app.addEventListener('change',event=>{
@@ -410,6 +524,6 @@
   document.getElementById('toggle-network')?.addEventListener('click',()=>{state.online=!state.online;persist();updateNetwork();toast(state.online?'Đã có mạng.':'Không có mạng.');});
   document.getElementById('reset-demo')?.addEventListener('click',()=>chooseScenario(state.scenario));
   window.addEventListener('hashchange',()=>{const target=location.hash.slice(1);if(manifest.some(s=>s.code===target))show(target,{replace:true});});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){hideMoney();if(screen==='w02')renderHistory(false);if(screen==='w08')show('w02',{replace:true});}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){hideMoney();if(screen==='w02')renderHistory(false);if(screen==='w08')show('w02',{replace:true,hide:true});}});
   const requested=location.hash.slice(1);show(manifest.some(s=>s.code===requested)?requested:'w01',{replace:true});
 })();

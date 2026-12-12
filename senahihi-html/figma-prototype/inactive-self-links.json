@@ -24,7 +24,7 @@
   {
     "screen": "w12",
     "action": "go:w12",
-    "label": "Không có mạng · 2 khoản chờ",
+    "label": "Mất mạng · 2 khoản chưa gửi",
     "x": 0,
     "y": 92.8,
     "width": 390,

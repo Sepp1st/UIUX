@@ -37,3 +37,52 @@ button,input,textarea,select{font:inherit} button,a,input,textarea,select{-webki
 @media print{.board-header,.board-footer,.board-tabs,.group-heading,.artboard-label{display:none}.board-main{max-width:none;padding:0}.screen-grid{display:block}.artboard{page-break-after:always;break-after:page}.artboard .phone{box-shadow:none;border-radius:0}.board{background:white}}
 
 .phone[data-screen=w05] .receipt{margin-top:12px}.phone[data-screen=w05] .data-row.total{margin-top:8px;padding-top:10px}
+
+/* Sổ Chợ — show what changes the debt and what actually came in. */
+.day-label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px}
+.day-label svg{width:18px;height:18px}
+.phone .summary-primary{margin:10px 0 0;padding:16px 18px;border-radius:16px}
+.phone .summary-primary :is(h2,h4){font-size:16px;letter-spacing:-.2px;color:white}
+.phone .summary-primary .value{font-size:35px;line-height:1.25;margin:5px 0 12px}
+.day-lines{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 8px;font-size:15px;line-height:1.5;align-items:baseline}
+.day-lines dt{color:var(--muted)}.day-lines dd{margin:0;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.summary-primary .day-lines{border-top:1px solid #52868d;padding-top:10px}
+.summary-primary dt{color:#e0f2f2}
+.day-block{padding:15px 0 13px;border-bottom:1px solid var(--line)}
+.day-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;margin-bottom:7px}
+.phone .day-head :is(h2,h4){font-size:16px;line-height:1.45;letter-spacing:-.35px}
+.day-head strong{font-size:20px;line-height:1.4;letter-spacing:-.6px;color:var(--green);font-weight:600}
+.day-head .incomplete{font-size:15px;color:var(--amber);letter-spacing:0}
+.phone p.day-warning{color:var(--amber);font-size:14px;margin-top:8px}
+.day-entries{max-height:50vh;overflow:auto}.day-entry{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.phone .balance-card .icon-button{display:flex;width:auto;gap:6px;font-size:14px;padding:0 8px;margin:-8px -6px}
+.balance-card .card-top{font-size:16px;color:white}
+.phone .entry-screen .small,.entry-screen .balance-preview .small{font-size:14px}
+.phone .action-tile{padding:16px 8px;gap:6px}.phone .action-tile svg{width:20px}
+.phone .customer-note,.phone .customer-name,.customer-identity>div,.phone .message-card,.phone .reason,.phone .backup-card{overflow-wrap:anywhere;min-width:0}
+.phone .balance-preview strong,.phone .balance-card .balance-value,.private-balance .value,.day-head strong,.summary-primary .value,.day-lines dd{font-variant-numeric:tabular-nums}
+.phone .balance-preview>div{min-width:0;overflow-wrap:anywhere}
+.phone .summary-primary .value,.phone .balance-card .balance-value,.phone .private-balance .value{overflow-wrap:anywhere;white-space:normal}
+.phone .conflict-comparison .small.strong:first-child{min-height:44px}
+.phone .filter{padding-inline:12px}.phone .customer-row{min-height:76px;padding:12px 0}
+.phone .dialog{max-height:94%;overflow:auto}
+.phone .message-card textarea{min-height:140px}
+@media(max-width:370px){.phone .balance-preview{gap:6px;padding-inline:8px}.phone .action-tile{font-size:14px}.phone .day-head strong{font-size:18px}.phone .filters{gap:5px}.phone .filter{padding-inline:8px}.phone .day-lines{font-size:14px}.phone .conflict-comparison .amount{font-size:19px}.phone .conflict-comparison .small.strong:first-child{min-height:62px}}
+.phone .balance-card .icon-button{margin-right:0;padding-right:0}
+.phone[data-screen=w09] .field{margin-bottom:12px}
+.phone[data-screen=w09] .top24{margin-top:12px}
+.phone[data-screen=w09] .field textarea{min-height:76px;height:76px}
+.phone[data-screen=w09] .audit-box{padding:11px 14px}
+.phone[data-screen=w09] .top16{margin-top:10px}
+.phone[data-screen=w15] .receipt-icon{width:56px;height:56px;margin-bottom:12px}
+.phone[data-screen=w18] .backup-card{padding:12px 14px;margin:0 0 12px}
+.phone[data-screen=w18] .check-list{gap:8px;margin-top:8px}
+.phone[data-screen=w18] .top24{margin-top:12px}
+.phone[data-screen=w19] .menu-row{min-height:52px;padding:9px 0}
+.phone[data-screen=w19] .profile-panel{margin:0 0 10px;padding:12px}
+.phone[data-screen=w19] .rule{margin:9px 0}
+.phone[data-screen=w19] .setting-row{padding:10px 0}
+.phone[data-screen=w16] .day-head strong.incomplete{font-size:14px}
+.phone[data-screen=w16] .day-block:has(.incomplete){padding:8px 0}
+
+.phone .toast{pointer-events:none}

@@ -15,7 +15,7 @@
   },
   {
     "code": "w03",
-    "title": "Ghi nợ",
+    "title": "Ghi thêm nợ",
     "scenario": "T02 · SC02 / UF02",
     "actor": "Chị Thảo",
     "stall": "Sạp chị Thảo"
@@ -29,28 +29,28 @@
   },
   {
     "code": "w05",
-    "title": "Đã lưu",
+    "title": "Phiếu ghi sổ",
     "scenario": "T02 / T03 · Biên nhận cục bộ",
     "actor": "Chị Thảo",
     "stall": "Sạp chị Thảo"
   },
   {
     "code": "w06",
-    "title": "Chưa lưu được",
+    "title": "Lỗi khi lưu",
     "scenario": "T02 / T03 · Lỗi lưu dữ liệu",
     "actor": "Chị Thảo",
     "stall": "Sạp chị Thảo"
   },
   {
     "code": "w07",
-    "title": "Nhận tiền",
+    "title": "Khách trả nợ",
     "scenario": "T03 · SC03 / UF03",
     "actor": "Hiếu",
     "stall": "Sạp chị Thảo"
   },
   {
     "code": "w08",
-    "title": "Đối chiếu",
+    "title": "Xem sổ cùng khách",
     "scenario": "T04 · SC04 / UF04",
     "actor": "Hiếu",
     "stall": "Sạp chị Thảo"
@@ -78,14 +78,14 @@
   },
   {
     "code": "w12",
-    "title": "Đồng bộ",
+    "title": "Cập nhật sổ",
     "scenario": "T07 · SC07 / UF07A",
     "actor": "Chú Bảy",
     "stall": "Sạp hải sản Bảy"
   },
   {
     "code": "w13",
-    "title": "Hai khoản nghi trùng",
+    "title": "Có ghi trùng không?",
     "scenario": "T07 · SC07 / UF07B",
     "actor": "Chú Bảy",
     "stall": "Sạp hải sản Bảy"
@@ -99,7 +99,7 @@
   },
   {
     "code": "w15",
-    "title": "Tin nhắn nháp",
+    "title": "Tin nhắn chưa gửi",
     "scenario": "T08 · Nhánh ngoại tuyến",
     "actor": "Chị Thảo",
     "stall": "Sạp chị Thảo"
@@ -113,7 +113,7 @@
   },
   {
     "code": "w17",
-    "title": "Sao lưu",
+    "title": "Sao lưu sổ",
     "scenario": "T10 · SC10 / UF10A",
     "actor": "Chú Bảy",
     "stall": "Sạp hải sản Bảy"

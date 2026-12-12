@@ -55,12 +55,16 @@ function visibleText(frame){const out=[];function walk(n,ox,oy,clip){const r={x:
  console.log('PASS: all 22 scenes contain explicit visible paints, finite geometry and resolved vector colors');
  const f=fixture(),r=await rebuildSenaHiHi(f.api,config,scenes);
  assert.equal(r.frames,22);assert.equal(r.links,LINK_COUNT);assert.equal(f.emptyImport.children.length,0,'source import was changed');
- assert.equal(f.parsedSvg,76,'duplicate SVG icons should be cloned');
+ const uniqueSvg=new Set(scenes.flatMap(s=>flatten(s.root)).filter(n=>n.type==='svg').map(n=>n.svg)).size;
+ assert.equal(f.parsedSvg,uniqueSvg,'duplicate SVG icons should be cloned');
  const firstShown=f.notices.findIndex(m=>m.startsWith('W01 đã dựng xong'));
  const secondStart=f.notices.findIndex(m=>m.startsWith('Đang dựng W02'));
  assert(firstShown>0&&secondStart>firstShown,'show W01 before rendering the remaining screens');
  const section=f.nodes.get(r.sectionId);assert.equal(section.children.length,22);
  for(const frame of section.children){const s=scenes.find(s=>s.code===frame.getPluginData('screen'));assert(visibleText(frame).includes(s.title),`${s.code}: title is outside the visible screen`);}
+ const receipt=visibleText(section.children[4]),summary=visibleText(section.children[15]);
+ assert(receipt.includes('Đã lưu')&&!receipt.includes('Đã lưu trên'));
+ for(const label of ['Tổng nợ của tất cả khách','320.000 ₫','Tiền bán hàng hôm nay','400.000 ₫','Tiền đã thu hôm nay','180.000 ₫'])assert(summary.includes(label),label);
  const w01=section.children[0],w01Text=visibleText(w01);
  for(const label of ['Khách hàng','Bà Tư','Giỏ đỏ','Thêm khách mới'])assert(w01Text.includes(label),`W01 paint/clip hides ${label}`);
  assert.equal(f.page.selection[0],w01);assert.equal(f.page.flowStartingPoints[0].nodeId,w01.id);assert(f.page.flowStartingPoints.some(f=>f.name==='User flow'));assert(f.page.flowStartingPoints.some(f=>f.nodeId==='old:flow'));
@@ -74,7 +78,7 @@ function visibleText(frame){const out=[];function walk(n,ox,oy,clip){const r={x:
  assert([...legacy.nodes.values()].every(n=>typeof n.name==='string'));
  console.log('PASS: legacy SVG name objects reproduce the reported input and are safely normalized before the Figma setter');
  const fail=fixture(10),oldFlows=JSON.stringify(fail.page.flowStartingPoints);await assert.rejects(rebuildSenaHiHi(fail.api,config,scenes),/native wiring interrupted/);assert.equal(fail.page.children.length,2);assert.equal(JSON.stringify(fail.page.flowStartingPoints),oldFlows);
- const pending=fail.page.selection[0].parent;assert.equal(pending.getPluginData('senahihi-rendered-native-v2'),'rendered');assert.equal(pending.children.length,22);
+ const pending=fail.page.selection[0].parent;assert.equal(pending.getPluginData('socho-rendered-native-v3'),'rendered');assert.equal(pending.children.length,22);
  const partialSvg=fail.parsedSvg;const resumed=await rebuildSenaHiHi(fail.api,config,[],{onlyWire:true});
  assert.equal(resumed.sectionId,pending.id);assert.equal(resumed.links,LINK_COUNT);assert.equal(fail.parsedSvg,partialSvg,'resume must not rebuild the UI');
  assert.equal(pending.children.reduce((count,frame)=>count+frame.children.filter(n=>n.getPluginData('senahihi-link')).length,0),LINK_COUNT,'resume must not duplicate hotspots');
@@ -86,7 +90,7 @@ function visibleText(frame){const out=[];function walk(n,ox,oy,clip){const r={x:
  assert.equal(stalledFonts.page.children.length,1);assert(stalledFonts.notices.some(m=>m.includes('Đang đọc danh sách font')));
  const stalledLink=fixture(0,'async-modern');stalledLink.api.createRectangle=(()=>{const create=stalledLink.api.createRectangle;return()=>{const n=create();n.setReactionsAsync=()=>new Promise(()=>{});return n;};})();
  await assert.rejects(rebuildSenaHiHi(stalledLink.api,config,scenes,{timeoutMs:25}),/Nối nút W01/);assert.equal(stalledLink.page.children.length,2);
- console.log('PASS: pending font/link promises time out with a named stage; W01 appears early and repeated SVG parsing drops from 264 to 76');
+ console.log('PASS: pending font/link promises time out with a named stage; W01 appears early and repeated SVGs are cloned');
  for(const mode of ['sync-legacy','async-modern','async-legacy']){
   const compatible=fixture(0,mode),out=await rebuildSenaHiHi(compatible.api,config,scenes);
   assert.equal(out.reactionMode,mode);assert.equal(out.links,LINK_COUNT);
@@ -102,7 +106,7 @@ function visibleText(frame){const out=[];function walk(n,ox,oy,clip){const r={x:
    figma:packaged.api,setTimeout,clearTimeout,console,print(){}
  });
  assert.equal(packaged.page.selection[0].getPluginData('screen'),'w01');
- assert.equal(packaged.parsedSvg,76);
+ assert.equal(packaged.parsedSvg,uniqueSvg);
  const packagedSection=packaged.page.selection[0].parent;
  assert.equal(packagedSection.children.length,22);
  assert.equal(packagedSection.getPluginData('linkCount'),String(LINK_COUNT));
