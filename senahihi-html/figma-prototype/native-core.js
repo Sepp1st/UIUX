@@ -1,9 +1,22 @@
 // Explicit Figma drawing; does not clone imported frames or use their clipping/coordinates.
-function senaHiHiErrorText(error){
-  if(typeof error==='string'&&error)return error;
-  try{if(error&&typeof error.message==='string'&&error.message)return error.message;}catch(_){}
-  try{const json=JSON.stringify(error);if(json&&json!=='{}')return json;}catch(_){}
-  try{const value=String(error);if(value&&value!=='[object Object]')return 'API trả lỗi: '+value;}catch(_){}
+function senaHiHiErrorText(error) {
+  if (typeof error === 'string' && error.length > 0) {
+    return error;
+  }
+  try {
+    if (error && typeof error.message === 'string' && error.message) {
+      return error.message;
+    }
+    var details = JSON.stringify(error);
+    if (details && details !== '{}') {
+      return details;
+    }
+  } catch (readError) {
+    return 'API trả lỗi không đọc được';
+  }
+  if (error === undefined) {
+    return 'API trả lỗi: undefined';
+  }
   return 'API trả lỗi không có thông báo';
 }
 async function rebuildSenaHiHi(figma,config,scenes,runOptions={}){
@@ -21,9 +34,9 @@ async function rebuildSenaHiHi(figma,config,scenes,runOptions={}){
   }
   async function timed(label,work){
     let timer;
-    try{return await Promise.race([Promise.resolve().then(work),new Promise((_,reject)=>{
+    try{return await Promise.race([Promise.resolve().then(work),new Promise((unusedResolve,reject)=>{
       timer=setTimeout(()=>reject(Error(label+': chờ quá '+Math.round(timeoutMs/1000)+' giây.')),timeoutMs);
-    })]);}finally{if(timer!==undefined){try{clearTimeout(timer);}catch(_){}}}
+    })]);}finally{if(timer!==undefined){try{clearTimeout(timer);}catch(clearError){ timer = undefined; }}}
   }
   report('Đã bắt đầu Sổ Chợ. Đang kiểm tra dữ liệu…');
   await pause();

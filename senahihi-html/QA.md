@@ -1,3 +1,7 @@
+## Scripter v3.1
+
+Mã đầy đủ và mã nối lại đã biên dịch với TypeScript 3.7.5 từ mã nguồn Scripter (rsms/scripter, 2e0444a), chạy với QuickJS và API Figma mô phỏng. Cả hai chọn W01 và có 22 màn, 114 liên kết. Chưa tái hiện được lỗi “expecting ';'” với tệp gốc trong môi trường này. Bản 3.1 đổi cách đọc lỗi và nén dữ liệu để giảm kích thước mã cần dán. Section v3 đã dựng vẫn được nhận diện.
+
 # Kiểm tra Sổ Chợ v3 · 12/12/2026
 
 - Chrome hiển thị đủ 22 khung 390 × 844. Không khung nào phải cuộn để xem hết dữ liệu mẫu tĩnh.

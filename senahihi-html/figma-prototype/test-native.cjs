@@ -102,6 +102,9 @@ function visibleText(frame){const out=[];function walk(n,ox,oy,clip){const r={x:
  console.log('PASS: all four documented API/shape combinations work; undefined/string rejections retain full method and destination context');
  const packaged=fixture(),script=fs.readFileSync(__dirname+'/scripter.js','utf8');
  assert(script.includes('const senaHiHiScenes=JSON.parse('),'serialized scenes should not be a large inferred TypeScript object literal');
+ const dataScript=script.slice(0,script.lastIndexOf('try {'));
+ const decoded=vm.runInNewContext(dataScript+'\nJSON.stringify([senaHiHiConfig,senaHiHiScenes]);');
+ assert.deepEqual(JSON.parse(decoded),[config,scenes],'the packed script must retain all original text, SVGs, positions and routes');
  await vm.runInNewContext('(async()=>{\n'+script+'\n})()',{
    figma:packaged.api,setTimeout,clearTimeout,console,print(){}
  });
