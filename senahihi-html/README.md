@@ -2,9 +2,15 @@
 
 Bản v3 gồm 22 màn hình tiếng Việt, mỗi màn có kích thước 390 × 844 px.
 
-## Video demo
+## Phim giới thiệu Sổ Chợ
 
-[Xem video Sổ Chợ](demo-video/SoCho-Demo-90s-English.mp4) hoặc mở [trình phát](demo-video/index.html). Video dài 90 giây, 1080p, 30 fps. Màn hình ở giữa, chú thích tiếng Anh ở dưới, có nhạc nền và hiệu ứng. Phần tổng kết ngày bắt đầu ở giây 72. Video được quay từ prototype HTML với dữ liệu mẫu. Kết quả kiểm tra nằm trong [video-qa-socho.json](demo-video/video-qa-socho.json).
+[Mở trình phát](demo-video/index.html) để xem một buổi sáng ở sạp, từ lúc tìm đúng khách đến khi xem số tiền đã thu. Phim dài 90 giây, có nhạc và chú thích tiếng Anh. Tải [bản ngang dùng khi thuyết trình](demo-video/launch/SoCho-Launch-90s-wide.mp4), [bản dọc](demo-video/launch/SoCho-Launch-90s-vertical.mp4) hoặc [bản vuông](demo-video/launch/SoCho-Launch-90s-square.mp4).
+
+[Xem riêng phần nhận tiền và đối chiếu](demo-video/launch/SoCho-Launch-90s-payment.mp4). Phiếu đã lưu xuất hiện từ giây 46 đến giây 52 của phim.
+
+## Video demo cũ
+
+[Xem bản demo cũ](demo-video/SoCho-Demo-90s-English.mp4). Video dài 90 giây, 1080p, 30 fps. Màn hình ở giữa, chú thích tiếng Anh ở dưới, có nhạc nền và hiệu ứng. Phần tổng kết ngày bắt đầu ở giây 72. Video được quay từ prototype HTML với dữ liệu mẫu. Kết quả kiểm tra nằm trong [video-qa-socho.json](demo-video/video-qa-socho.json).
 
 ## Mở tệp nào?
 

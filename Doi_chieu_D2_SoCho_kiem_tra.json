@@ -1,0 +1,42 @@
+{
+  "tested_at": "2026-12-10T14:45:31.752Z",
+  "environment": "Headless Google Chrome with Playwright; isolated browser storage",
+  "results": [
+    {
+      "check": "Tìm tên không dấu và mở tài khoản với số dư ẩn",
+      "result": "pass"
+    },
+    {
+      "check": "Chặn 0; ghi 100.000 một lần; còn 300.000; giữ sau tải lại",
+      "result": "pass"
+    },
+    {
+      "check": "Nhận 50.000 trên khoản nợ 300.000 còn 250.000",
+      "result": "pass"
+    },
+    {
+      "check": "Đề xuất sửa chờ duyệt; helper không mở được màn duyệt",
+      "result": "pass"
+    },
+    {
+      "check": "HTML W22 có đầy đủ tin nhắn; nút gửi ghi rõ chưa nối kênh gửi",
+      "result": "pass",
+      "scope": "UI simulation, no external send"
+    },
+    {
+      "check": "Offline giữ nháp; có mạng lại không tự gửi",
+      "result": "pass"
+    },
+    {
+      "check": "W16 có ba số liệu tách biệt của bộ ví dụ ngày 30/11",
+      "result": "pass",
+      "scope": "Fixed demonstration fixture; not a live report"
+    },
+    {
+      "check": "Chủ sạp giữ hai khoản thực; sync mô phỏng chuyển sang acknowledged",
+      "result": "pass",
+      "scope": "No second device or backend involved"
+    }
+  ],
+  "page_errors": []
+}

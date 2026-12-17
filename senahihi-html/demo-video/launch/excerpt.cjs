@@ -1,0 +1,15 @@
+const {execFileSync}=require('node:child_process'),assert=require('node:assert/strict');
+const ffmpeg=require('@ffmpeg-installer/ffmpeg').path,probe=require('@ffprobe-installer/ffprobe').path;
+const plan=require('./edit-plan.json');
+const start=plan.shots.find(s=>s.shot==='repay').frame/plan.fps;
+const end=plan.shots.find(s=>s.shot==='wrong').frame/plan.fps;
+const duration=end-start;
+const source='SoCho-Launch-90s-wide.mp4',clip='SoCho-Launch-90s-payment.mp4';
+execFileSync(ffmpeg,['-v','error','-y','-ss',String(start),'-i',source,'-t',String(duration),'-af','afade=t=in:d=0.15,afade=t=out:st='+(duration-.3)+':d=0.3','-c:v','libx264','-preset','veryfast','-crf','16','-threads','4','-c:a','aac','-b:a','224k','-movflags','+faststart','-metadata','title=Sổ Chợ | Payment and review',clip]);
+const {streams:[v,a]}=JSON.parse(execFileSync(probe,['-v','error','-of','json','-show_streams',clip]));
+assert.equal(+v.nb_frames,duration*30);
+assert(Math.abs(a.duration-duration)<.06);
+assert.equal(v.width,1920);assert.equal(v.height,1080);
+console.log(clip,duration,'s',v.nb_frames,'frames');
+const filter="select='eq(n,1470)+eq(n,1710)+eq(n,2220)+eq(n,2550)',scale=600:-2,tile=2x2";
+execFileSync(ffmpeg,['-v','error','-y','-i',source,'-vf',filter,'-q:v','2','-frames:v','1','preview.jpg']);

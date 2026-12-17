@@ -1,0 +1,817 @@
+{
+  "title": "Sổ Chợ | A morning at the market",
+  "fps": 30,
+  "frames": 2700,
+  "bpm": 120,
+  "offset": 0,
+  "framesPerBeat": 15,
+  "beats": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165,
+    180,
+    195,
+    210,
+    225,
+    240,
+    255,
+    270,
+    285,
+    300,
+    315,
+    330,
+    345,
+    360,
+    375,
+    390,
+    405,
+    420,
+    435,
+    450,
+    465,
+    480,
+    495,
+    510,
+    525,
+    540,
+    555,
+    570,
+    585,
+    600,
+    615,
+    630,
+    645,
+    660,
+    675,
+    690,
+    705,
+    720,
+    735,
+    750,
+    765,
+    780,
+    795,
+    810,
+    825,
+    840,
+    855,
+    870,
+    885,
+    900,
+    915,
+    930,
+    945,
+    960,
+    975,
+    990,
+    1005,
+    1020,
+    1035,
+    1050,
+    1065,
+    1080,
+    1095,
+    1110,
+    1125,
+    1140,
+    1155,
+    1170,
+    1185,
+    1200,
+    1215,
+    1230,
+    1245,
+    1260,
+    1275,
+    1290,
+    1305,
+    1320,
+    1335,
+    1350,
+    1365,
+    1380,
+    1395,
+    1410,
+    1425,
+    1440,
+    1455,
+    1470,
+    1485,
+    1500,
+    1515,
+    1530,
+    1545,
+    1560,
+    1575,
+    1590,
+    1605,
+    1620,
+    1635,
+    1650,
+    1665,
+    1680,
+    1695,
+    1710,
+    1725,
+    1740,
+    1755,
+    1770,
+    1785,
+    1800,
+    1815,
+    1830,
+    1845,
+    1860,
+    1875,
+    1890,
+    1905,
+    1920,
+    1935,
+    1950,
+    1965,
+    1980,
+    1995,
+    2010,
+    2025,
+    2040,
+    2055,
+    2070,
+    2085,
+    2100,
+    2115,
+    2130,
+    2145,
+    2160,
+    2175,
+    2190,
+    2205,
+    2220,
+    2235,
+    2250,
+    2265,
+    2280,
+    2295,
+    2310,
+    2325,
+    2340,
+    2355,
+    2370,
+    2385,
+    2400,
+    2415,
+    2430,
+    2445,
+    2460,
+    2475,
+    2490,
+    2505,
+    2520,
+    2535,
+    2550,
+    2565,
+    2580,
+    2595,
+    2610,
+    2625,
+    2640,
+    2655,
+    2670,
+    2685
+  ],
+  "halfBeats": [
+    8,
+    23,
+    38,
+    53,
+    68,
+    83,
+    98,
+    113,
+    128,
+    143,
+    158,
+    173,
+    188,
+    203,
+    218,
+    233,
+    248,
+    263,
+    278,
+    293,
+    308,
+    323,
+    338,
+    353,
+    368,
+    383,
+    398,
+    413,
+    428,
+    443,
+    458,
+    473,
+    488,
+    503,
+    518,
+    533,
+    548,
+    563,
+    578,
+    593,
+    608,
+    623,
+    638,
+    653,
+    668,
+    683,
+    698,
+    713,
+    728,
+    743,
+    758,
+    773,
+    788,
+    803,
+    818,
+    833,
+    848,
+    863,
+    878,
+    893,
+    908,
+    923,
+    938,
+    953,
+    968,
+    983,
+    998,
+    1013,
+    1028,
+    1043,
+    1058,
+    1073,
+    1088,
+    1103,
+    1118,
+    1133,
+    1148,
+    1163,
+    1178,
+    1193,
+    1208,
+    1223,
+    1238,
+    1253,
+    1268,
+    1283,
+    1298,
+    1313,
+    1328,
+    1343,
+    1358,
+    1373,
+    1388,
+    1403,
+    1418,
+    1433,
+    1448,
+    1463,
+    1478,
+    1493,
+    1508,
+    1523,
+    1538,
+    1553,
+    1568,
+    1583,
+    1598,
+    1613,
+    1628,
+    1643,
+    1658,
+    1673,
+    1688,
+    1703,
+    1718,
+    1733,
+    1748,
+    1763,
+    1778,
+    1793,
+    1808,
+    1823,
+    1838,
+    1853,
+    1868,
+    1883,
+    1898,
+    1913,
+    1928,
+    1943,
+    1958,
+    1973,
+    1988,
+    2003,
+    2018,
+    2033,
+    2048,
+    2063,
+    2078,
+    2093,
+    2108,
+    2123,
+    2138,
+    2153,
+    2168,
+    2183,
+    2198,
+    2213,
+    2228,
+    2243,
+    2258,
+    2273,
+    2288,
+    2303,
+    2318,
+    2333,
+    2348,
+    2363,
+    2378,
+    2393,
+    2408,
+    2423,
+    2438,
+    2453,
+    2468,
+    2483,
+    2498,
+    2513,
+    2528,
+    2543,
+    2558,
+    2573,
+    2588,
+    2603,
+    2618,
+    2633,
+    2648,
+    2663,
+    2678,
+    2693
+  ],
+  "hits": {
+    "reveal": 240,
+    "digits": [
+      750,
+      780,
+      810,
+      840
+    ],
+    "save": 1020,
+    "payment": 1380,
+    "approval": 2085,
+    "morningTotals": 2190,
+    "brand": 2580
+  },
+  "retimes": [],
+  "fullPhone": {
+    "start": 300,
+    "endExclusive": 2520,
+    "cues": [
+      {
+        "frame": 300,
+        "name": "home",
+        "target": "search-box",
+        "tapFrame": 345
+      },
+      {
+        "frame": 345,
+        "name": "found",
+        "target": "search-box"
+      },
+      {
+        "frame": 390,
+        "name": "found",
+        "target": "customer:tu",
+        "tapFrame": 480
+      },
+      {
+        "frame": 480,
+        "name": "private",
+        "target": "balance-card"
+      },
+      {
+        "frame": 540,
+        "name": "private",
+        "target": "reveal",
+        "tapFrame": 570
+      },
+      {
+        "frame": 570,
+        "name": "open",
+        "target": "balance-card"
+      },
+      {
+        "frame": 645,
+        "name": "open",
+        "target": "new-debt",
+        "tapFrame": 690
+      },
+      {
+        "frame": 690,
+        "name": "blank",
+        "target": "amount-entry",
+        "tapFrame": 750
+      },
+      {
+        "frame": 750,
+        "name": "one",
+        "target": "amount-entry",
+        "tapFrame": 780
+      },
+      {
+        "frame": 780,
+        "name": "oneK",
+        "target": "amount-entry",
+        "tapFrame": 810
+      },
+      {
+        "frame": 810,
+        "name": "tenK",
+        "target": "amount-entry",
+        "tapFrame": 840
+      },
+      {
+        "frame": 840,
+        "name": "debt",
+        "target": "amount-entry"
+      },
+      {
+        "frame": 885,
+        "name": "debt",
+        "target": "balance-preview"
+      },
+      {
+        "frame": 975,
+        "name": "debt",
+        "target": "save-debt",
+        "tapFrame": 1020
+      },
+      {
+        "frame": 1020,
+        "name": "saved",
+        "target": [
+          95,
+          190,
+          200,
+          104
+        ]
+      },
+      {
+        "frame": 1065,
+        "name": "saved",
+        "target": [
+          23,
+          510,
+          344,
+          65
+        ]
+      },
+      {
+        "frame": 1110,
+        "name": "saved",
+        "target": "go:w02",
+        "tapFrame": 1155
+      },
+      {
+        "frame": 1155,
+        "name": "afterDebt",
+        "target": "new-payment",
+        "tapFrame": 1200
+      },
+      {
+        "frame": 1200,
+        "name": "payBlank",
+        "target": "amount:50.000",
+        "tapFrame": 1245
+      },
+      {
+        "frame": 1245,
+        "name": "pay",
+        "target": "amount-entry"
+      },
+      {
+        "frame": 1290,
+        "name": "pay",
+        "target": [
+          210,
+          412,
+          155,
+          70
+        ]
+      },
+      {
+        "frame": 1335,
+        "name": "pay",
+        "target": "save-payment",
+        "tapFrame": 1380
+      },
+      {
+        "frame": 1380,
+        "name": "paid",
+        "target": [
+          95,
+          190,
+          200,
+          104
+        ]
+      },
+      {
+        "frame": 1440,
+        "name": "paid",
+        "target": [
+          26,
+          389,
+          338,
+          186
+        ]
+      },
+      {
+        "frame": 1515,
+        "name": "paid",
+        "target": "go:w02",
+        "tapFrame": 1560
+      },
+      {
+        "frame": 1560,
+        "name": "afterPay",
+        "target": "go:w08",
+        "tapFrame": 1620
+      },
+      {
+        "frame": 1620,
+        "name": "history",
+        "target": [
+          20,
+          462,
+          350,
+          128
+        ]
+      },
+      {
+        "frame": 1680,
+        "name": "history",
+        "target": [
+          20,
+          604,
+          350,
+          131
+        ]
+      },
+      {
+        "frame": 1740,
+        "name": "error",
+        "target": "audit-box"
+      },
+      {
+        "frame": 1800,
+        "name": "error",
+        "target": "field"
+      },
+      {
+        "frame": 1845,
+        "name": "error",
+        "target": "propose-correction",
+        "tapFrame": 1890
+      },
+      {
+        "frame": 1890,
+        "name": "approve",
+        "target": "comparison"
+      },
+      {
+        "frame": 1950,
+        "name": "approve",
+        "target": [
+          207,
+          278,
+          160,
+          92
+        ]
+      },
+      {
+        "frame": 1995,
+        "name": "approve",
+        "target": [
+          20,
+          435,
+          350,
+          130
+        ]
+      },
+      {
+        "frame": 2040,
+        "name": "approve",
+        "target": "approve-correction",
+        "tapFrame": 2085
+      },
+      {
+        "frame": 2085,
+        "name": "fixed",
+        "target": "balance-card"
+      },
+      {
+        "frame": 2145,
+        "name": "fixed",
+        "target": "go:w16",
+        "tapFrame": 2190
+      },
+      {
+        "frame": 2190,
+        "name": "day",
+        "target": null
+      },
+      {
+        "frame": 2250,
+        "name": "day",
+        "target": "day-block"
+      },
+      {
+        "frame": 2340,
+        "name": "day",
+        "target": "day-block#1"
+      },
+      {
+        "frame": 2430,
+        "name": "day",
+        "target": "summary-primary"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "shot": "market",
+      "frame": 0,
+      "endExclusive": 60
+    },
+    {
+      "shot": "same",
+      "frame": 60,
+      "endExclusive": 120
+    },
+    {
+      "shot": "which",
+      "frame": 120,
+      "endExclusive": 180,
+      "wipeFromFrame": 111,
+      "wipeColor": "#ffca59"
+    },
+    {
+      "shot": "basket",
+      "frame": 180,
+      "endExclusive": 240
+    },
+    {
+      "shot": "brand",
+      "frame": 240,
+      "endExclusive": 300,
+      "wipeFromFrame": 231,
+      "wipeColor": "#ec502f"
+    },
+    {
+      "shot": "search",
+      "frame": 300,
+      "endExclusive": 390
+    },
+    {
+      "shot": "find",
+      "frame": 390,
+      "endExclusive": 480
+    },
+    {
+      "shot": "privacy",
+      "frame": 480,
+      "endExclusive": 570
+    },
+    {
+      "shot": "show",
+      "frame": 570,
+      "endExclusive": 660
+    },
+    {
+      "shot": "credit",
+      "frame": 660,
+      "endExclusive": 735,
+      "wipeFromFrame": 651,
+      "wipeColor": "#ffca59"
+    },
+    {
+      "shot": "type",
+      "frame": 735,
+      "endExclusive": 885
+    },
+    {
+      "shot": "before",
+      "frame": 885,
+      "endExclusive": 1020
+    },
+    {
+      "shot": "saved",
+      "frame": 1020,
+      "endExclusive": 1155
+    },
+    {
+      "shot": "repay",
+      "frame": 1155,
+      "endExclusive": 1290,
+      "wipeFromFrame": 1146,
+      "wipeColor": "#bceda4"
+    },
+    {
+      "shot": "remaining",
+      "frame": 1290,
+      "endExclusive": 1380
+    },
+    {
+      "shot": "received",
+      "frame": 1380,
+      "endExclusive": 1515
+    },
+    {
+      "shot": "reopen",
+      "frame": 1515,
+      "endExclusive": 1620
+    },
+    {
+      "shot": "history",
+      "frame": 1620,
+      "endExclusive": 1740
+    },
+    {
+      "shot": "wrong",
+      "frame": 1740,
+      "endExclusive": 1845,
+      "wipeFromFrame": 1731,
+      "wipeColor": "#ec502f"
+    },
+    {
+      "shot": "compare",
+      "frame": 1845,
+      "endExclusive": 1995
+    },
+    {
+      "shot": "review",
+      "frame": 1995,
+      "endExclusive": 2085
+    },
+    {
+      "shot": "corrected",
+      "frame": 2085,
+      "endExclusive": 2190
+    },
+    {
+      "shot": "daily",
+      "frame": 2190,
+      "endExclusive": 2250,
+      "wipeFromFrame": 2181,
+      "wipeColor": "#bceda4"
+    },
+    {
+      "shot": "sales",
+      "frame": 2250,
+      "endExclusive": 2340
+    },
+    {
+      "shot": "receipts",
+      "frame": 2340,
+      "endExclusive": 2430
+    },
+    {
+      "shot": "outstanding",
+      "frame": 2430,
+      "endExclusive": 2520
+    },
+    {
+      "shot": "morning",
+      "frame": 2520,
+      "endExclusive": 2580
+    },
+    {
+      "shot": "finish",
+      "frame": 2580,
+      "endExclusive": 2700,
+      "wipeFromFrame": 2571,
+      "wipeColor": "#ffca59"
+    }
+  ]
+}

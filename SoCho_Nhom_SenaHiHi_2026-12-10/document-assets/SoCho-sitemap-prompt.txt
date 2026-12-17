@@ -1,0 +1,5 @@
+Tool: built-in image_gen.imagegen
+Image: /home/gyga/Project/Personal/UI UX/document-assets/SoCho-sitemap.png
+
+Prompt:
+Use case: text-localization. Edit target: the attached academic sitemap diagram. Change ONLY the top rectangle's label from 'SenaHiHi · active stall ledger' to the exact Vietnamese product name and English descriptor 'Sổ Chợ · active stall ledger'. SenaHiHi is the authoring team, not the product. Preserve ALL other words, W01-W22 screen identifiers, boxes, connectors, bottom notes, typography, gray/white palette, positions and aspect ratio exactly. Do not redesign, crop, add icons, or change any other text. Render Sổ Chợ with correct Vietnamese accents, black bold sans serif, fitting on the same single line in the existing top box.

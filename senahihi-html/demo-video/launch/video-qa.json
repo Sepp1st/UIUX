@@ -1,0 +1,44 @@
+{
+  "square": {
+    "file": "SoCho-Launch-90s-square.mp4",
+    "w": 1080,
+    "h": 1080,
+    "frames": 2700,
+    "fps": 30,
+    "duration": 90,
+    "codec": "h264",
+    "audio": "aac",
+    "integratedLUFS": -15.7,
+    "peakDBTP": -1.6,
+    "bytes": 29043888,
+    "wholePhoneFramesChecked": 2220
+  },
+  "wide": {
+    "file": "SoCho-Launch-90s-wide.mp4",
+    "w": 1920,
+    "h": 1080,
+    "frames": 2700,
+    "fps": 30,
+    "duration": 90,
+    "codec": "h264",
+    "audio": "aac",
+    "integratedLUFS": -15.7,
+    "peakDBTP": -1.6,
+    "bytes": 46438021,
+    "wholePhoneFramesChecked": 2220
+  },
+  "vertical": {
+    "file": "SoCho-Launch-90s-vertical.mp4",
+    "w": 1080,
+    "h": 1920,
+    "frames": 2700,
+    "fps": 30,
+    "duration": 90,
+    "codec": "h264",
+    "audio": "aac",
+    "integratedLUFS": -15.7,
+    "peakDBTP": -1.6,
+    "bytes": 41866742,
+    "wholePhoneFramesChecked": 2220
+  }
+}

@@ -69,8 +69,8 @@ def amount_input(kind='debt', amount='100.000', before='200.000', after='300.000
     quick = ''.join(f'<button type="button" data-action="amount:{v}">{t}</button>' for t,v in chips)
     keys = ''.join(f'<button type="button" data-action="key:{k}" aria-label="{k}">{k}</button>' for k in '123456789')
     keys += '<button type="button" class="key-zeroes" data-action="key:000">000</button><button type="button" data-action="key:0">0</button><button type="button" class="key-special" data-action="key:delete" aria-label="Xóa chữ số cuối">'+icon('delete')+'</button>'
-    detail = f'<button class="details-link" type="button" data-action="go:w04">{icon("file-text")}<span class="fill">Chi tiết hàng bán</span>{icon("chevron-right")}</button>' if kind == 'debt' else ''
-    return f'''{customer_chip()}<div class="amount-entry"><label for="FIELD_amount">{label}</label><div class="amount-field"><input id="FIELD_amount" name="amount" type="text" inputmode="numeric" autocomplete="off" value="{amount}"><span>₫</span></div><p class="field-error" id="amount-error" data-error="amount" hidden></p></div>
+    detail = f'<button class="details-link" type="button" aria-label="Chi tiết hàng bán" data-action="go:w04">{icon("file-text")}<span class="fill">Chi tiết<span class="detail-subject"> hàng bán</span></span>{icon("chevron-right")}</button>' if kind == 'debt' else ''
+    return f'''{customer_chip()}<div class="amount-entry"><label for="FIELD_amount">{label}</label><div class="amount-field"><input id="FIELD_amount" name="amount" type="text" inputmode="none" autocomplete="off" value="{amount}"><span>₫</span></div><p class="field-error" id="amount-error" data-error="amount" hidden></p></div>
     <div class="quick-amounts">{quick}</div><div class="balance-preview"><div><span class="small muted">Nợ trước đó</span><strong data-balance-before>{before} ₫</strong></div>{icon('chevron-right')}<div class="result"><span class="small">{'Nợ sau khi ghi' if kind=='debt' else 'Còn nợ sau khi trả'}</span><strong data-balance-after>{after} ₫</strong></div></div>{detail}<div class="keypad" aria-label="Bàn phím số">{keys}</div>'''
 
 

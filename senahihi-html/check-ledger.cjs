@@ -32,6 +32,26 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
  await scenario('seafood');await click('go:w13');await click('keep-both');await click('go:w16');await total('balance','350.000 ₫');
  await scenario('reminder');await click('reminder-choice');assert.match(await get('[data-message-preview]'),/250.000/);
  await scenario('debt');await click('go:w19');await click('go:w17');const dl=page.waitForEvent('download');await click('export-backup');const file=await dl;await click('go:w18');assert(await el('[data-action=restore-backup]').isDisabled());await el('[name=backupFile]').setInputFiles(await file.path());await el('[data-restore-checks]').waitFor();await el('[name=restoreConsent]').check();await click('restore-backup');await el('[data-dialog-option="0"]').click();assert(await el('[data-screen=w17]').isVisible());
+ // Short handsets must expose the whole keypad before any scrolling or tap.
+ for(const mode of ['debt','payment']){
+  await scenario(mode);
+  if(await el('[data-dialog-option="0"]').count())await el('[data-dialog-option="0"]').click();
+  if(mode==='debt'){await click('customer:tu');await click('new-debt');}
+  for(const [width,height] of [[320,640],[360,640],[375,667],[360,689],[360,690],[390,720],[412,812],[390,844]]){
+   await page.setViewportSize({width,height});
+   const metrics=await el('.screen-body').evaluate(body=>{
+    const keys=[...body.querySelectorAll('.keypad button')];
+    const footer=body.nextElementSibling.getBoundingClientRect();
+    const reachable=keys.filter(key=>{
+     const r=key.getBoundingClientRect();
+     return r.height>=44 && r.bottom<=footer.top && key.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+    });
+    return [body.scrollHeight-body.clientHeight,body.scrollWidth-body.clientWidth,reachable.length,footer.bottom<=innerHeight+0.1];
+   });
+   assert.deepEqual(metrics,[0,0,12,true],mode+' '+width+'x'+height);
+  }
+ }
+ console.log('PASS all 12 keys and save fit on eight phone sizes for debt and payment');
  assert.deepEqual(errors,[]);console.log('PASS sample day, namesakes, duplicate review, reminder and backup restore');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
