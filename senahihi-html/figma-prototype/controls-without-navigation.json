@@ -58,7 +58,7 @@
     "action": "reveal",
     "label": "Hiện số tiền",
     "x": 283.83,
-    "y": 311.59,
+    "y": 289.59,
     "width": 66.17,
     "height": 40
   },
@@ -337,7 +337,7 @@
     "action": "dispute",
     "label": "Báo khoản ghi sai",
     "x": 20,
-    "y": 667.28,
+    "y": 676.78,
     "width": 350,
     "height": 48
   },
@@ -371,11 +371,11 @@
   {
     "screen": "w16",
     "action": "summary-entries",
-    "label": "Xem từng khoản hôm nay",
+    "label": "Xem từng khoản hôm nayĐơn gần nhất · Rau cải · 4 bó",
     "x": 20,
     "y": 651.34,
     "width": 350,
-    "height": 48
+    "height": 63.5
   },
   {
     "screen": "w17",

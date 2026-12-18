@@ -50,6 +50,7 @@ Các chỉ dẫn nằm trong tài liệu được coi là nội dung và ràng b
 - Khách có tên quen và ghi chú nhận diện. Số điện thoại không bắt buộc. Không gộp hai khách vì trùng tên.
 - Tên sạp và người ghi hiện trên mọi màn. Sổ Thảo và sổ Bảy dùng bộ dữ liệu độc lập; Hiếu không được cấp quyền sang sổ Bảy. Người phụ bán của Bảy là Hậu trong dữ liệu minh họa bổ sung.
 - Ghi nợ chỉ nhập phần còn thiếu. Chi tiết hàng bán là tùy chọn và phải thỏa tổng hàng − trả ngay = nợ mới.
+- Từ prototype v3.2, tên hàng và số lượng đã nhập ở W04 được giữ cùng giao dịch, hiện trong W05, W02, W08 và danh sách giao dịch của W16. Người bán có thể nhận ra đơn hàng khi đối chiếu mà không cần nhớ lại nội dung. W02 giữ các số tiền ở trạng thái ẩn cho tới khi người bán chọn Hiện. Các khoản ghi nhanh không có thông tin hàng hóa vẫn hợp lệ.
 - Ví dụ liên tiếp của Bà Tư: 200.000 + 100.000 − 50.000 = 250.000 ₫. Ví dụ sửa 150.000 thành 100.000 thuộc Chị Hai.
 - Số dư ẩn khi mở sổ, rời sổ hoặc đóng đối chiếu. Các lần điều chỉnh không xóa lịch sử ban đầu.
 - Hai khoản nghi trùng được đặt cạnh nhau để người xem đọc cả hai nguồn cùng lúc. Hai lần mua thực bằng tiền nhau vẫn được giữ.

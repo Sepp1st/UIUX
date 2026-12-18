@@ -1,0 +1,22 @@
+/* Item descriptions belong to each sale, including unbroken product codes. */
+.sale-goods {margin-top:4px;color:var(--green);font-size:15px;font-weight:500;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap}
+.sale-prices {display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:3px;color:var(--muted);font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+.sale-prices span {white-space:nowrap}
+[data-receipt-details]:not(:empty) {margin:3px 0 6px;padding:8px 10px;border-radius:10px;background:var(--green-soft)}
+[data-receipt-details] .sale-goods {margin:0}
+[data-day-goods] {display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:3px;font-size:13px;font-weight:400;color:var(--muted)}
+[data-action=summary-entries]:has([data-day-goods]:not([hidden])) {padding-block:10px}
+[data-review-history] .transaction {padding-block:10px}
+[data-account-history] .transaction {padding-block:12px}
+[data-screen=w08] .private-balance {margin:14px 0}
+.day-entry .sale-prices {margin-top:5px}
+@media(max-height:720px) {
+  [data-receipt-details]:not(:empty) {padding:6px 8px}
+  [data-screen=w05] .receipt .customer-chip {padding-bottom:6px;margin-bottom:5px}
+  [data-screen=w05] .receipt .data-row {padding-block:2px}
+}
+[data-screen=w02] .customer-identity {padding-block:10px}
+[data-screen=w02] .balance-card {margin:6px 0 12px;padding-block:16px}
+[data-screen=w02] .balance-value {margin-block:8px}
+[data-screen=w02] .section-label {margin-block:12px 4px}
+[data-account-history] > .data-row, [data-review-history] > .data-row {padding-block:7px;border-bottom:1px solid var(--line)}

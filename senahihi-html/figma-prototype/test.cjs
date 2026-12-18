@@ -39,7 +39,10 @@ const snapshot=n=>JSON.stringify({id:n.id,type:n.type,name:n.name,x:n.x,y:n.y,wi
 
   const f=fixture(),original=snapshot(f.section);
   const result=await connectSenaHiHi(f.api,config);
-  assert.equal(result.frames,22);assert.equal(result.links,119);
+  const inactive = require('./inactive-self-links.json');
+  assert.equal(inactive.length,5);
+  assert(inactive.every(link=>link.screen===link.to));
+  assert.equal(result.frames,22);assert.equal(result.links,119-inactive.length);
   assert.equal(snapshot(f.section),original,'source layers changed');
   const out=f.nodes.get(result.sectionId);
   assert.equal(out.children.length,22);
@@ -47,7 +50,7 @@ const snapshot=n=>JSON.stringify({id:n.id,type:n.type,name:n.name,x:n.x,y:n.y,wi
   assert.equal(f.page.selection[0].getPluginData('screen'),'w01');
   assert.equal(f.page.flowStartingPoints[0].nodeId,f.page.selection[0].id);
   assert.equal(f.page.flowStartingPoints.at(-1).name,'Existing flow');
-  console.log('PASS: 22 independent frames, 119 native reactions, W01 starts, original and existing flow preserved');
+  console.log('PASS: 22 independent frames, 114 native reactions, W01 starts, original and existing flow preserved');
 
   const before=snapshot(f.page),again=await connectSenaHiHi(f.api,config);
   assert.equal(again.reused,true);assert.equal(snapshot(f.page),before);

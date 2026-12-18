@@ -5,7 +5,7 @@ const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 
 (async()=>{
-  const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || '/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
   try {
     const page=await browser.newPage({viewport:{width:1920,height:1080}});
     await page.goto(pathToFileURL(path.resolve(__dirname,'../figma-all.html')).href);

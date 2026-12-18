@@ -51,12 +51,17 @@ def row(label, target, glyph='', sub='', badge=''):
     return f'<button class="menu-row" type="button" data-action="go:{target}">{icon(glyph) if glyph else ""}<span class="fill">{label}{f"<span class=customer-note style=display:block>{sub}</span>" if sub else ""}</span>{badge}{icon("chevron-right", "chevron")}</button>'
 
 
+# The static handoff illustrates the same purchase as the payment scenario.
+sample_goods = 'Cà chua · 2 sọt'
+sample_details = f'<div class="sale-goods">{sample_goods}</div><div class="sale-prices"><span>Tiền hàng 180.000 ₫</span><span>Trả ngay 80.000 ₫</span></div>'
+
+
 def transaction(kind='debt', amount='100.000', when='06:12 · Chị Thảo', after='300.000', status='', action=''):
     positive = kind == 'payment'
     title = 'Khách trả nợ' if positive else 'Mua nợ'
     return f'''<div class="transaction" {f'data-action="{action}" role="button" tabindex="0"' if action else ''}>
     <span class="row-icon {'amber' if not positive else ''}">{icon('arrow-down-left' if positive else 'plus')}</span>
-    <div class="fill"><div class="between"><span class="type">{title}</span><span class="amount {'positive' if positive else ''}">{'−' if positive else '+'}{amount} ₫</span></div><div class="sub">{when}</div><div class="balance-after">Còn nợ {after} ₫</div>{tag(status,'amber','clock-3') if status else ''}</div></div>'''
+    <div class="fill"><div class="between"><span class="type">{title}</span><span class="amount {'positive' if positive else ''}">{'−' if positive else '+'}{amount} ₫</span></div>{'' if positive else sample_details}<div class="sub">{when}</div><div class="balance-after">Còn nợ {after} ₫</div>{tag(status,'amber','clock-3') if status else ''}</div></div>'''
 
 
 def data_row(label, value, cls=''):
@@ -93,25 +98,25 @@ screen('w02','Sổ khách',f'''<div class="customer-identity"><span class="avata
 <div class="balance-card hidden-balance"><div class="card-top"><span>Khách này còn nợ</span><button type="button" class="icon-button" data-action="reveal" aria-label="Hiện số tiền" aria-pressed="false">{icon('eye-off')}<span data-reveal-label>Hiện</span></button></div><div class="balance-value"><span data-balance-private>••••••</span><span class="unit">₫</span></div></div>
 <div class="action-grid"><button class="action-tile primary" type="button" data-action="new-debt">{icon('plus')}Ghi thêm nợ</button><button class="action-tile" type="button" data-action="new-payment">{icon('banknote')}Khách trả nợ</button></div>
 {row('Xem sổ cùng khách','w08','shield-check')}
-<div class="section-label"><h2>Các khoản đã ghi</h2><span</span></div><div data-account-history><div class="transaction"><span class="row-icon">{icon('history')}</span><div class="fill"><div class="between"><span class="type">Nợ từ hôm trước</span><span class="muted">•••• ₫</span></div></div></div></div>''',back='w01',scenario='T01 · W02 / T04')
+<div class="section-label"><h2>Các khoản đã ghi</h2></div><div data-account-history><div class="data-row"><span>Nợ từ hôm trước</span><strong>•••• ₫</strong></div><div class="transaction"><span class="row-icon amber">{icon('plus')}</span><div class="fill"><div class="between"><span class="type">Mua nợ</span><span class="amount">•••• ₫</span></div><div class="sale-goods">{sample_goods}</div><div class="sub">06:12 · Chị Thảo</div></div></div></div>''',back='w01',scenario='T01 · W02 / T04')
 
 screen('w03','Ghi thêm nợ',amount_input(),btn('Lưu khoản nợ','save-debt',glyph='plus'),group=0,back='w02',nav='',entry=True,scenario='T02 · SC02 / UF02')
 
 screen('w04','Chi tiết hàng bán',customer_chip()+f'''
-{field('Tên hàng và số lượng','goods','Rau cải · 2 sọt')}
-{field('Tổng tiền hàng (₫)','sale','100.000',attrs='inputmode="numeric"')}
-{field('Khách trả ngay (₫)','paidNow','0',attrs='inputmode="numeric"')}
+{field('Tên hàng và số lượng','goods',sample_goods,attrs='placeholder="Ví dụ: Rau cải · 2 sọt"')}
+{field('Tổng tiền hàng (₫)','sale','180.000',attrs='inputmode="numeric"')}
+{field('Khách trả ngay (₫)','paidNow','80.000',attrs='inputmode="numeric"')}
 <div class="balance-preview"><span class="small muted">Nợ lần này</span><strong data-sale-debt>100.000 ₫</strong></div>''',btn('Dùng số tiền này','use-details'),group=1,back='w03',nav='',scenario='T02 · Nhánh chi tiết tùy chọn')
 
 screen('w05','Phiếu ghi sổ',f'''<div class="receipt-icon">{icon('check')}</div><h2 class="receipt-title">Đã lưu</h2>
-<div class="receipt">{customer_chip()}{data_row('Khoản vừa ghi','<span data-receipt-type>Mua nợ</span>')}{data_row('Số tiền','<span data-receipt-amount>100.000 ₫</span>')}{data_row('Người ghi','<span data-receipt-actor>Chị Thảo · 06:12</span>')}{data_row('Khách còn nợ','<span data-receipt-balance>300.000 ₫</span>','total')}</div>''',btn('Về danh sách khách','finish')+navbtn('Xem sổ khách','w02','text'),group=1,nav='',scenario='T02 / T03 · Biên nhận cục bộ')
+<div class="receipt">{customer_chip()}{data_row('Khoản vừa ghi','<span data-receipt-type>Mua nợ</span>')}<div data-receipt-details>{sample_details}</div>{data_row('<span data-receipt-label>Nợ lần này</span>','<span data-receipt-amount>100.000 ₫</span>')}{data_row('Người ghi','<span data-receipt-actor>Chị Thảo · 06:12</span>')}{data_row('Khách còn nợ','<span data-receipt-balance>300.000 ₫</span>','total')}</div>''',btn('Về danh sách khách','finish')+navbtn('Xem sổ khách','w02','text'),group=1,nav='',scenario='T02 / T03 · Biên nhận cục bộ')
 
 screen('w06','Lỗi khi lưu',f'''<div class="receipt-icon error">{icon('circle-alert')}</div><h2 class="receipt-title">Chưa ghi vào sổ</h2><div class="receipt">{customer_chip()}{data_row('Khoản ghi nợ','100.000 ₫')}{data_row('Người ghi','<span data-failed-actor>Chị Thảo</span>')}</div>''',btn('Lưu lại','retry-save',glyph='refresh-cw')+btn('Để ghi tiếp sau','keep-draft','secondary')+btn('Bỏ bản nháp','discard-draft','text'),group=1,nav='',scenario='T02 / T03 · Lỗi lưu dữ liệu')
 
 screen('w07','Khách trả nợ',amount_input('payment','50.000','300.000','250.000'),btn('Ghi tiền khách trả','save-payment',glyph='banknote'),group=2,back='w02',nav='',entry=True,actor='Hiếu',role='Phụ bán',synced=True,scenario='T03 · SC03 / UF03')
 
 screen('w08','Xem sổ cùng khách',f'''<div class="private-balance"><h2 data-customer-name>Bà Tư</h2><p class="small muted" data-customer-note>Giỏ đỏ · Cả nhà mua chung</p><div class="value" data-review-balance>250.000 ₫</div><p class="small muted">Khách còn nợ</p></div>
-<div class="section-label"><h2>Các khoản đã ghi</h2><span</span></div><div data-review-history><div class="data-row" style="padding:12px 0;border-bottom:1px solid var(--line)"><span>Nợ từ hôm trước</span><strong>200.000 ₫</strong></div>{transaction('debt','100.000','06:12 · Chị Thảo','300.000')}{transaction('payment','50.000','06:14 · Hiếu','250.000')}</div>
+<div class="section-label"><h2>Các khoản đã ghi</h2></div><div data-review-history><div class="data-row" style="padding:12px 0;border-bottom:1px solid var(--line)"><span>Nợ từ hôm trước</span><strong>200.000 ₫</strong></div>{transaction('debt','100.000','06:12 · Chị Thảo','300.000')}{transaction('payment','50.000','06:14 · Hiếu','250.000')}</div>
 <button type="button" class="details-link" data-action="dispute">{icon('circle-alert')}<span class="fill">Báo khoản ghi sai</span>{icon('chevron-right')}</button>''',btn('Đóng','close-private'),group=2,nav='',back='w02',actor='Hiếu',role='Phụ bán',synced=True,scenario='T04 · SC04 / UF04')
 
 # W09–W13: attribution, corrections and owner decisions.
@@ -143,7 +148,7 @@ screen('w16','Hôm nay',f'''<div class="day-label">{icon('calendar-days')}<span 
 <section class="day-block collected"><div class="day-head"><h2>Tiền đã thu hôm nay</h2><strong data-total="received">180.000 ₫</strong></div>
 <dl class="day-lines"><dt>Khách trả ngay</dt><dd data-total="cash">100.000 ₫</dd><dt>Khách trả nợ</dt><dd data-total="payments">80.000 ₫</dd></dl></section>
 <p class="day-warning" hidden>Chưa ghi đủ tiền hàng và tiền trả ngay.</p>
-<button class="details-link" type="button" data-action="summary-entries">{icon('history')}<span class="fill">Xem từng khoản hôm nay</span>{icon('chevron-right')}</button>''',group=6,nav='today',synced=True,scenario='T09 · SC09 / UF09 · Ngày riêng')
+<button class="details-link" type="button" data-action="summary-entries">{icon('history')}<span class="fill">Xem từng khoản hôm nay<span data-day-goods>Đơn gần nhất · Rau cải · 4 bó</span></span>{icon('chevron-right')}</button>''',group=6,nav='today',synced=True,scenario='T09 · SC09 / UF09 · Ngày riêng')
 
 # W17–W21: recovery, access and identity.
 screen('w17','Sao lưu sổ',f'''<div class="backup-card"><div class="between"><span class="row-icon">{icon('hard-drive')}</span>{tag('Đã lưu','','check')}</div><h2>Bản sao gần nhất</h2><div class="time">18:00 <span style="font-size:16px;font-weight:400">· 30/11/2026</span></div><p class="small muted top8" data-backup-place>Chủ sạp giữ bản sao</p></div><h2>Có trong bản sao</h2><div class="check-list"><div>{icon('check')}Tên khách và số tiền còn nợ</div><div>{icon('check')}Các khoản nợ, khoản trả</div><div>{icon('check')}Lịch sử sửa và người ghi</div></div>{row('Cài đặt riêng tư','w20','lock-keyhole')}''',btn('Tạo bản sao','export-backup',glyph='download')+navbtn('Lấy lại sổ từ bản sao','w18','secondary','history'),group=7,back='w19',nav='',actor='Chú Bảy',stall='Sạp hải sản Bảy',scenario='T10 · SC10 / UF10A')
@@ -190,14 +195,16 @@ for path in (ROOT/'assets/fonts').glob('*.woff2'):
     fonts=fonts.replace('assets/fonts/'+path.name,'data:font/woff2;base64,'+base64.b64encode(path.read_bytes()).decode())
 styles=fonts+'\n'+(ROOT/'styles.css').read_text()
 motion=(ROOT/'assets/motion/motion.css').read_text()
+sale_styles=(ROOT/'sale-details.css').read_text()
 favicon='data:image/svg+xml,'+__import__('urllib.parse',fromlist=['quote']).quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#06525c"/><path d="M12 13h7a8 8 0 0 1 5 2 8 8 0 0 1 5-2h7v22h-7a8 8 0 0 0-5 2 8 8 0 0 0-5-2h-7zM24 16v20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>')
 
 
 def document(title,body,cls='',script='',is_screen=False):
+    extra_css=sale_styles if any(mark in body for mark in ('data-account-history','data-review-history','data-receipt-details','data-day-goods')) else ''
     motion_link = '<link rel="stylesheet" href="assets/motion/motion.css">' if cls=='prototype-page' else ''
     return f'''<!doctype html>
 <html lang="vi" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{title} · Sổ Chợ</title><meta name="description" content="Sổ nợ tiếng Việt cho chủ sạp và người phụ bán: ghi nợ, nhận tiền, đối chiếu riêng tư và kiểm tra đồng bộ."><meta name="theme-color" content="#f7f9f8"><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta property="og:title" content="Sổ Chợ · Nhóm SenaHiHi"><meta property="og:description" content="Bộ giao diện mobile từ 10 luồng nghiệp vụ SenaHiHi."><meta property="og:type" content="website"><meta property="og:image" content="share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="{favicon}"><style>{styles}\n{motion}</style></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{title} · Sổ Chợ</title><meta name="description" content="Sổ nợ tiếng Việt cho chủ sạp và người phụ bán: ghi nợ, nhận tiền, đối chiếu riêng tư và kiểm tra đồng bộ."><meta name="theme-color" content="#f7f9f8"><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta property="og:title" content="Sổ Chợ · Nhóm SenaHiHi"><meta property="og:description" content="Bộ giao diện mobile từ 10 luồng nghiệp vụ SenaHiHi."><meta property="og:type" content="website"><meta property="og:image" content="share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="{favicon}"><style>{styles}{extra_css}\n{motion}</style></head>
 <body class="{cls}"><!-- Taste deal: teal-on-paper; app-specific layout. Vietnamese UI uses Be Vietnam Pro for complete glyph coverage. -->{motion_link}{body}{script}</body></html>'''
 
 

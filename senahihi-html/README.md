@@ -1,6 +1,8 @@
 # Sổ Chợ · Nhóm SenaHiHi
 
-Bản v3 gồm 22 màn hình tiếng Việt, mỗi màn có kích thước 390 × 844 px.
+Bản v3.2 gồm 22 màn hình tiếng Việt, mỗi màn có kích thước 390 × 844 px.
+
+Trong [bản tương tác](prototype.html), nhập tên hàng và số lượng ở W04 rồi lưu. Xem lại trên phiếu W05, trong sổ khách W02, khi đối chiếu W08 hoặc mở **Xem từng khoản hôm nay** ở W16. Khi ẩn tiền trong sổ khách, tên hàng và số lượng vẫn hiện.
 
 ## Phim giới thiệu Sổ Chợ
 
@@ -20,8 +22,8 @@ Bản v3 gồm 22 màn hình tiếng Việt, mỗi màn có kích thước 390 �
 | `figma-all.html` | Bảng 22 màn để xem tổng thể; không Present cả bảng trong khung điện thoại. |
 | `screens/W01.html` … `screens/W22.html` | Nhập từng màn hình riêng. Mỗi tệp chứa sẵn CSS, font và SVG. |
 | `prototype.html` | Bấm thử các tình huống tìm khách, ghi nợ, nhận tiền, duyệt sửa, đổi người và nhắc hẹn. |
-| `NOI-NUT-FIGMA.html` | Chép mã nhỏ để nối tiếp 114 nút trên bộ 22 màn v3 đã dựng trong Figma. |
-| `SUA-FIGMA.html` | Chép mã v3 chạy trong Scripter để dựng lại nội dung 22 frame Figma và nối 114 nút chuyển màn. |
+| `NOI-NUT-FIGMA.html` | Chép mã nhỏ để nối tiếp 114 nút trên bộ 22 màn v3.2 đã dựng trong Figma. |
+| `SUA-FIGMA.html` | Chép mã v3.2 chạy trong Scripter để dựng lại nội dung 22 frame Figma và nối 114 nút chuyển màn. |
 | `HUONG-DAN.html` | Hướng dẫn đưa HTML vào công cụ HTML → Figma. |
 | `screen-manifest.json` | Danh sách mã màn hình và liên hệ với task/scenario/flow. |
 | `DESIGN-NOTES.md` | Cơ sở thiết kế và những điểm chưa được tài liệu xác nhận. |
@@ -40,7 +42,7 @@ Truy cập `http://127.0.0.1:4173/figma-all.html` hoặc `http://127.0.0.1:4173/
 
 1. Mở [SUA-FIGMA.html](SUA-FIGMA.html), chọn **Sao chép mã nhập Figma**.
 2. Trong Figma, mở trang muốn nhập và chạy Scripter. Dán thay toàn bộ mã cũ rồi bấm **Run**.
-3. Khi mã chọn W01, đóng Scripter rồi bấm **Present**. Lần đầu, mã tạo section **Sổ Chợ · 22 màn · v3** và giữ bản cũ. Nếu chạy lại trên cùng trang, mã nhận diện v3 và có thể nối tiếp khi bị gián đoạn.
+3. Khi mã chọn W01, đóng Scripter rồi bấm **Present**. Lần đầu, mã tạo section **Sổ Chợ · 22 màn · v3.2** và giữ bản cũ. Nếu chạy lại trên cùng trang, mã nhận diện v3.2 và có thể nối tiếp khi bị gián đoạn.
 
 Mã đã qua kiểm tra bằng mô phỏng API. Bản Figma có 114 liên kết chuyển màn và dữ liệu cố định. Mở [prototype.html](prototype.html) để nhập số, tính tiền, thử tìm kiếm hoặc lưu. Các tệp HTML trong thư mục screens dùng khi cần nhập từng màn riêng.
 

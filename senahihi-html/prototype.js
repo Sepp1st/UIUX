@@ -36,7 +36,10 @@
     ];
     const data = {version:1,scenario,stallId:'thao-stall',stall:'Sạp chị Thảo',operatorId:'thao',customerId:'tu',customers,events:[],draft:null,online:false,reminder:{message:'',outcome:'draft'},proposal:{amount:100000,old:150000,customerId:'hai',reason:'Ghi thừa 50.000 đồng.',proposer:'Hiếu',status:'pending'},conflict:'none',privacy:{list:true,exit:true,notifications:true},backup:null};
     const seed = (kind,amount,actor,at) => data.events.push({id:uid(),stallId:data.stallId,customerId:'tu',kind,amount,actor,at,status:'acknowledged'});
-    if (['payment','reminder'].includes(scenario)) seed('debt',100000,'Chị Thảo','06:12');
+    if (['payment','reminder'].includes(scenario)) {
+      seed('debt',100000,'Chị Thảo','06:12');
+      data.events.at(-1).details={goods:'Cà chua · 2 sọt',sale:180000,paidNow:80000};
+    }
     if (scenario === 'payment') {data.operatorId='hieu';data.online=true;}
     if (scenario === 'reminder') {seed('payment',50000,'Hiếu','06:14');data.online=true;}
     if (scenario === 'correction') {data.operatorId='hieu';data.customerId='hai';data.online=true;}
@@ -51,9 +54,9 @@
       data.online=true;
       data.customers.forEach(c=>c.opening=c.id==='tu'?100000:0);
       data.proposal=null;
-      for(const [at,id] of [['06:20','tu'],['07:10','mai']]){
+      for(const [at,id,goods] of [['06:20','tu','Cà chua · 2 sọt'],['07:10','mai','Rau cải · 4 bó']]){
         seed('debt',150000,'Chị Thảo',at);
-        Object.assign(data.events.at(-1),{customerId:id,details:{sale:200000,paidNow:50000}});
+        Object.assign(data.events.at(-1),{customerId:id,details:{sale:200000,paidNow:50000,goods}});
       }
       seed('payment',80000,'Hiếu','08:15');
     }
@@ -130,6 +133,20 @@
     const cash=complete?debts.reduce((n,e)=>n+e.details.paidNow,0):null;
     return {events,opening,credit,payments,adjustment,cash,complete,balance:opening+credit-payments+adjustment};
   }
+  // Old backups and quick entries may have no item description.
+  function goodsOf(entry){
+    const goods=entry.kind==='debt' && entry.details?.goods;
+    return typeof goods==='string' ? goods.trim() : '';
+  }
+  function saleDetails(entry,showPrices=true){
+    if(entry.kind!=='debt'||!entry.details)return '';
+    const goods=goodsOf(entry);
+    const {sale,paidNow}=entry.details;
+    const item=goods?'<div class="sale-goods">'+escapeHTML(goods)+'</div>':'';
+    const prices=showPrices && Number.isSafeInteger(sale) && Number.isSafeInteger(paidNow)
+      ? '<div class="sale-prices"><span>Tiền hàng '+money(sale)+'</span><span>Trả ngay '+money(paidNow)+'</span></div>' : '';
+    return item+prices;
+  }
   function renderDay(){
     const d=dayTotals(),amount=(n,sign='')=>n===null?'Chưa đủ số liệu':(n?sign:'')+money(Math.abs(n));
     text('[data-day]',state.scenario==='summary'?'30/11/2026 · Ngày bán mẫu':new Date().toLocaleDateString('vi-VN'));
@@ -139,14 +156,20 @@
     for(const [key,value] of Object.entries(totals))text('[data-total="'+key+'"]',value);
     app.querySelectorAll('[data-adjust-label],[data-total=adjustment]').forEach(n=>n.hidden=!d.adjustment);
     app.querySelector('.day-warning').hidden=d.complete;
+    const preview=app.querySelector('[data-day-goods]');
+    const lastSale=d.events.filter(e=>e.kind==='debt').at(-1);
+    const goods=lastSale && goodsOf(lastSale);
+    preview.textContent=goods?'Đơn gần nhất · '+goods:'';
+    preview.hidden=!goods;
     app.querySelectorAll('.day-head strong').forEach(n=>n.classList.toggle('incomplete',!d.complete));
   }
   function showDayEntries(){
     const {events}=dayTotals();
     const items=events.map(e=>{
       const c=state.customers.find(c=>c.id===e.customerId);
-      const detail=e.kind!=='debt'?'':e.details?'Tiền hàng '+money(e.details.sale)+' · Trả ngay '+money(e.details.paidNow):'Chưa ghi tiền hàng và tiền trả ngay';
-      return '<div class="day-entry"><strong>'+escapeHTML(e.at+' · '+c.name+' · '+c.note)+'</strong><div>'+kindLabel(e)+' '+money(Math.abs(e.amount))+'</div><div class="small muted">'+detail+'</div></div>';
+      const detail=e.kind==='debt' && !e.details
+        ? '<div class="small muted">Chưa ghi tiền hàng và tiền trả ngay</div>' : saleDetails(e);
+      return '<div class="day-entry"><strong>'+escapeHTML(e.at+' · '+c.name+' · '+c.note)+'</strong><div>'+kindLabel(e)+' '+money(Math.abs(e.amount))+'</div>'+detail+'</div>';
     }).join('');
     dialog('Các khoản trong ngày',events.length?'':'Hôm nay chưa ghi khoản nào.',[{label:'Đóng',style:'primary'}],'<div class="day-entries">'+items+'</div>');
   }
@@ -200,11 +223,15 @@
       ensureDraft('debt');const d=state.draft.details;
       app.querySelector('[name=sale]').value=number(d?.sale ?? parseVND(state.draft.raw) ?? 0);
       app.querySelector('[name=paidNow]').value=number(d?.paidNow ?? 0);
-      if(d?.goods)app.querySelector('[name=goods]').value=d.goods;
+      app.querySelector('[name=goods]').value=d?.goods ?? '';
       updateSale();
     }
+    if(code==='w05' && !state.lastReceipt)app.querySelector('[data-receipt-details]').replaceChildren();
     if(code==='w05' && state.lastReceipt){
-      const r=state.lastReceipt;text('[data-receipt-type]',kindLabel(r));
+      const r=state.lastReceipt;
+      app.querySelector('[data-receipt-details]').innerHTML=saleDetails(r);
+      text('[data-receipt-type]',kindLabel(r));
+      text('[data-receipt-label]',r.kind==='debt'?'Nợ lần này':'Đã nhận');
       text('[data-receipt-amount]',money(r.amount));
       text('[data-receipt-balance]',money(r.balance));text('[data-receipt-actor]',r.actor+' · '+r.at);
     }
@@ -276,11 +303,11 @@
     const container=app.querySelector(privateView?'[data-review-history]':'[data-account-history]');if(!container)return;
     const c=account();let current=c.opening;
     const value=n=>privateView||revealed?money(n):'•••• ₫';
-    container.innerHTML='<div class="data-row" style="padding:14px 0;border-bottom:1px solid var(--line)"><span>Nợ từ hôm trước</span><strong>'+value(current)+'</strong></div>';
+    container.innerHTML='<div class="data-row"><span>Nợ từ hôm trước</span><strong>'+value(current)+'</strong></div>';
     for(const e of state.events.filter(e=>e.customerId===c.id && !e.excluded)){
       current+=e.kind==='payment'?-e.amount:e.amount;
       const title=kindLabel(e),sign=e.kind==='payment'||e.amount<0?'−':'+';
-      container.innerHTML+=`<div class="transaction"><span class="row-icon ${e.kind==='debt'?'amber':''}" aria-hidden="true">${sign}</span><div class="fill"><div class="between"><span class="type">${title}</span><span class="amount ${e.kind==='payment'?'positive':''}">${privateView||revealed?sign+money(Math.abs(e.amount)):'•••• ₫'}</span></div><div class="sub">${escapeHTML(e.day!==ledgerDay()?e.day.split('-').reverse().join('/')+' · '+e.at:e.at)} · ${escapeHTML(e.actor)}</div><div class="balance-after">Còn nợ ${value(current)}</div>${e.status==='waiting'?'<span class="tag amber">Chưa gửi lên mạng</span>':''}</div></div>`;
+      container.innerHTML+=`<div class="transaction"><span class="row-icon ${e.kind==='debt'?'amber':''}" aria-hidden="true">${sign}</span><div class="fill"><div class="between"><span class="type">${title}</span><span class="amount ${e.kind==='payment'?'positive':''}">${privateView||revealed?sign+money(Math.abs(e.amount)):'•••• ₫'}</span></div>${saleDetails(e,privateView||revealed)}<div class="sub">${escapeHTML(e.day!==ledgerDay()?e.day.split('-').reverse().join('/')+' · '+e.at:e.at)} · ${escapeHTML(e.actor)}</div><div class="balance-after">Còn nợ ${value(current)}</div>${e.status==='waiting'?'<span class="tag amber">Chưa gửi lên mạng</span>':''}</div></div>`;
     }
     if(!privateView){
       const reveal=app.querySelector('[data-action=reveal]');

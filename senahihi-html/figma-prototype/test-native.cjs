@@ -65,6 +65,9 @@ function visibleText(frame){const out=[];function walk(n,ox,oy,clip){const r={x:
  const receipt=visibleText(section.children[4]),summary=visibleText(section.children[15]);
  assert(receipt.includes('Đã lưu')&&!receipt.includes('Đã lưu trên'));
  for(const label of ['Tổng nợ của tất cả khách','320.000 ₫','Tiền bán hàng hôm nay','400.000 ₫','Tiền đã thu hôm nay','180.000 ₫'])assert(summary.includes(label),label);
+ for(const idx of [1,3,4,7])assert(visibleText(section.children[idx]).includes('Cà chua · 2 sọt'),'Missing goods on W0'+(idx+1));
+ assert(summary.includes('Rau cải · 4 bó'));
+ for(const idx of [4,7])for(const label of ['Tiền hàng 180.000 ₫','Trả ngay 80.000 ₫'])assert(visibleText(section.children[idx]).includes(label),label);
  const w01=section.children[0],w01Text=visibleText(w01);
  for(const label of ['Khách hàng','Bà Tư','Giỏ đỏ','Thêm khách mới'])assert(w01Text.includes(label),`W01 paint/clip hides ${label}`);
  assert.equal(f.page.selection[0],w01);assert.equal(f.page.flowStartingPoints[0].nodeId,w01.id);assert(f.page.flowStartingPoints.some(f=>f.name==='User flow'));assert(f.page.flowStartingPoints.some(f=>f.nodeId==='old:flow'));
@@ -78,7 +81,7 @@ function visibleText(frame){const out=[];function walk(n,ox,oy,clip){const r={x:
  assert([...legacy.nodes.values()].every(n=>typeof n.name==='string'));
  console.log('PASS: legacy SVG name objects reproduce the reported input and are safely normalized before the Figma setter');
  const fail=fixture(10),oldFlows=JSON.stringify(fail.page.flowStartingPoints);await assert.rejects(rebuildSenaHiHi(fail.api,config,scenes),/native wiring interrupted/);assert.equal(fail.page.children.length,2);assert.equal(JSON.stringify(fail.page.flowStartingPoints),oldFlows);
- const pending=fail.page.selection[0].parent;assert.equal(pending.getPluginData('socho-rendered-native-v3'),'rendered');assert.equal(pending.children.length,22);
+ const pending=fail.page.selection[0].parent;assert.equal(pending.getPluginData('socho-rendered-native-v3-2'),'rendered');assert.equal(pending.children.length,22);
  const partialSvg=fail.parsedSvg;const resumed=await rebuildSenaHiHi(fail.api,config,[],{onlyWire:true});
  assert.equal(resumed.sectionId,pending.id);assert.equal(resumed.links,LINK_COUNT);assert.equal(fail.parsedSvg,partialSvg,'resume must not rebuild the UI');
  assert.equal(pending.children.reduce((count,frame)=>count+frame.children.filter(n=>n.getPluginData('senahihi-link')).length,0),LINK_COUNT,'resume must not duplicate hotspots');

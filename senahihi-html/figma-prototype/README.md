@@ -1,10 +1,10 @@
-# Sổ Chợ · Mã nhập Figma v3.1
+# Sổ Chợ · Mã nhập Figma v3.2
 
-Dùng [SUA-FIGMA.html](../SUA-FIGMA.html) để sao chép mã đầy đủ, hoặc mở trực tiếp [scripter.js](scripter.js). Trong Scripter, bấm + để mở script trống, dán mã và kiểm tra dòng đầu có “So Cho v3.1” rồi bấm Run. Mã tạo section **Sổ Chợ · 22 màn · v3** bên cạnh nội dung hiện có. Khi mã chọn W01, đóng plugin và bấm Present.
+Dùng [SUA-FIGMA.html](../SUA-FIGMA.html) để sao chép mã đầy đủ, hoặc mở trực tiếp [scripter.js](scripter.js). Trong Scripter, bấm + để mở script trống, dán mã và kiểm tra dòng đầu có “So Cho v3.2” rồi bấm Run. Mã tạo section **Sổ Chợ · 22 màn · v3.2** bên cạnh nội dung hiện có. Khi mã chọn W01, đóng plugin và bấm Present.
 
-Mã dựng 22 frame 390 × 844, 506 đoạn chữ và 258 hình vector. Có 114 liên kết giữa các màn. Các nút dẫn về chính màn hiện tại được bỏ qua. Figma dùng dữ liệu cố định. Dùng [bản HTML](../prototype.html) để thử tính tiền và thay đổi dữ liệu.
+Mã dựng 22 frame 390 × 844, 517 đoạn chữ và 258 hình vector. Có 114 liên kết giữa các màn. Các nút dẫn về chính màn hiện tại được bỏ qua. Figma dùng dữ liệu cố định. Dùng [bản HTML](../prototype.html) để thử tính tiền và thay đổi dữ liệu.
 
-Mã nhận diện riêng bộ v3. Nếu đã có đủ các màn nhưng bị ngắt khi nối nút, chạy lại mã trên cùng trang. Mã sẽ tiếp tục từ bộ đã dựng. Mã đã qua kiểm tra mô phỏng trong test-native.cjs và chưa chạy trong file Figma của nhóm.
+Mã nhận diện riêng bộ v3.2. Nếu đã có đủ các màn nhưng bị ngắt khi nối nút, chạy lại mã trên cùng trang. Mã sẽ tiếp tục từ bộ đã dựng. Mã đã qua kiểm tra mô phỏng trong test-native.cjs và chưa chạy trong file Figma của nhóm.
 
 ## Dựng lại từ giao diện
 

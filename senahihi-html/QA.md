@@ -57,3 +57,10 @@ Chưa xác định bước treo trong phiên Figma. Đã thêm tiến độ, hi�
 ## NAVIGATE về cùng frame · bản 2.4
 
 Đã tái hiện đúng lỗi thực tế W01 Khách hàng: đích chính là W01. Fixture trước đây chưa kiểm tra ràng buộc source frame khác destination frame; nay đã kiểm tra loại frame, khác ID và cùng trang. Loại 5 liên kết tự về màn, còn 114, giữ nguyên khóa cũ và dọn hotspot lỗi khi chạy tiếp. Có mã nối tiếp 32 KB trên NOI-NUT-FIGMA.html. 11 nhóm kiểm tra đạt, gồm config cũ 119 cạnh và mã phát hành thực thi bằng mock; clipboard đúng nguyên mã, trang vừa mobile. Chưa xác nhận người dùng chạy thành công bản sửa này trong Figma.
+
+## Prototype v3.2 – Hiển thị lại chi tiết hàng bán
+
+- Phạm vi W04 nhập tên hàng và số lượng tùy chọn; W05 xác nhận, W02 xem sổ, W08 đối chiếu riêng và W16 xem các khoản trong ngày. Tiền hàng trừ tiền trả ngay vẫn bằng nợ mới. Các khoản trả nợ và khoản ghi nhanh không lấy nhầm chi tiết của giao dịch khác.
+- Kiểm tra bằng Chrome với `check-ledger.cjs` đạt trên 22 khung 390 × 844. Đã kiểm tra lưu chi tiết, xem lại sau khi tải trang, tổng tiền với chi tiết đủ hoặc thiếu và các trường hợp ghi nhanh. Trên W02, số tiền vẫn được ẩn theo thiết lập riêng tư.
+- Kiểm tra `figma-prototype/test-native.cjs` và `figma-prototype/test.cjs` đạt với 22 khung, 114 liên kết và các mẫu chi tiết hàng. Dữ liệu Figma được dựng mới thành section v3.2. Chưa xác nhận lần nhập v3.2 trong file Figma trực tuyến.
+- Đây là kiểm tra hồi quy của prototype. Các mục tiêu thời gian, sự hài lòng, đánh giá chuyên gia độc lập và độ tin cậy của hệ thống nhiều thiết bị trong báo cáo Evaluation vẫn cần kiểm chứng theo kế hoạch.

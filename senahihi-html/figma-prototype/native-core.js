@@ -20,7 +20,7 @@ function senaHiHiErrorText(error) {
   return 'API trả lỗi không có thông báo';
 }
 async function rebuildSenaHiHi(figma,config,scenes,runOptions={}){
-  const marker='socho-rendered-native-v3',page=figma.currentPage;
+  const marker='socho-rendered-native-v3-2',page=figma.currentPage;
   const linkVersion='no-self-v1';
   const oldSelection=[...page.selection],oldFlows=[...page.flowStartingPoints];
   const timeoutMs=runOptions.timeoutMs||15000,yieldEvery=runOptions.yieldEvery||24;
@@ -191,7 +191,7 @@ async function rebuildSenaHiHi(figma,config,scenes,runOptions={}){
   let section,rendered=false;
   try{
     const edge=Math.max(0,...page.children.map(n=>n.x+n.width));
-    section=figma.createSection();section.name='Sổ Chợ · 22 màn · v3';section.sectionContentsHidden=false;section.x=edge+160;section.y=0;
+    section=figma.createSection();section.name='Sổ Chợ · 22 màn · v3.2';section.sectionContentsHidden=false;section.x=edge+160;section.y=0;
     section.resizeWithoutConstraints(1820,5594);section.setPluginData(marker,'building');
     const frames={};
     for(let i=0;i<scenes.length;i++){
